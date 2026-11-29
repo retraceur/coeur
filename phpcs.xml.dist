@@ -49,6 +49,8 @@
 	<exclude-pattern>/.cache/*</exclude-pattern>
 	<!-- Installed PHPCS dependencies by bin/setup-phpcs.mjs. -->
 	<exclude-pattern>/.phpcs/*</exclude-pattern>
+	<exclude-pattern>/.phpunit/*</exclude-pattern>
+	<exclude-pattern>/phpunit-testcases/*</exclude-pattern>
 	<exclude-pattern>/node_modules/*</exclude-pattern>
 	<exclude-pattern>/vendor/*</exclude-pattern>
 
