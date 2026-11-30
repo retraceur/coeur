@@ -971,7 +971,7 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 			'type'               => array(
 				'description' => __( 'The type of Retraceur repository.' ),
 				'type'        => 'string',
-				'enum'        => array( 'plugin', 'block' ),
+				'enum'        => array_keys( $this->get_repository_types() ),
 				'context'     => array( 'view' ),
 			),
 			'requires_retraceur' => array(
