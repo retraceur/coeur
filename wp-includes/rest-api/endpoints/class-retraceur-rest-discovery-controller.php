@@ -63,7 +63,7 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 		 * @since 5.0.0 Retraceur fork.
 		 *
 		 * @param array $repository_types Types keyed by slug, each with a `topic`, the install & activate
-		 *                                capabilities and a `item_type`.
+		 *                                capabilities and an `item_type`.
 		 */
 		return apply_filters( 'retraceur_discovery_repository_types', $repository_types );
 	}
