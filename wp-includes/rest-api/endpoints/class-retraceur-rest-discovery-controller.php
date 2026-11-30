@@ -921,7 +921,7 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 	/**
 	 * Retrieves the installation schema, conforming to JSON Schema.
 	 *
-	 * @since 5.0.0 Retraceur fork.
+	 * @since 4.8.0 Retraceur fork.
 	 *
 	 * @return array Installation schema data.
 	 */
