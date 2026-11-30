@@ -870,6 +870,41 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 	}
 
 	/**
+	 * Retrieves the installation schema, conforming to JSON Schema.
+	 *
+	 * @since 4.8.0 Retraceur fork.
+	 *
+	 * @return array Installation schema data.
+	 */
+	public function get_install_repository_schema() {
+		return array(
+			'$schema'    => 'http://json-schema.org/draft-04/schema#',
+			'title'      => 'retraceur-repository-installation',
+			'type'       => 'object',
+			'properties' => array(
+				'success'      => array(
+					'description' => __( 'Whether the repository was installed.' ),
+					'type'        => 'boolean',
+					'context'     => array( 'view' ),
+					'readonly'    => true,
+				),
+				'message'      => array(
+					'description' => __( 'The result of the installation.' ),
+					'type'        => 'string',
+					'context'     => array( 'view' ),
+					'readonly'    => true,
+				),
+				'activate_url' => array(
+					'description' => __( 'The URL to activate the installed repository. Empty when it cannot be found.' ),
+					'type'        => 'string',
+					'context'     => array( 'view' ),
+					'readonly'    => true,
+				),
+			),
+		);
+	}
+
+	/**
 	 * Retrieves the changelog schema, conforming to JSON Schema.
 	 *
 	 * @since 4.0.0 Retraceur fork.
