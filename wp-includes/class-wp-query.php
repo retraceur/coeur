@@ -2062,19 +2062,19 @@ class WP_Query {
 		if ( $query_vars['m'] ) {
 			$where .= $wpdb->prepare( " AND YEAR({$wpdb->posts}.post_date)=%d", substr( $query_vars['m'], 0, 4 ) );
 			if ( strlen( $query_vars['m'] ) > 5 ) {
-				$where .= $wpdb->prepare( " AND MONTH({$wpdb->posts}.post_date)=%02d", substr( $query_vars['m'], 4, 2 ) );
+				$where .= $wpdb->prepare( " AND MONTH({$wpdb->posts}.post_date)=%02d", substr( $query_vars['m'], 4, 2 ) ); // phpcs:ignore Retraceur.DB.PreparedSQLPlaceholders.UnquotedComplexPlaceholder
 			}
 			if ( strlen( $query_vars['m'] ) > 7 ) {
-				$where .= $wpdb->prepare( " AND DAYOFMONTH({$wpdb->posts}.post_date)=%02d", substr( $query_vars['m'], 6, 2 ) );
+				$where .= $wpdb->prepare( " AND DAYOFMONTH({$wpdb->posts}.post_date)=%02d", substr( $query_vars['m'], 6, 2 ) ); // phpcs:ignore Retraceur.DB.PreparedSQLPlaceholders.UnquotedComplexPlaceholder
 			}
 			if ( strlen( $query_vars['m'] ) > 9 ) {
-				$where .= $wpdb->prepare( " AND HOUR({$wpdb->posts}.post_date)=%02d", substr( $query_vars['m'], 8, 2 ) );
+				$where .= $wpdb->prepare( " AND HOUR({$wpdb->posts}.post_date)=%02d", substr( $query_vars['m'], 8, 2 ) ); // phpcs:ignore Retraceur.DB.PreparedSQLPlaceholders.UnquotedComplexPlaceholder
 			}
 			if ( strlen( $query_vars['m'] ) > 11 ) {
-				$where .= $wpdb->prepare( " AND MINUTE({$wpdb->posts}.post_date)=%02d", substr( $query_vars['m'], 10, 2 ) );
+				$where .= $wpdb->prepare( " AND MINUTE({$wpdb->posts}.post_date)=%02d", substr( $query_vars['m'], 10, 2 ) ); // phpcs:ignore Retraceur.DB.PreparedSQLPlaceholders.UnquotedComplexPlaceholder
 			}
 			if ( strlen( $query_vars['m'] ) > 13 ) {
-				$where .= $wpdb->prepare( " AND SECOND({$wpdb->posts}.post_date)=%02d", substr( $query_vars['m'], 12, 2 ) );
+				$where .= $wpdb->prepare( " AND SECOND({$wpdb->posts}.post_date)=%02d", substr( $query_vars['m'], 12, 2 ) ); // phpcs:ignore Retraceur.DB.PreparedSQLPlaceholders.UnquotedComplexPlaceholder
 			}
 		}
 
