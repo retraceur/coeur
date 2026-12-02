@@ -28,7 +28,8 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 	}
 
 	/**
-	 * Repository types: the GitHub topic and the capability needed to browse each of them.
+	 * Repository types: the GitHub topic, the install & activate capabilities needed to browse each of
+	 * them as well as the type of the item.
 	 *
 	 * @since 5.0.0 Retraceur fork.
 	 *
@@ -37,14 +38,22 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 	protected function get_repository_types() {
 		$repository_types = array(
 			'plugin' => array(
-				'topic'      => 'retraceur-plugin',
-				'capability' => 'install_plugins',
-				'item_type'  => 'plugins',
+				'topic'               => 'retraceur-plugin',
+				'capability'          => 'install_plugins',
+				'activate_capability' => 'activate_plugins',
+				'item_type'           => 'plugins',
 			),
 			'block'  => array(
-				'topic'      => 'retraceur-block',
-				'capability' => 'install_plugins',
-				'item_type'  => 'plugins',
+				'topic'               => 'retraceur-block',
+				'capability'          => 'install_plugins',
+				'activate_capability' => 'activate_plugins',
+				'item_type'           => 'plugins',
+			),
+			'theme'  => array(
+				'topic'               => 'retraceur-theme',
+				'capability'          => 'install_themes',
+				'activate_capability' => 'switch_themes',
+				'item_type'           => 'themes',
 			),
 		);
 
@@ -53,7 +62,8 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 		 *
 		 * @since 5.0.0 Retraceur fork.
 		 *
-		 * @param array $repository_types Types keyed by slug, each with a `topic`, `capability` and a `item_type`.
+		 * @param array $repository_types Types keyed by slug, each with a `topic`, the install & activate
+		 *                                capabilities and an `item_type`.
 		 */
 		return apply_filters( 'retraceur_discovery_repository_types', $repository_types );
 	}
@@ -78,6 +88,13 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 			)
 		);
 
+		$repository_type_param = array(
+			'default'     => 'plugin',
+			'description' => __( 'The type of Retraceur repository.' ),
+			'type'        => 'string',
+			'enum'        => array_keys( $this->get_repository_types() ),
+		);
+
 		register_rest_route(
 			$this->namespace,
 			'/' . $this->rest_base . '/repository',
@@ -99,12 +116,7 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 							'minLength'   => 1,
 							'pattern'     => '^[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+$',
 						),
-						'type'    => array(
-							'default'     => 'plugin',
-							'description' => __( 'The type of Retraceur repositories to fetch.' ),
-							'type'        => 'string',
-							'enum'        => array_keys( $this->get_repository_types() ),
-						),
+						'type'    => $repository_type_param,
 					),
 				),
 				'schema' => array( $this, 'get_single_repository_schema' ),
@@ -134,6 +146,7 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 							'minLength'   => 1,
 							'pattern'     => '^[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+$',
 						),
+						'type'       => $repository_type_param,
 					),
 				),
 				'schema' => array( $this, 'get_release_schema' ),
@@ -160,6 +173,7 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 							'required'    => true,
 							'pattern'     => '^[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+$',
 						),
+						'type'       => $repository_type_param,
 					),
 				),
 				'schema' => array( $this, 'get_changelog_schema' ),
@@ -173,7 +187,7 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 				array(
 					'methods'             => WP_REST_Server::CREATABLE,
 					'callback'            => array( $this, 'install_repository' ),
-					'permission_callback' => array( $this, 'get_items_permissions_check' ),
+					'permission_callback' => array( $this, 'install_permissions_check' ),
 					'args'                => array(
 						'full_name'    => array(
 							'description' => __( 'The repository full name (owner/repo).' ),
@@ -196,6 +210,7 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 							'description' => __( 'The SHA256 digest of the asset (sha256:abc123...).' ),
 							'type'        => 'string',
 						),
+						'type'         => $repository_type_param,
 					),
 				),
 				'schema' => array( $this, 'get_install_repository_schema' ),
@@ -212,7 +227,18 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 	 * @return true|WP_Error True if the request has permission, WP_Error object otherwise.
 	 */
 	public function get_items_permissions_check( $request ) {
-		if ( ! current_user_can( 'install_plugins' ) || ! current_user_can( 'activate_plugins' ) ) {
+		$repository_type  = $request['type'];
+		$repository_types = $this->get_repository_types();
+
+		if ( ! isset( $repository_types[ $repository_type ] ) ) {
+			return new WP_Error(
+				'rest_retraceur_invalid_param',
+				__( 'Invalid repository type.' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		if ( ! current_user_can( $repository_types[ $repository_type ]['capability'] ) ) {
 			return new WP_Error(
 				'rest_retraceur_discovery_cannot_view',
 				__( 'Sorry, you are not allowed to discover external items.' ),
@@ -233,9 +259,13 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 	 */
 	public function get_repositories( $request ) {
 		require_once ABSPATH . 'wp-admin/includes/discovery.php';
-		require_once ABSPATH . 'wp-admin/includes/plugin.php';
 
-		$repositories_tag = sprintf( 'retraceur-%s', $request['type'] );
+		$repositories_type = $request['type'];
+		if ( 'plugin' === $repositories_type || 'block' === $repositories_type ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		$repositories_tag = sprintf( 'retraceur-%s', $repositories_type );
 
 		$result = retraceur_discovery_api(
 			$repositories_tag,
@@ -282,7 +312,11 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 	 */
 	public function get_repository( $request ) {
 		require_once ABSPATH . 'wp-admin/includes/discovery.php';
-		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+		$repository_type = $request['type'];
+		if ( 'plugin' === $repository_type || 'block' === $repository_type ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
 
 		$full_name = sanitize_text_field( $request['name'] );
 		$parts     = explode( '/', $full_name );
@@ -313,6 +347,35 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 	}
 
 	/**
+	 * Checks whether a given request has permission to install an item.
+	 *
+	 * @since 5.0.0 Retraceur fork.
+	 *
+	 * @param WP_REST_Request $request Full details about the request.
+	 * @return true|WP_Error True if the request has permission, WP_Error object otherwise.
+	 */
+	public function install_permissions_check( $request ) {
+		$permission = $this->get_items_permissions_check( $request );
+
+		if ( true !== $permission ) {
+			return $permission;
+		}
+
+		$repository_type  = $request['type'];
+		$repository_types = $this->get_repository_types();
+
+		if ( ! current_user_can( $repository_types[ $repository_type ]['activate_capability'] ) ) {
+			return new WP_Error(
+				'rest_retraceur_discovery_cannot_install',
+				__( 'Sorry, you are not allowed to install external items.' ),
+				array( 'status' => rest_authorization_required_code() )
+			);
+		}
+
+		return true;
+	}
+
+	/**
 	 * Installs the requested repository.
 	 *
 	 * @since 4.0.0 Retraceur fork.
@@ -324,13 +387,18 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/discovery.php';
 		require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
-		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+		$repository_type = $request['type'];
+		if ( 'theme' === $repository_type ) {
+			require_once ABSPATH . 'wp-admin/includes/theme.php';
+		} else {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
 
 		$full_name    = sanitize_text_field( $request['full_name'] );
 		$version      = sanitize_text_field( $request['version'] );
 		$download_url = esc_url_raw( $request['download_url'] );
 		$digest       = sanitize_text_field( $request['digest'] ?? '' );
-		$admin_page   = ( 'block' === $request['type'] ) ? 'blocks.php' : 'plugins.php';
 
 		if ( ! $digest ) {
 			return new WP_Error(
@@ -374,8 +442,13 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 
 		// Use WP_Upgrader to install the repository.
 		WP_Filesystem( array(), '', true );
-		$upgrader = new Plugin_Upgrader( new WP_Ajax_Upgrader_Skin() );
-		$result   = $upgrader->install( $temp_file );
+		if ( 'theme' === $repository_type ) {
+			$upgrader = new Theme_Upgrader( new WP_Ajax_Upgrader_Skin() );
+		} else {
+			$upgrader = new Plugin_Upgrader( new WP_Ajax_Upgrader_Skin() );
+		}
+
+		$result = $upgrader->install( $temp_file );
 
 		@unlink( $temp_file );
 
@@ -392,16 +465,27 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 			);
 		}
 
-		// Get the block/regular plugin relative path.
-		$plugin_file = $upgrader->plugin_info();
+		// Get the block/plugin/theme relative path.
+		if ( 'theme' === $repository_type ) {
+			$theme           = $upgrader->theme_info();
+			$repository_file = $theme && $theme->exists() ? $theme->get_stylesheet() : '';
+			$admin_page      = 'themes.php';
+			$query_key       = 'stylesheet';
+			$nonce_prefix    = 'switch-theme_';
+		} else {
+			$repository_file = $upgrader->plugin_info();
+			$admin_page      = ( 'block' === $request['type'] ) ? 'blocks.php' : 'plugins.php';
+			$query_key       = 'plugin';
+			$nonce_prefix    = 'activate-plugin_';
+		}
 
 		$activate_url = '';
-		if ( $plugin_file ) {
+		if ( $repository_file ) {
 			$activate_url = add_query_arg(
 				array(
 					'action'   => 'activate',
-					'plugin'   => $plugin_file,
-					'_wpnonce' => wp_create_nonce( 'activate-plugin_' . $plugin_file ),
+					$query_key => $repository_file,
+					'_wpnonce' => wp_create_nonce( $nonce_prefix . $repository_file ),
 				),
 				self_admin_url( $admin_page )
 			);
@@ -481,7 +565,6 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 	 */
 	public function get_changelog( $request ) {
 		require_once ABSPATH . 'wp-admin/includes/discovery.php';
-		require_once ABSPATH . 'wp-admin/includes/plugin.php';
 
 		$repository = sanitize_text_field( $request['repository'] );
 
@@ -518,6 +601,8 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 
 		if ( 'plugins' === $third_party_item_type ) {
 			$third_party_items = get_plugins();
+		} elseif ( 'themes' === $third_party_item_type ) {
+			$third_party_items = retraceur_get_themes_data();
 		}
 
 		// A data array containing the properties we'll return.
@@ -592,7 +677,7 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 		// Set up Retraceur meta data.
 		$manifest     = $item['manifest'] ?? array();
 		$data['type'] = '';
-		if ( isset( $manifest['type'] ) && in_array( $manifest['type'], array( 'plugin', 'block' ), true ) ) {
+		if ( isset( $manifest['type'] ) && in_array( $manifest['type'], array_keys( $this->get_repository_types() ), true ) ) {
 			$data['type'] = $manifest['type'];
 		}
 
@@ -886,7 +971,7 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 			'type'               => array(
 				'description' => __( 'The type of Retraceur repository.' ),
 				'type'        => 'string',
-				'enum'        => array( 'plugin', 'block' ),
+				'enum'        => array_keys( $this->get_repository_types() ),
 				'context'     => array( 'view' ),
 			),
 			'requires_retraceur' => array(
