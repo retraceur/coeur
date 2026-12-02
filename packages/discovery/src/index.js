@@ -20,6 +20,7 @@ import discoveryStore from './store';
 import fields from './definitions/fields';
 import defaultLayouts from './definitions/layouts';
 import actions from './definitions/actions';
+import { getRepositoryTypeStrings } from './definitions/types';
 import RetraceurIcon from './assets/icon';
 
 /**
@@ -28,14 +29,15 @@ import RetraceurIcon from './assets/icon';
 import './discovery.scss';
 
 const Discovery = ( { settings } ) => {
-	const { pluginType } = settings;
+	const { repositoryType } = settings;
+	const typeStrings = getRepositoryTypeStrings( repositoryType );
 	const { setSettings } = useDispatch( discoveryStore );
 	const discoverySettings = useSelect( ( select ) => {
 		return select( discoveryStore ).getSettings();
 	}, [] );
 
 	// Set discovery settings.
-	if ( ! discoverySettings.pluginType ) {
+	if ( ! discoverySettings.repositoryType ) {
 		setSettings( settings );
 	}
 	const [ view, setView ] = useState( {
@@ -50,7 +52,7 @@ const Discovery = ( { settings } ) => {
 	} );
 	const { repositories, paginationInfo } = useSelect( ( select ) => {
 		return {
-			repositories:   select( discoveryStore ).getRepositories( pluginType, view.page, view.perPage ),
+			repositories:   select( discoveryStore ).getRepositories( repositoryType, view.page, view.perPage ),
 			paginationInfo: select( discoveryStore ).getRepositoriesPaginationInfo(),
 		};
 	}, [ view.page, view.perPage ] );
@@ -81,23 +83,14 @@ const Discovery = ( { settings } ) => {
 		<div className="retraceur-discovery-empty">
 			<RetraceurIcon />
 			<h2 className="retraceur-discovery-empty__heading">
-				{ 'block' === pluginType
-					? __( 'No available Blocks yet' )
-					: __( 'No available Plugins yet' )
-				}
+				{ typeStrings.emptyHeading }
 			</h2>
 			<p className="retraceur-discovery-empty__description">
-				{ 'block' === pluginType
-					? __( 'Get started by building & publishing a Block.' )
-					: __( 'Get started by building & publishing a Plugin.' )
-				}
+				{ typeStrings.emptyDescription }
 			</p>
 			<ExternalLink
 				className="button button-primary"
-				href={
-					/* translators: use the documentation URL of your language. */
-					__( 'https://retraceur.github.io/plugins/publish/' )
-				}
+				href={ typeStrings.docsUrl }
 			>
 				{ __( 'Read more about it' ) }
 			</ExternalLink>
