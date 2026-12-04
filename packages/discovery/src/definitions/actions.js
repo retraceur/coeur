@@ -21,6 +21,7 @@ import { __, sprintf } from '@wordpress/i18n';
 /**
  * Internal dependencies
  */
+import { getRepositoryTypeStrings } from './types';
 import discoveryStore from './../store';
 import { unlock } from '../lock-unlock';
 
@@ -61,7 +62,7 @@ const actions = [
 							version:      repository.version,
 							download_url: repository.download_url,
 							digest:       repository.digest ?? '',
-							type:         discoverySettings.pluginType,
+							type:         discoverySettings.repositoryType,
 						},
 					} );
 					setSuccess( true );
@@ -117,7 +118,7 @@ const actions = [
 			}
 
 			if ( success ) {
-				const itemsListUrl = discoverySettings.pluginType === 'block' ? 'blocks.php' : 'plugins.php';
+				const typeStrings = getRepositoryTypeStrings( discoverySettings.repositoryType );
 
 				return (
 					<>
@@ -136,18 +137,14 @@ const actions = [
 									variant="primary"
 									href={ installResult.activate_url }
 								>
-									{ discoverySettings.pluginType === 'block'
-										? __( 'Activate Block' )
-										: __( 'Activate Plugin' ) }
+									{ typeStrings.activateLabel }
 								</Button>
 							) }
 							<Button
 								variant="secondary"
-								href={ itemsListUrl }
+								href={ typeStrings.itemsListUrl }
 							>
-								{ discoverySettings.pluginType === 'block'
-									? __( 'Go to Blocks' )
-									: __( 'Go to Plugins' ) }
+								{ typeStrings.goToLabel }
 							</Button>
 						</div>
 					</>

@@ -88,13 +88,13 @@ export function isRequestingRepositories( state ) {
  * Returns the repositories.
  *
  * @param {Object} state Global application state.
- * @param {string} pluginType The type of plugin (block or regular).
+ * @param {string} repositoryType repository type (block, plugin or theme).
  * @param {number} page The current loaded page.
  * @param {number} perPage The number of items to include in a page.
  *
  * @return {Array} Repositories.
  */
-export function getRepositories( state, pluginType, page = 1, perPage = 10 ) {
+export function getRepositories( state, repositoryType, page = 1, perPage = 10 ) {
 	return state?.resultsByPage?.[ page ] ?? EMPTY_ARRAY;
 }
 

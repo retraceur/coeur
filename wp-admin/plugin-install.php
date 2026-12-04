@@ -21,12 +21,12 @@ require_once __DIR__ . '/admin.php';
 
 // Init discovery settings.
 $discovery_settings = array(
-	'pluginType' => $plugin_type,
-	'versions'   => array(
+	'repositoryType' => $plugin_type,
+	'versions'       => array(
 		'retraceur' => retraceur_get_version(),
 		'php'       => PHP_VERSION,
 	),
-	'dateFormat' => get_option( 'date_format' ),
+	'dateFormat'     => get_option( 'date_format' ),
 );
 
 if ( ! current_user_can( 'install_plugins' ) ) {

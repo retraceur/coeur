@@ -17,11 +17,16 @@ import {
 	receiveChangelog,
 } from './actions';
 
-export const getRepositories = ( pluginType, page = 1, perPage = 10 ) => async ( { dispatch } ) => {
+/**
+ * Returns the repository type (plugin, block or theme) set in the discovery settings.
+ */
+const getRepositoryType = ( select ) => select.getSettings()?.repositoryType || 'plugin';
+
+export const getRepositories = ( repositoryType, page = 1, perPage = 10 ) => async ( { dispatch } ) => {
 	try {
 		dispatch( fetchRepositories() );
 		const items = await apiFetch( {
-			path: `/wp/v2/discover/repositories?type=${ pluginType }&page=${ page }&per_page=${ perPage }`,
+			path: `/wp/v2/discover/repositories?type=${ repositoryType }&page=${ page }&per_page=${ perPage }`,
 		} );
 
 		const { repositories, total_items, total_pages } = items;
@@ -33,30 +38,32 @@ export const getRepositories = ( pluginType, page = 1, perPage = 10 ) => async (
 	} catch {}
 };
 
-export const getReleases = ( repository ) => async ( { dispatch } ) => {
+export const getReleases = ( repository ) => async ( { dispatch, select } ) => {
 	if ( ! repository ) {
 		return;
 	}
 
 	try {
 		dispatch( fetchReleases( repository ) );
+		const type = getRepositoryType( select );
 		const releases = await apiFetch( {
-			path: `/wp/v2/discover/releases?repository=${ repository }`,
+			path: `/wp/v2/discover/releases?repository=${ repository }&type=${ type }`,
 		} );
 
 		dispatch( receiveReleases( releases, repository ) );
 	} catch {}
 };
 
-export const getRepository = ( repository ) => async ( { dispatch } ) => {
+export const getRepository = ( repository ) => async ( { dispatch, select } ) => {
 	if ( ! repository ) {
 		return;
 	}
 
 	try {
 		dispatch( fetchRepository( repository ) );
+		const type = getRepositoryType( select );
 		const repositoryDetails = await apiFetch( {
-			path: `/wp/v2/discover/repository?name=${ repository }`,
+			path: `/wp/v2/discover/repository?name=${ repository }&type=${ type }`,
 		} );
 
 		dispatch( receiveRepository( repositoryDetails, repository ) );
@@ -70,15 +77,16 @@ export const getRepository = ( repository ) => async ( { dispatch } ) => {
  *
  * @param {string} repository The repository full name.
  */
-export const getChangelog = ( repository ) => async ( { dispatch } ) => {
+export const getChangelog = ( repository ) => async ( { dispatch, select } ) => {
 	if ( ! repository ) {
 		return;
 	}
 
 	try {
 		dispatch( fetchChangelog( repository ) );
+		const type = getRepositoryType( select );
 		const result = await apiFetch( {
-			path: `/wp/v2/discover/changelog?repository=${ repository }`,
+			path: `/wp/v2/discover/changelog?repository=${ repository }&type=${ type }`,
 		} );
 
 		dispatch( receiveChangelog( result.content, repository ) );

@@ -112,14 +112,14 @@ const reducer = ( state = {}, action ) => {
 				details: {
 					...state.details,
 					[ action.repository ]: {
-						...state.details[ action.repository ],
+						...state.details?.[ action.repository ],
 						is_installed: true,
 					},
 				},
 				repositoriesByFullName: {
 					...state.repositoriesByFullName,
 					[ action.repository ]: {
-						...state.repositoriesByFullName[ action.repository ],
+						...state.repositoriesByFullName?.[ action.repository ],
 						is_installed: true,
 					},
 				},
