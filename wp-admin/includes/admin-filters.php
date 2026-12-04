@@ -88,9 +88,6 @@ add_filter( 'allowed_options', 'option_update_filter' );
 add_action( 'admin_enqueue_scripts', array( 'WP_Internal_Pointers', 'enqueue_scripts' ) );
 add_action( 'user_register', array( 'WP_Internal_Pointers', 'dismiss_pointers_for_new_users' ) );
 
-// Theme Install hooks.
-add_action( 'install_themes_pre_theme-information', 'install_theme_information' );
-
 // User hooks.
 add_action( 'admin_init', 'default_password_nag_handler' );
 
