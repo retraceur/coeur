@@ -23,7 +23,7 @@ module.exports = {
 			'media.min': './wp-admin/js/media.js',
 			'password-strength-meter.min': './wp-admin/js/password-strength-meter.js',
 			'password-toggle.min': './wp-admin/js/password-toggle.js',
-			'plugin-install.min': './wp-admin/js/plugin-install.js',
+			'zip-install.min': './wp-admin/js/zip-install.js',
 			'post.min': './wp-admin/js/post.js',
 			'postbox.min': './wp-admin/js/postbox.js',
 			'privacy-tools.min': './wp-admin/js/privacy-tools.js',
