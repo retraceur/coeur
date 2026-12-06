@@ -23,7 +23,7 @@
  * @param {object=} settings.themes                          Slugs of themes in their different states.
  * @param {Array}   settings.themes.all                      Slugs of all themes.
  * @param {Array}   settings.themes.upgrade                  Slugs of themes with updates available.
- * @param {Arrat}   settings.themes.disabled                 Slugs of disabled themes.
+ * @param {Array}   settings.themes.disabled                 Slugs of disabled themes.
  * @param {object=} settings.totals                          Combined information for available update counts.
  * @param {number}  settings.totals.count                    Holds the amount of available updates.
  */
@@ -402,9 +402,9 @@
 		}
 
 		// Update list table filter navigation.
-		if ( 'plugins' === pagenow || 'plugins-network' === pagenow ) {
+		if ( 'plugins' === pagenow ) {
 			itemCount = settings.totals.counts.plugins;
-		} else if ( 'themes' === pagenow || 'themes-network' === pagenow ) {
+		} else if ( 'themes' === pagenow ) {
 			itemCount = settings.totals.counts.themes;
 		}
 
@@ -465,6 +465,27 @@
 	};
 
 	/**
+	 * Warns about a deprecated Ajax feature and returns a rejected promise.
+	 *
+	 * Used by the deprecated functions that used to send a request, so callers
+	 * chaining `.done()`, `.fail()` or `.always()` on the result do not throw.
+	 *
+	 * @since 5.0.0 Retraceur fork.
+	 * @private
+	 *
+	 * @param {string} message The deprecation message.
+	 * @return {$.promise} A rejected jQuery promise.
+	 */
+	wp.updates._deprecated = function( message ) {
+		console.warn( message );
+
+		return $.Deferred().reject( {
+			errorCode:    'deprecated_ajax_action',
+			errorMessage: message
+		} ).promise();
+	};
+
+	/**
 	 * Sends an Ajax request to the server to update a plugin.
 	 *
 	 * @since WP 4.2.0
@@ -480,7 +501,7 @@
 	 *                     decorated with an abort() method.
 	 */
 	wp.updates.updatePlugin = function( args ) {
-		console.warn( 'Updating Plugins using Ajax is deprecated since Retraceur 5.0.0.' );
+		return wp.updates._deprecated( 'Updating Plugins using Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
@@ -534,7 +555,7 @@
 	 *                     decorated with an abort() method.
 	 */
 	wp.updates.installPlugin = function( args ) {
-		console.warn( 'Installing Plugins using Ajax is deprecated since Retraceur 4.0.0.' );
+		return wp.updates._deprecated( 'Installing Plugins using Ajax is deprecated since Retraceur 4.0.0.' );
 	};
 
 	/**
@@ -616,32 +637,19 @@
 		wp.a11y.speak( __( 'Plugin dependencies check completed successfully.' ) );
 		$document.trigger( 'wp-check-plugin-dependencies-success', response );
 
-		if ( 'plugins-network' === pagenow || 'plugin-install-network' === pagenow ) {
-			buttonText = _x( 'Network Activate', 'plugin' );
-			ariaLabel  = sprintf(
-				/* translators: %s: Plugin name. */
-				_x( 'Network Activate %s', 'plugin' ),
-				response.pluginName
-			);
+		buttonText = _x( 'Activate', 'plugin' );
+		ariaLabel  = sprintf(
+			/* translators: %s: Plugin name. */
+			_x( 'Activate %s', 'plugin' ),
+			response.pluginName
+		);
 
-			$message
-				.attr( 'aria-label', ariaLabel )
-				.text( buttonText );
-		} else {
-			buttonText = _x( 'Activate', 'plugin' );
-			ariaLabel = sprintf(
-				/* translators: %s: Plugin name. */
-				_x( 'Activate %s', 'plugin' ),
-				response.pluginName
-			);
-
-			$message
-				.attr( 'aria-label', ariaLabel )
-				.attr( 'data-name', response.pluginName )
-				.attr( 'data-slug', response.slug )
-				.attr( 'data-plugin', response.plugin )
-				.text( buttonText );
-		}
+		$message
+			.attr( 'aria-label', ariaLabel )
+			.attr( 'data-name', response.pluginName )
+			.attr( 'data-slug', response.slug )
+			.attr( 'data-plugin', response.plugin )
+			.text( buttonText );
 
 		if ( 'plugin-information-footer' === $message.parent().attr( 'id' ) ) {
 			wp.updates.setCardButtonStatus(
@@ -731,7 +739,7 @@
 	 *                     decorated with an abort() method.
 	 */
 	wp.updates.activatePlugin = function( args ) {
-		console.warn( 'Activating Plugins using Ajax is deprecated since Retraceur 5.0.0.' );
+		return wp.updates._deprecated( 'Activating Plugins using Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
@@ -793,7 +801,7 @@
 	 * @param {string}  response.errorMessage The error that occurred.
 	 */
 	wp.updates.installImporterError = function( response ) {
-		console.log( 'Installing Plugins using Ajax is deprecated since Retraceur 4.0.0.');
+		console.warn( 'Installing Plugins using Ajax is deprecated since Retraceur 4.0.0.' );
 	};
 
 	/**
@@ -811,7 +819,7 @@
 	 *                     decorated with an abort() method.
 	 */
 	wp.updates.deletePlugin = function( args ) {
-		console.warn( 'Deleting Plugins via Ajax is deprecated since Retraceur 5.0.0.' );
+		return wp.updates._deprecated( 'Deleting Plugins via Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
@@ -860,7 +868,7 @@
 	 *                     decorated with an abort() method.
 	 */
 	wp.updates.updateTheme = function( args ) {
-		console.warn( 'Updating Themes via Ajax is deprecated since Retraceur 5.0.0.' );
+		return wp.updates._deprecated( 'Updating Themes via Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
@@ -909,7 +917,7 @@
 	 *                     decorated with an abort() method.
 	 */
 	wp.updates.installTheme = function( args ) {
-		console.warn( 'Installing Themes via Ajax is deprecated since Retraceur 5.0.0.' );
+		return wp.updates._deprecated( 'Installing Themes via Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
@@ -956,7 +964,7 @@
 	 *                     decorated with an abort() method.
 	 */
 	wp.updates.deleteTheme = function( args ) {
-		console.warn( 'deleting Themes via Ajax is deprecated since Retraceur 5.0.0.' );
+		return wp.updates._deprecated( 'Deleting Themes via Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
@@ -969,7 +977,7 @@
 	 * @param {string} response.slug Slug of the theme that was deleted.
 	 */
 	wp.updates.deleteThemeSuccess = function( response ) {
-		console.warn( 'deleting Themes via Ajax is deprecated since Retraceur 5.0.0.' );
+		console.warn( 'Deleting Themes via Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
@@ -984,7 +992,7 @@
 	 * @param {string} response.errorMessage The error that occurred.
 	 */
 	wp.updates.deleteThemeError = function( response ) {
-		console.warn( 'deleting Themes via Ajax is deprecated since Retraceur 5.0.0.' );
+		console.warn( 'Deleting Themes via Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
@@ -1019,6 +1027,9 @@
 		}
 
 		job = wp.updates.queue.shift();
+
+		// Replay the queued request, with its callbacks.
+		wp.updates.ajax( job.action, job.data );
 	};
 
 	/**
@@ -1213,7 +1224,8 @@
 	 */
 	wp.updates.isValidResponse = function( response, action ) {
 		var error = __( 'An error occurred during the update process. Please try again.' ),
-			errorMessage;
+			/* translators: %s: Error string for a failed update. */
+			errorMessage = __( 'Update failed: %s' );
 
 		// Make sure the response is a valid data object and not a Promise object.
 		if ( _.isObject( response ) && ! _.isFunction( response.always ) ) {
@@ -1374,59 +1386,16 @@
 		/**
 		 * Handles events after the credential modal was closed.
 		 *
+		 * Retraceur does not run update, install or delete requests with Ajax anymore,
+		 * so there is no original text to restore: only the running state is reset.
+		 *
 		 * @since WP 4.6.0
 		 *
 		 * @param {Event}  event Event interface.
-		 * @param {string} job   The install/update.delete request.
+		 * @param {string} job   The queued request.
 		 */
-		$document.on( 'credential-modal-cancel', function( event, job ) {
-			var $updatingMessage = $( '.updating-message' ),
-				$message, originalText;
-
-			if ( 'import' === pagenow ) {
-				$updatingMessage.removeClass( 'updating-message' );
-			} else if ( 'plugins' === pagenow || 'plugins-network' === pagenow ) {
-				if ( 'update-plugin' === job.action ) {
-					$message = $( 'tr[data-plugin="' + job.data.plugin + '"]' ).find( '.update-message' );
-				} else if ( 'delete-plugin' === job.action ) {
-					$message = $( '[data-plugin="' + job.data.plugin + '"]' ).find( '.row-actions a.delete' );
-				}
-			} else if ( 'themes' === pagenow || 'themes-network' === pagenow ) {
-				if ( 'update-theme' === job.action ) {
-					$message = $( '[data-slug="' + job.data.slug + '"]' ).find( '.update-message' );
-				} else if ( 'delete-theme' === job.action && 'themes-network' === pagenow ) {
-					$message = $( '[data-slug="' + job.data.slug + '"]' ).find( '.row-actions a.delete' );
-				} else if ( 'delete-theme' === job.action && 'themes' === pagenow ) {
-					$message = $( '.theme-actions .delete-theme' );
-				}
-			} else {
-				$message = $updatingMessage;
-			}
-
-			if ( $message && $message.hasClass( 'updating-message' ) ) {
-				originalText = $message.data( 'originaltext' );
-
-				if ( 'undefined' === typeof originalText ) {
-					originalText = $( '<p>' ).html( $message.find( 'p' ).data( 'originaltext' ) );
-				}
-
-				$message
-					.removeClass( 'updating-message' )
-					.html( originalText );
-
-				if ( 'plugin-install' === pagenow || 'plugin-install-network' === pagenow ) {
-					if ( 'update-plugin' === job.action ) {
-						$message.attr(
-							'aria-label',
-							sprintf(
-								/* translators: %s: Plugin name and version. */
-								_x( 'Update %s now', 'plugin' ),
-								$message.data( 'name' )
-							)
-						);
-					}
-				}
-			}
+		$document.on( 'credential-modal-cancel', function() {
+			$( '.updating-message' ).removeClass( 'updating-message' );
 
 			wp.a11y.speak( __( 'Update canceled.' ) );
 		} );

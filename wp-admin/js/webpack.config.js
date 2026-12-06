@@ -23,7 +23,6 @@ module.exports = {
 			'media.min': './wp-admin/js/media.js',
 			'password-strength-meter.min': './wp-admin/js/password-strength-meter.js',
 			'password-toggle.min': './wp-admin/js/password-toggle.js',
-			'zip-install.min': './wp-admin/js/zip-install.js',
 			'post.min': './wp-admin/js/post.js',
 			'postbox.min': './wp-admin/js/postbox.js',
 			'privacy-tools.min': './wp-admin/js/privacy-tools.js',
@@ -38,6 +37,7 @@ module.exports = {
 			'user-suggest.min': './wp-admin/js/user-suggest.js',
 			'word-count.min': './wp-admin/js/word-count.js',
 			'xfn.min': './wp-admin/js/xfn.js',
+			'zip-install.min': './wp-admin/js/zip-install.js',
         },
 		output: {
 			filename: '[name].js',

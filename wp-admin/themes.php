@@ -133,13 +133,10 @@ wp_localize_script(
 	array(
 		'themes'   => $themes,
 		'settings' => array(
-			'canInstall'    => ( ! is_multisite() && current_user_can( 'install_themes' ) ),
-			'installURI'    => ( ! is_multisite() && current_user_can( 'install_themes' ) ) ? admin_url( 'theme-install.php' ) : null,
 			'confirmDelete' => __( "Are you sure you want to delete this theme?\n\nClick 'Cancel' to go back, 'OK' to confirm the delete." ),
 			'adminUrl'      => parse_url( admin_url(), PHP_URL_PATH ),
 		),
 		'l10n'     => array(
-			'addNew'        => __( 'Add Theme' ),
 			'search'        => __( 'Search installed themes' ),
 			/* translators: %d: Number of themes. */
 			'themesFound'   => __( 'Number of Themes found: %d' ),
@@ -152,8 +149,11 @@ wp_localize_script(
 
 add_thickbox();
 wp_enqueue_script( 'theme' );
-wp_enqueue_script( 'zip-install' );
 wp_enqueue_script( 'updates' );
+
+if ( current_user_can( 'upload_themes' ) ) {
+	wp_enqueue_script( 'zip-install' );
+}
 
 require_once ABSPATH . 'wp-admin/admin-header.php';
 ?>
@@ -193,8 +193,10 @@ require_once ABSPATH . 'wp-admin/admin-header.php';
 		 *
 		 * @since WP 2.8.0
 		 * @since 5.0.0 Retraceur fork moved it inside Themes screen.
+		 *
+		 * @param int $paged Always 1, kept for backward compatibility.
 		 */
-		do_action( 'install_themes_upload' );
+		do_action( 'install_themes_upload', 1 );
 		?>
 	<?php endif; ?>
 	<hr class="wp-header-end">

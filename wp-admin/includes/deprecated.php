@@ -10,6 +10,51 @@
  * @subpackage Deprecated
  */
 
+// @deprecated 5.0.0 Retraceur fork. Kept for backward compatibility.
+$GLOBALS['themes_allowedtags'] = array(
+	'a'       => array(
+		'href'   => array(),
+		'title'  => array(),
+		'target' => array(),
+	),
+	'abbr'    => array( 'title' => array() ),
+	'acronym' => array( 'title' => array() ),
+	'code'    => array(),
+	'pre'     => array(),
+	'em'      => array(),
+	'strong'  => array(),
+	'div'     => array(),
+	'p'       => array(),
+	'ul'      => array(),
+	'ol'      => array(),
+	'li'      => array(),
+	'h1'      => array(),
+	'h2'      => array(),
+	'h3'      => array(),
+	'h4'      => array(),
+	'h5'      => array(),
+	'h6'      => array(),
+	'img'     => array(
+		'src'   => array(),
+		'class' => array(),
+		'alt'   => array(),
+	),
+);
+
+$GLOBALS['theme_field_defaults'] = array(
+	'description'  => true,
+	'sections'     => false,
+	'tested'       => true,
+	'requires'     => true,
+	'rating'       => true,
+	'downloaded'   => true,
+	'downloadlink' => true,
+	'last_updated' => true,
+	'homepage'     => true,
+	'tags'         => true,
+	'num_ratings'  => true,
+);
+
 /*
  * Deprecated functions come here to die.
  */
@@ -4463,17 +4508,6 @@ function install_themes_upload() {
 }
 
 /**
- * Prints a theme on the Install Themes pages.
- *
- * @deprecated WP 3.4.0
- *
- * @param object $theme
- */
-function display_theme( $theme ) {
-	_deprecated_function( __FUNCTION__, '3.4.0' );
-}
-
-/**
  * Displays theme content based on theme list.
  *
  * @since WP 2.8.0
@@ -4488,8 +4522,6 @@ function display_themes() {
  *
  * @since WP 2.8.0
  * @deprecated 5.0.0 Retraceur fork.
- *
- * @return never
  */
 function install_theme_information() {
 	_deprecated_function( __FUNCTION__, '5.0.0', '', true );
@@ -4507,36 +4539,12 @@ function install_theme_information() {
 function wp_ajax_query_themes() {
 	_deprecated_function( __FUNCTION__, '5.0.0', '', true );
 
-	foreach ( array( 'dashboard', 'featured', 'new', 'search', 'updated', 'upload' ) as $old_filter ) {
-		/**
-		 * Filters API request arguments for each Install Themes screen tab.
-		 *
-		 * The dynamic portion of the hook name, `$tab`, refers to the theme install
-		 * tab.
-		 *
-		 * Possible hook names include:
-		 *
-		 *  - `install_themes_table_api_args_dashboard`
-		 *  - `install_themes_table_api_args_featured`
-		 *  - `install_themes_table_api_args_new`
-		 *  - `install_themes_table_api_args_search`
-		 *  - `install_themes_table_api_args_updated`
-		 *  - `install_themes_table_api_args_upload`
-		 *
-		 * @since WP 3.7.0
-		 *
-		 * @param array|false $args Theme install API arguments.
-		 */
-		apply_filters_deprecated(
-			'install_themes_table_api_args_' . $old_filter,
-			array( false ),
-			'5.0.0',
-			'',
-			__( 'The WP .org Themes API is not supported by the Retraceur fork.' )
-		);
-	}
-
-	wp_send_json_error( array( 'error' => __( 'Updating a theme via Ajax is not supported by the Retraceur fork.' ) ) );
+	wp_send_json_error(
+		array(
+			'errorCode'    => 'deprecated_ajax_action',
+			'errorMessage' => __( 'Querying themes via Ajax is not supported by the Retraceur fork.' ),
+		)
+	);
 }
 
 /**
@@ -4552,7 +4560,12 @@ function wp_ajax_query_themes() {
 function wp_ajax_install_theme() {
 	_deprecated_function( __FUNCTION__, '5.0.0', '', true );
 
-	wp_send_json_error( array( 'error' => __( 'Installing a theme via Ajax is not supported by the Retraceur fork.' ) ) );
+	wp_send_json_error(
+		array(
+			'errorCode'    => 'deprecated_ajax_action',
+			'errorMessage' => __( 'Installing a theme via Ajax is not supported by the Retraceur fork.' ),
+		)
+	);
 }
 
 /**
@@ -4568,7 +4581,12 @@ function wp_ajax_install_theme() {
 function wp_ajax_update_theme() {
 	_deprecated_function( __FUNCTION__, '5.0.0', '', true );
 
-	wp_send_json_error( array( 'error' => __( 'Updating a theme via Ajax is not supported by the Retraceur fork.' ) ) );
+	wp_send_json_error(
+		array(
+			'errorCode'    => 'deprecated_ajax_action',
+			'errorMessage' => __( 'Updating a theme via Ajax is not supported by the Retraceur fork.' ),
+		)
+	);
 }
 
 /**
@@ -4584,7 +4602,12 @@ function wp_ajax_update_theme() {
 function wp_ajax_delete_theme() {
 	_deprecated_function( __FUNCTION__, '5.0.0', '', true );
 
-	wp_send_json_error( array( 'error' => __( 'Deleting a theme via Ajax is not supported by the Retraceur fork.' ) ) );
+	wp_send_json_error(
+		array(
+			'errorCode'    => 'deprecated_ajax_action',
+			'errorMessage' => __( 'Deleting a theme via Ajax is not supported by the Retraceur fork.' ),
+		)
+	);
 }
 
 /**
@@ -4598,7 +4621,12 @@ function wp_ajax_delete_theme() {
 function wp_ajax_edit_theme_plugin_file() {
 	_deprecated_function( __FUNCTION__, '5.0.0', '', true );
 
-	wp_send_json_error( array( 'error' => __( 'Editting a theme file via Ajax is not supported by the Retraceur fork.' ) ) );
+	wp_send_json_error(
+		array(
+			'code'    => 'deprecated_ajax_action',
+			'message' => __( 'Editing a theme or plugin file via Ajax is not supported by the Retraceur fork.' ),
+		)
+	);
 }
 
 /**

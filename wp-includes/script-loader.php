@@ -1187,7 +1187,9 @@ function wp_default_scripts( $scripts ) {
 		$scripts->set_translations( 'inline-edit-tax' );
 
 		$scripts->add( 'zip-install', "/wp-admin/js/zip-install$suffix.js", array( 'wp-dom-ready' ), false, 1 );
-		$scripts->set_translations( 'zip-install' );
+
+		// @deprecated 5.0.0 Retraceur fork. Alias of `zip-install`, kept for third-party code enqueueing the old handle.
+		$scripts->add( 'plugin-install', "/wp-admin/js/plugin-install$suffix.js", array( 'zip-install' ), false, 1 );
 
 		$scripts->add( 'site-health', "/wp-admin/js/site-health$suffix.js", array( 'clipboard', 'jquery', 'wp-util', 'wp-a11y', 'wp-api-request', 'wp-url', 'wp-i18n', 'wp-hooks' ), false, 1 );
 		$scripts->set_translations( 'site-health' );
