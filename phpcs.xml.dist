@@ -110,6 +110,7 @@
 	<exclude-pattern>/wp-content/object-cache\.php</exclude-pattern>
 	<exclude-pattern>/wp-content/php-error\.php</exclude-pattern>
 	<exclude-pattern>/wp-content/sunrise\.php</exclude-pattern>
+	<exclude-pattern>/wp-content/database/*</exclude-pattern>
 
 	<!-- Must-Use plugins. -->
 	<exclude-pattern>/wp-content/mu-plugins/*</exclude-pattern>
