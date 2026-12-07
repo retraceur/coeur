@@ -561,7 +561,7 @@ if ( $action ) {
 
 $wp_list_table->prepare_items();
 
-wp_enqueue_script( 'plugin-install' );
+wp_enqueue_script( 'zip-install' );
 add_screen_option( 'per_page', array( 'default' => 999 ) );
 
 if ( 'block' === $plugins_type ) {

@@ -23,7 +23,7 @@
  * @param {object=} settings.themes                          Slugs of themes in their different states.
  * @param {Array}   settings.themes.all                      Slugs of all themes.
  * @param {Array}   settings.themes.upgrade                  Slugs of themes with updates available.
- * @param {Arrat}   settings.themes.disabled                 Slugs of disabled themes.
+ * @param {Array}   settings.themes.disabled                 Slugs of disabled themes.
  * @param {object=} settings.totals                          Combined information for available update counts.
  * @param {number}  settings.totals.count                    Holds the amount of available updates.
  */
@@ -402,9 +402,9 @@
 		}
 
 		// Update list table filter navigation.
-		if ( 'plugins' === pagenow || 'plugins-network' === pagenow ) {
+		if ( 'plugins' === pagenow ) {
 			itemCount = settings.totals.counts.plugins;
-		} else if ( 'themes' === pagenow || 'themes-network' === pagenow ) {
+		} else if ( 'themes' === pagenow ) {
 			itemCount = settings.totals.counts.themes;
 		}
 
@@ -465,6 +465,27 @@
 	};
 
 	/**
+	 * Warns about a deprecated Ajax feature and returns a rejected promise.
+	 *
+	 * Used by the deprecated functions that used to send a request, so callers
+	 * chaining `.done()`, `.fail()` or `.always()` on the result do not throw.
+	 *
+	 * @since 5.0.0 Retraceur fork.
+	 * @private
+	 *
+	 * @param {string} message The deprecation message.
+	 * @return {$.promise} A rejected jQuery promise.
+	 */
+	wp.updates._deprecated = function( message ) {
+		console.warn( message );
+
+		return $.Deferred().reject( {
+			errorCode:    'deprecated_ajax_action',
+			errorMessage: message
+		} ).promise();
+	};
+
+	/**
 	 * Sends an Ajax request to the server to update a plugin.
 	 *
 	 * @since WP 4.2.0
@@ -480,7 +501,7 @@
 	 *                     decorated with an abort() method.
 	 */
 	wp.updates.updatePlugin = function( args ) {
-		console.warn( 'Updating Plugins using Ajax is deprecated since Retraceur 5.0.0.' );
+		return wp.updates._deprecated( 'Updating Plugins using Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
@@ -534,7 +555,7 @@
 	 *                     decorated with an abort() method.
 	 */
 	wp.updates.installPlugin = function( args ) {
-		console.warn( 'Installing Plugins using Ajax is deprecated since Retraceur 4.0.0.' );
+		return wp.updates._deprecated( 'Installing Plugins using Ajax is deprecated since Retraceur 4.0.0.' );
 	};
 
 	/**
@@ -616,32 +637,19 @@
 		wp.a11y.speak( __( 'Plugin dependencies check completed successfully.' ) );
 		$document.trigger( 'wp-check-plugin-dependencies-success', response );
 
-		if ( 'plugins-network' === pagenow || 'plugin-install-network' === pagenow ) {
-			buttonText = _x( 'Network Activate', 'plugin' );
-			ariaLabel  = sprintf(
-				/* translators: %s: Plugin name. */
-				_x( 'Network Activate %s', 'plugin' ),
-				response.pluginName
-			);
+		buttonText = _x( 'Activate', 'plugin' );
+		ariaLabel  = sprintf(
+			/* translators: %s: Plugin name. */
+			_x( 'Activate %s', 'plugin' ),
+			response.pluginName
+		);
 
-			$message
-				.attr( 'aria-label', ariaLabel )
-				.text( buttonText );
-		} else {
-			buttonText = _x( 'Activate', 'plugin' );
-			ariaLabel = sprintf(
-				/* translators: %s: Plugin name. */
-				_x( 'Activate %s', 'plugin' ),
-				response.pluginName
-			);
-
-			$message
-				.attr( 'aria-label', ariaLabel )
-				.attr( 'data-name', response.pluginName )
-				.attr( 'data-slug', response.slug )
-				.attr( 'data-plugin', response.plugin )
-				.text( buttonText );
-		}
+		$message
+			.attr( 'aria-label', ariaLabel )
+			.attr( 'data-name', response.pluginName )
+			.attr( 'data-slug', response.slug )
+			.attr( 'data-plugin', response.plugin )
+			.text( buttonText );
 
 		if ( 'plugin-information-footer' === $message.parent().attr( 'id' ) ) {
 			wp.updates.setCardButtonStatus(
@@ -731,7 +739,7 @@
 	 *                     decorated with an abort() method.
 	 */
 	wp.updates.activatePlugin = function( args ) {
-		console.warn( 'Activating Plugins using Ajax is deprecated since Retraceur 5.0.0.' );
+		return wp.updates._deprecated( 'Activating Plugins using Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
@@ -793,7 +801,7 @@
 	 * @param {string}  response.errorMessage The error that occurred.
 	 */
 	wp.updates.installImporterError = function( response ) {
-		console.log( 'Installing Plugins using Ajax is deprecated since Retraceur 4.0.0.');
+		console.warn( 'Installing Plugins using Ajax is deprecated since Retraceur 4.0.0.' );
 	};
 
 	/**
@@ -811,7 +819,7 @@
 	 *                     decorated with an abort() method.
 	 */
 	wp.updates.deletePlugin = function( args ) {
-		console.warn( 'Deleting Plugins via Ajax is deprecated since Retraceur 5.0.0.' );
+		return wp.updates._deprecated( 'Deleting Plugins via Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
@@ -850,6 +858,7 @@
 	 * Sends an Ajax request to the server to update a theme.
 	 *
 	 * @since WP 4.6.0
+	 * @deprecated 5.0.0 Retraceur fork.
 	 *
 	 * @param {Object}              args         Arguments.
 	 * @param {string}              args.slug    Theme stylesheet.
@@ -859,35 +868,7 @@
 	 *                     decorated with an abort() method.
 	 */
 	wp.updates.updateTheme = function( args ) {
-		var $notice;
-
-		args = _.extend( {
-			success: wp.updates.updateThemeSuccess,
-			error: wp.updates.updateThemeError
-		}, args );
-
-		if ( 'themes-network' === pagenow ) {
-			$notice = $( '[data-slug="' + args.slug + '"]' ).find( '.update-message' ).removeClass( 'notice-error' ).addClass( 'updating-message notice-warning' ).find( 'p' );
-
-		} else {
-			$notice = $( '#update-theme' ).closest( '.notice' ).removeClass( 'notice-large' );
-
-			$notice.find( 'h3' ).remove();
-
-			$notice = $notice.add( $( '[data-slug="' + args.slug + '"]' ).find( '.update-message' ) );
-			$notice = $notice.addClass( 'updating-message' ).find( 'p' );
-		}
-
-		if ( $notice.html() !== __( 'Updating...' ) ) {
-			$notice.data( 'originaltext', $notice.html() );
-		}
-
-		wp.a11y.speak( __( 'Updating... please wait.' ) );
-		$notice.text( __( 'Updating...' ) );
-
-		$document.trigger( 'wp-theme-updating', args );
-
-		return wp.updates.ajax( 'update-theme', args );
+		return wp.updates._deprecated( 'Updating Themes via Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
@@ -895,6 +876,7 @@
 	 *
 	 * @since WP 4.6.0
 	 * @since WP 5.5.0 Auto-update "time to next update" text cleared.
+	 * @deprecated 5.0.0 Retraceur fork.
 	 *
 	 * @param {Object} response
 	 * @param {string} response.slug       Slug of the theme to be updated.
@@ -903,48 +885,14 @@
 	 * @param {string} response.newVersion New version of the theme.
 	 */
 	wp.updates.updateThemeSuccess = function( response ) {
-		var isModalOpen    = $( 'body.modal-open' ).length,
-			$theme         = $( '[data-slug="' + response.slug + '"]' ),
-			updatedMessage = {
-				className: 'updated-message notice-success notice-alt',
-				message:   _x( 'Updated!', 'theme' )
-			},
-			$notice, newText;
-
-		if ( 'themes-network' === pagenow ) {
-			$notice = $theme.find( '.update-message' );
-
-			// Update the version number in the row.
-			newText = $theme.find( '.theme-version-author-uri' ).html().replace( response.oldVersion, response.newVersion );
-			$theme.find( '.theme-version-author-uri' ).html( newText );
-		} else {
-			$notice = $( '.theme-info .notice' ).add( $theme.find( '.update-message' ) );
-
-			// Focus on Customize button after updating.
-			if ( isModalOpen ) {
-				$( '.load-customize:visible' ).trigger( 'focus' );
-			} else {
-				$theme.find( '.load-customize' ).trigger( 'focus' );
-			}
-		}
-
-		wp.updates.addAdminNotice( _.extend( { selector: $notice }, updatedMessage ) );
-		wp.a11y.speak( __( 'Update completed successfully.' ) );
-
-		wp.updates.decrementCount( 'theme' );
-
-		$document.trigger( 'wp-theme-update-success', response );
-
-		// Show updated message after modal re-rendered.
-		if ( isModalOpen && 'customize' !== pagenow ) {
-			$( '.theme-info .theme-author' ).after( wp.updates.adminNotice( updatedMessage ) );
-		}
+		console.warn( 'Updating Themes via Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
 	 * Updates the UI appropriately after a failed theme update.
 	 *
 	 * @since WP 4.6.0
+	 * @deprecated 5.0.0 Retraceur fork.
 	 *
 	 * @param {Object} response              Response from the server.
 	 * @param {string} response.slug         Slug of the theme to be updated.
@@ -952,45 +900,14 @@
 	 * @param {string} response.errorMessage The error that occurred.
 	 */
 	wp.updates.updateThemeError = function( response ) {
-		var $theme       = $( '[data-slug="' + response.slug + '"]' ),
-			errorMessage = sprintf(
-				/* translators: %s: Error string for a failed update. */
-				 __( 'Update failed: %s' ),
-				response.errorMessage
-			),
-			$notice;
-
-		if ( ! wp.updates.isValidResponse( response, 'update' ) ) {
-			return;
-		}
-
-		if ( wp.updates.maybeHandleCredentialError( response, 'update-theme' ) ) {
-			return;
-		}
-
-		if ( 'themes-network' === pagenow ) {
-			$notice = $theme.find( '.update-message ' );
-		} else {
-			$notice = $( '.theme-info .notice' ).add( $theme.find( '.notice' ) );
-
-			$( 'body.modal-open' ).length ? $( '.load-customize:visible' ).trigger( 'focus' ) : $theme.find( '.load-customize' ).trigger( 'focus');
-		}
-
-		wp.updates.addAdminNotice( {
-			selector:  $notice,
-			className: 'update-message notice-error notice-alt is-dismissible',
-			message:   errorMessage
-		} );
-
-		wp.a11y.speak( errorMessage );
-
-		$document.trigger( 'wp-theme-update-error', response );
+		console.warn( 'Updating Themes via Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
 	 * Sends an Ajax request to the server to install a theme.
 	 *
 	 * @since WP 4.6.0
+	 * @deprecated 5.0.0 Retraceur fork.
 	 *
 	 * @param {Object}               args
 	 * @param {string}               args.slug    Theme stylesheet.
@@ -1000,44 +917,14 @@
 	 *                     decorated with an abort() method.
 	 */
 	wp.updates.installTheme = function( args ) {
-		var $message = $( '.theme-install[data-slug="' + args.slug + '"]' );
-
-		args = _.extend( {
-			success: wp.updates.installThemeSuccess,
-			error: wp.updates.installThemeError
-		}, args );
-
-		$message.addClass( 'updating-message' );
-		$message.parents( '.theme' ).addClass( 'focus' );
-		if ( $message.html() !== __( 'Installing...' ) ) {
-			$message.data( 'originaltext', $message.html() );
-		}
-
-		$message
-			.attr(
-				'aria-label',
-				sprintf(
-					/* translators: %s: Theme name and version. */
-					_x( 'Installing %s...', 'theme' ),
-					$message.data( 'name' )
-				)
-			)
-			.text( __( 'Installing...' ) );
-
-		wp.a11y.speak( __( 'Installing... please wait.' ) );
-
-		// Remove previous error messages, if any.
-		$( '.install-theme-info, [data-slug="' + args.slug + '"]' ).removeClass( 'theme-install-failed' ).find( '.notice.notice-error' ).remove();
-
-		$document.trigger( 'wp-theme-installing', args );
-
-		return wp.updates.ajax( 'install-theme', args );
+		return wp.updates._deprecated( 'Installing Themes via Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
 	 * Updates the UI appropriately after a successful theme install.
 	 *
 	 * @since WP 4.6.0
+	 * @deprecated 5.0.0 Retraceur fork.
 	 *
 	 * @param {Object} response              Response from the server.
 	 * @param {string} response.slug         Slug of the theme to be installed.
@@ -1045,78 +932,14 @@
 	 * @param {string} response.activateUrl  URL to activate the just installed theme.
 	 */
 	wp.updates.installThemeSuccess = function( response ) {
-		var $card = $( '.wp-full-overlay-header, [data-slug=' + response.slug + ']' ),
-			$message;
-
-		$document.trigger( 'wp-theme-install-success', response );
-
-		$message = $card.find( '.button-primary' )
-			.removeClass( 'updating-message' )
-			.addClass( 'updated-message disabled' )
-			.attr(
-				'aria-label',
-				sprintf(
-					/* translators: %s: Theme name and version. */
-					_x( '%s installed!', 'theme' ),
-					response.themeName
-				)
-			)
-			.text( _x( 'Installed!', 'theme' ) );
-
-		wp.a11y.speak( __( 'Installation completed successfully.' ) );
-
-		setTimeout( function() {
-
-			if ( response.activateUrl ) {
-
-				// Transform the 'Install' button into an 'Activate' button.
-				$message
-					.attr( 'href', response.activateUrl )
-					.removeClass( 'theme-install updated-message disabled' )
-					.addClass( 'activate' );
-
-				if ( 'themes-network' === pagenow ) {
-					$message
-						.attr(
-							'aria-label',
-							sprintf(
-								/* translators: %s: Theme name. */
-								_x( 'Network Activate %s', 'theme' ),
-								response.themeName
-							)
-						)
-						.text( __( 'Network Enable' ) );
-				} else {
-					$message
-						.attr(
-							'aria-label',
-							sprintf(
-								/* translators: %s: Theme name. */
-								_x( 'Activate %s', 'theme' ),
-								response.themeName
-							)
-						)
-						.text( _x( 'Activate', 'theme' ) );
-				}
-			}
-
-			if ( response.customizeUrl ) {
-
-				// Transform the 'Preview' button into a 'Live Preview' button.
-				$message.siblings( '.preview' ).replaceWith( function () {
-					return $( '<a>' )
-						.attr( 'href', response.customizeUrl )
-						.addClass( 'button load-customize' )
-						.text( __( 'Customize' ) );
-				} );
-			}
-		}, 1000 );
+		console.warn( 'Installing Themes via Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
 	 * Updates the UI appropriately after a failed theme install.
 	 *
 	 * @since WP 4.6.0
+	 * @deprecated 5.0.0 Retraceur fork.
 	 *
 	 * @param {Object} response              Response from the server.
 	 * @param {string} response.slug         Slug of the theme to be installed.
@@ -1124,54 +947,14 @@
 	 * @param {string} response.errorMessage The error that occurred.
 	 */
 	wp.updates.installThemeError = function( response ) {
-		var $card, $button,
-			errorMessage = sprintf(
-				/* translators: %s: Error string for a failed installation. */
-				__( 'Installation failed: %s' ),
-				response.errorMessage
-			),
-			$message     = wp.updates.adminNotice( {
-				className: 'update-message notice-error notice-alt',
-				message:   errorMessage
-			} );
-
-		if ( ! wp.updates.isValidResponse( response, 'install' ) ) {
-			return;
-		}
-
-		if ( wp.updates.maybeHandleCredentialError( response, 'install-theme' ) ) {
-			return;
-		}
-
-		if ( $document.find( 'body' ).hasClass( 'full-overlay-active' ) ) {
-			$button = $( '.theme-install[data-slug="' + response.slug + '"]' );
-			$card   = $( '.install-theme-info' ).prepend( $message );
-		} else {
-			$card   = $( '[data-slug="' + response.slug + '"]' ).removeClass( 'focus' ).addClass( 'theme-install-failed' ).append( $message );
-			$button = $card.find( '.theme-install' );
-		}
-
-		$button
-			.removeClass( 'updating-message' )
-			.attr(
-				'aria-label',
-				sprintf(
-					/* translators: %s: Theme name and version. */
-					_x( '%s installation failed', 'theme' ),
-					$button.data( 'name' )
-				)
-			)
-			.text( __( 'Installation failed.' ) );
-
-		wp.a11y.speak( errorMessage, 'assertive' );
-
-		$document.trigger( 'wp-theme-install-error', response );
+		console.warn( 'Installing Themes via Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
 	 * Sends an Ajax request to the server to delete a theme.
 	 *
 	 * @since WP 4.6.0
+	 * @deprecated 5.0.0 Retraceur fork.
 	 *
 	 * @param {Object}              args
 	 * @param {string}              args.slug    Theme stylesheet.
@@ -1181,107 +964,27 @@
 	 *                     decorated with an abort() method.
 	 */
 	wp.updates.deleteTheme = function( args ) {
-		var $button;
-
-		if ( 'themes' === pagenow ) {
-			$button = $( '.theme-actions .delete-theme' );
-		} else if ( 'themes-network' === pagenow ) {
-			$button = $( '[data-slug="' + args.slug + '"]' ).find( '.row-actions a.delete' );
-		}
-
-		args = _.extend( {
-			success: wp.updates.deleteThemeSuccess,
-			error: wp.updates.deleteThemeError
-		}, args );
-
-		if ( $button && $button.html() !== __( 'Deleting...' ) ) {
-			$button
-				.data( 'originaltext', $button.html() )
-				.text( __( 'Deleting...' ) );
-		}
-
-		wp.a11y.speak( __( 'Deleting...' ) );
-
-		// Remove previous error messages, if any.
-		$( '.theme-info .update-message' ).remove();
-
-		$document.trigger( 'wp-theme-deleting', args );
-
-		return wp.updates.ajax( 'delete-theme', args );
+		return wp.updates._deprecated( 'Deleting Themes via Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
 	 * Updates the UI appropriately after a successful theme deletion.
 	 *
 	 * @since WP 4.6.0
+	 * @deprecated 5.0.0 Retraceur fork.
 	 *
 	 * @param {Object} response      Response from the server.
 	 * @param {string} response.slug Slug of the theme that was deleted.
 	 */
 	wp.updates.deleteThemeSuccess = function( response ) {
-		var $themeRows = $( '[data-slug="' + response.slug + '"]' );
-
-		if ( 'themes-network' === pagenow ) {
-
-			// Removes the theme and updates rows.
-			$themeRows.css( { backgroundColor: '#faafaa' } ).fadeOut( 350, function() {
-				var $views     = $( '.subsubsub' ),
-					$themeRow  = $( this ),
-					themes     = settings.themes,
-					deletedRow = wp.template( 'item-deleted-row' );
-
-				if ( ! $themeRow.hasClass( 'plugin-update-tr' ) ) {
-					$themeRow.after(
-						deletedRow( {
-							slug:    response.slug,
-							colspan: $( '#bulk-action-form' ).find( 'thead th:not(.hidden), thead td' ).length,
-							name:    $themeRow.find( '.theme-title strong' ).text()
-						} )
-					);
-				}
-
-				$themeRow.remove();
-
-				// Remove theme from update count.
-				if ( -1 !== _.indexOf( themes.upgrade, response.slug ) ) {
-					themes.upgrade = _.without( themes.upgrade, response.slug );
-					wp.updates.decrementCount( 'theme' );
-				}
-
-				// Remove from views.
-				if ( -1 !== _.indexOf( themes.disabled, response.slug ) ) {
-					themes.disabled = _.without( themes.disabled, response.slug );
-					if ( themes.disabled.length ) {
-						$views.find( '.disabled .count' ).text( '(' + themes.disabled.length + ')' );
-					} else {
-						$views.find( '.disabled' ).remove();
-					}
-				}
-
-				themes.all = _.without( themes.all, response.slug );
-
-				// There is always at least one theme available.
-				$views.find( '.all .count' ).text( '(' + themes.all.length + ')' );
-			} );
-		}
-
-		// DecrementCount from update count.
-		if ( 'themes' === pagenow ) {
-		    var theme = _.find( _wpThemeSettings.themes, { id: response.slug } );
-		    if ( theme.hasUpdate ) {
-		        wp.updates.decrementCount( 'theme' );
-		    }
-		}
-
-		wp.a11y.speak( _x( 'Deleted!', 'theme' ) );
-
-		$document.trigger( 'wp-theme-delete-success', response );
+		console.warn( 'Deleting Themes via Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
 	 * Updates the UI appropriately after a failed theme deletion.
 	 *
 	 * @since WP 4.6.0
+	 * @deprecated 5.0.0 Retraceur fork.
 	 *
 	 * @param {Object} response              Response from the server.
 	 * @param {string} response.slug         Slug of the theme to be deleted.
@@ -1289,47 +992,7 @@
 	 * @param {string} response.errorMessage The error that occurred.
 	 */
 	wp.updates.deleteThemeError = function( response ) {
-		var $themeRow    = $( 'tr.inactive[data-slug="' + response.slug + '"]' ),
-			$button      = $( '.theme-actions .delete-theme' ),
-			updateRow    = wp.template( 'item-update-row' ),
-			$updateRow   = $themeRow.siblings( '#' + response.slug + '-update' ),
-			errorMessage = sprintf(
-				/* translators: %s: Error string for a failed deletion. */
-				__( 'Deletion failed: %s' ),
-				response.errorMessage
-			),
-			$message     = wp.updates.adminNotice( {
-				className: 'update-message notice-error notice-alt',
-				message:   errorMessage
-			} );
-
-		if ( wp.updates.maybeHandleCredentialError( response, 'delete-theme' ) ) {
-			return;
-		}
-
-		if ( 'themes-network' === pagenow ) {
-			if ( ! $updateRow.length ) {
-				$themeRow.addClass( 'update' ).after(
-					updateRow( {
-						slug: response.slug,
-						colspan: $( '#bulk-action-form' ).find( 'thead th:not(.hidden), thead td' ).length,
-						content: $message
-					} )
-				);
-			} else {
-				// Remove previous error messages, if any.
-				$updateRow.find( '.notice-error' ).remove();
-				$updateRow.find( '.plugin-update' ).append( $message );
-			}
-		} else {
-			$( '.theme-info .theme-description' ).before( $message );
-		}
-
-		$button.html( $button.data( 'originaltext' ) );
-
-		wp.a11y.speak( errorMessage, 'assertive' );
-
-		$document.trigger( 'wp-theme-delete-error', response );
+		console.warn( 'Deleting Themes via Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
@@ -1365,23 +1028,8 @@
 
 		job = wp.updates.queue.shift();
 
-		// Handle a queue job.
-		switch ( job.action ) {
-			case 'install-theme':
-				wp.updates.installTheme( job.data );
-				break;
-
-			case 'update-theme':
-				wp.updates.updateTheme( job.data );
-				break;
-
-			case 'delete-theme':
-				wp.updates.deleteTheme( job.data );
-				break;
-
-			default:
-				break;
-		}
+		// Replay the queued request, with its callbacks.
+		wp.updates.ajax( job.action, job.data );
 	};
 
 	/**
@@ -1576,7 +1224,8 @@
 	 */
 	wp.updates.isValidResponse = function( response, action ) {
 		var error = __( 'An error occurred during the update process. Please try again.' ),
-			errorMessage;
+			/* translators: %s: Error string for a failed update. */
+			errorMessage = __( 'Update failed: %s' );
 
 		// Make sure the response is a valid data object and not a Promise object.
 		if ( _.isObject( response ) && ! _.isFunction( response.always ) ) {
@@ -1737,115 +1386,18 @@
 		/**
 		 * Handles events after the credential modal was closed.
 		 *
+		 * Retraceur does not run update, install or delete requests with Ajax anymore,
+		 * so there is no original text to restore: only the running state is reset.
+		 *
 		 * @since WP 4.6.0
 		 *
 		 * @param {Event}  event Event interface.
-		 * @param {string} job   The install/update.delete request.
+		 * @param {string} job   The queued request.
 		 */
-		$document.on( 'credential-modal-cancel', function( event, job ) {
-			var $updatingMessage = $( '.updating-message' ),
-				$message, originalText;
-
-			if ( 'import' === pagenow ) {
-				$updatingMessage.removeClass( 'updating-message' );
-			} else if ( 'plugins' === pagenow || 'plugins-network' === pagenow ) {
-				if ( 'update-plugin' === job.action ) {
-					$message = $( 'tr[data-plugin="' + job.data.plugin + '"]' ).find( '.update-message' );
-				} else if ( 'delete-plugin' === job.action ) {
-					$message = $( '[data-plugin="' + job.data.plugin + '"]' ).find( '.row-actions a.delete' );
-				}
-			} else if ( 'themes' === pagenow || 'themes-network' === pagenow ) {
-				if ( 'update-theme' === job.action ) {
-					$message = $( '[data-slug="' + job.data.slug + '"]' ).find( '.update-message' );
-				} else if ( 'delete-theme' === job.action && 'themes-network' === pagenow ) {
-					$message = $( '[data-slug="' + job.data.slug + '"]' ).find( '.row-actions a.delete' );
-				} else if ( 'delete-theme' === job.action && 'themes' === pagenow ) {
-					$message = $( '.theme-actions .delete-theme' );
-				}
-			} else {
-				$message = $updatingMessage;
-			}
-
-			if ( $message && $message.hasClass( 'updating-message' ) ) {
-				originalText = $message.data( 'originaltext' );
-
-				if ( 'undefined' === typeof originalText ) {
-					originalText = $( '<p>' ).html( $message.find( 'p' ).data( 'originaltext' ) );
-				}
-
-				$message
-					.removeClass( 'updating-message' )
-					.html( originalText );
-
-				if ( 'plugin-install' === pagenow || 'plugin-install-network' === pagenow ) {
-					if ( 'update-plugin' === job.action ) {
-						$message.attr(
-							'aria-label',
-							sprintf(
-								/* translators: %s: Plugin name and version. */
-								_x( 'Update %s now', 'plugin' ),
-								$message.data( 'name' )
-							)
-						);
-					}
-				}
-			}
+		$document.on( 'credential-modal-cancel', function() {
+			$( '.updating-message' ).removeClass( 'updating-message' );
 
 			wp.a11y.speak( __( 'Update canceled.' ) );
-		} );
-
-		/**
-		 * Click handler for theme updates.
-		 *
-		 * @since WP 4.6.0
-		 *
-		 * @param {Event} event Event interface.
-		 */
-		$document.on( 'click', '.themes-php.network-admin .update-link', function( event ) {
-			var $message  = $( event.target ),
-				$themeRow = $message.parents( 'tr' );
-
-			event.preventDefault();
-
-			if ( $message.hasClass( 'updating-message' ) || $message.hasClass( 'button-disabled' ) ) {
-				return;
-			}
-
-			wp.updates.maybeRequestFilesystemCredentials( event );
-
-			// Return the user to the input box of the theme's table row after closing the modal.
-			wp.updates.$elToReturnFocusToFromCredentialsModal = $themeRow.find( '.check-column input' );
-			wp.updates.updateTheme( {
-				slug: $themeRow.data( 'slug' )
-			} );
-		} );
-
-		/**
-		 * Click handler for theme deletions.
-		 *
-		 * @since WP 4.6.0
-		 *
-		 * @param {Event} event Event interface.
-		 */
-		$document.on( 'click', '.themes-php.network-admin a.delete', function( event ) {
-			var $themeRow = $( event.target ).parents( 'tr' ),
-				confirmMessage = sprintf(
-					/* translators: %s: Plugin/Theme name. */
-					__( 'Are you sure you want to delete %s?' ),
-					$themeRow.find( '.theme-title strong' ).text()
-				);
-
-			event.preventDefault();
-
-			if ( ! window.confirm( confirmMessage ) ) {
-				return;
-			}
-
-			wp.updates.maybeRequestFilesystemCredentials( event );
-
-			wp.updates.deleteTheme( {
-				slug: $themeRow.data( 'slug' )
-			} );
 		} );
 
 		if ( $pluginInstallSearch.length ) {

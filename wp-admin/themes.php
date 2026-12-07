@@ -133,13 +133,10 @@ wp_localize_script(
 	array(
 		'themes'   => $themes,
 		'settings' => array(
-			'canInstall'    => ( ! is_multisite() && current_user_can( 'install_themes' ) ),
-			'installURI'    => ( ! is_multisite() && current_user_can( 'install_themes' ) ) ? admin_url( 'theme-install.php' ) : null,
 			'confirmDelete' => __( "Are you sure you want to delete this theme?\n\nClick 'Cancel' to go back, 'OK' to confirm the delete." ),
 			'adminUrl'      => parse_url( admin_url(), PHP_URL_PATH ),
 		),
 		'l10n'     => array(
-			'addNew'        => __( 'Add Theme' ),
 			'search'        => __( 'Search installed themes' ),
 			/* translators: %d: Number of themes. */
 			'themesFound'   => __( 'Number of Themes found: %d' ),
@@ -154,6 +151,10 @@ add_thickbox();
 wp_enqueue_script( 'theme' );
 wp_enqueue_script( 'updates' );
 
+if ( current_user_can( 'upload_themes' ) ) {
+	wp_enqueue_script( 'zip-install' );
+}
+
 require_once ABSPATH . 'wp-admin/admin-header.php';
 ?>
 
@@ -162,7 +163,41 @@ require_once ABSPATH . 'wp-admin/admin-header.php';
 		<span class="title-count theme-count"><?php echo ! empty( $_GET['search'] ) ? __( '&hellip;' ) : count( $themes ); ?></span>
 	</h1>
 	<?php if ( ! is_multisite() && current_user_can( 'install_themes' ) ) : ?>
-		<a href="<?php echo esc_url( admin_url( 'theme-install.php' ) ); ?>" class="hide-if-no-js page-title-action"><?php esc_html_e( 'Add Theme' ); ?></a>
+		&nbsp;<button type="button" class="upload-view-toggle page-title-action hide-if-no-js" aria-expanded="false"><?php esc_html_e( 'Upload Theme' ); ?></button>
+		<?php
+		/**
+		 * Fires before the Theme upload form is loaded.
+		 *
+		 * @since WP 2.8.0
+		 * @since 5.0.0 Retraceur fork moved it inside Themes screen.
+		 */
+		do_action( 'install_themes_pre_upload' );
+		?>
+		<div class="upload-theme">
+			<p class="install-help"><?php esc_html_e( 'If you have a theme in a .zip format, you may install or update it by uploading it here.' ); ?></p>
+			<form method="post" enctype="multipart/form-data" class="wp-upload-form" action="<?php echo esc_url( self_admin_url( 'update.php?action=upload-theme' ) ); ?>">
+				<?php wp_nonce_field( 'theme-upload' ); ?>
+				<label class="screen-reader-text" for="themezip">
+					<?php
+					/* translators: Hidden accessibility text. */
+					esc_html_e( 'Theme zip file' );
+					?>
+				</label>
+				<input type="file" id="themezip" name="themezip" accept=".zip" />
+				<?php submit_button( _x( 'Install Now', 'theme' ), '', 'install-theme-submit', false ); ?>
+			</form>
+		</div>
+		<?php
+		/**
+		 * Fires before the Theme upload form is loaded.
+		 *
+		 * @since WP 2.8.0
+		 * @since 5.0.0 Retraceur fork moved it inside Themes screen.
+		 *
+		 * @param int $paged Always 1, kept for backward compatibility.
+		 */
+		do_action( 'install_themes_upload', 1 );
+		?>
 	<?php endif; ?>
 	<hr class="wp-header-end">
 	<form class="search-form search-themes"><p class="search-box"></p></form>

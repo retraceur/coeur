@@ -40,9 +40,6 @@ themes.announceThemeDebounced = _.debounce( function( model ) {
 	wp.a11y.speak( l10n.themeViewed.replace( '%s', name ) );
 }, 500 );
 
-// Shortcut for isInstall check.
-themes.isInstall = !! themes.data.settings.isInstall;
-
 // Setup app structure.
 _.extend( themes, { model: {}, view: {}, routes: {}, router: {}, template: wp.template });
 
@@ -268,100 +265,12 @@ themes.Collection = Backbone.Collection.extend({
 	count: false,
 
 	/*
-	 * Handles requests for more themes and caches results.
+	 * Used to handle requests for more themes and cache the results.
 	 *
-	 *
-	 * When we are missing a cache object we fire an apiCall()
-	 * which triggers events of `query:success` or `query:fail`.
+	 * @deprecated 5.0.0 Retraceur fork.
 	 */
 	query: function( request ) {
-		/**
-		 * @static
-		 * @type Array
-		 */
-		var queries = this.queries,
-			self = this,
-			query, isPaginated, count;
-
-		// Store current query request args
-		// for later use with the event `theme:end`.
-		this.currentQuery.request = request;
-
-		// Search the query cache for matches.
-		query = _.find( queries, function( query ) {
-			return _.isEqual( query.request, request );
-		});
-
-		// If the request matches the stored currentQuery.request
-		// it means we have a paginated request.
-		isPaginated = _.has( request, 'page' );
-
-		// Reset the internal api page counter for non-paginated queries.
-		if ( ! isPaginated ) {
-			this.currentQuery.page = 1;
-		}
-
-		// Otherwise, send a new API call and add it to the cache.
-		if ( ! query && ! isPaginated ) {
-			query = this.apiCall( request ).done( function( data ) {
-
-				// Update the collection with the queried data.
-				if ( data.themes ) {
-					self.reset( data.themes );
-					count = data.info.results;
-					// Store the results and the query request.
-					queries.push( { themes: data.themes, request: request, total: count } );
-				}
-
-				// Trigger a collection refresh event
-				// and a `query:success` event with a `count` argument.
-				self.trigger( 'themes:update' );
-				self.trigger( 'query:success', count );
-
-				if ( data.themes && data.themes.length === 0 ) {
-					self.trigger( 'query:empty' );
-				}
-
-			}).fail( function() {
-				self.trigger( 'query:fail' );
-			});
-		} else {
-			// If it's a paginated request we need to fetch more themes...
-			if ( isPaginated ) {
-				return this.apiCall( request, isPaginated ).done( function( data ) {
-					// Add the new themes to the current collection.
-					// @todo Update counter.
-					self.add( data.themes );
-					self.trigger( 'query:success' );
-
-					// We are done loading themes for now.
-					self.loadingThemes = false;
-
-				}).fail( function() {
-					self.trigger( 'query:fail' );
-				});
-			}
-
-			if ( query.themes.length === 0 ) {
-				self.trigger( 'query:empty' );
-			} else {
-				$( 'body' ).removeClass( 'no-results' );
-			}
-
-			// Only trigger an update event since we already have the themes
-			// on our cached object.
-			if ( _.isNumber( query.total ) ) {
-				this.count = query.total;
-			}
-
-			this.reset( query.themes );
-			if ( ! query.total ) {
-				this.count = this.length;
-			}
-
-			this.trigger( 'themes:update' );
-			this.trigger( 'query:success', this.count );
-		}
+		console.warn( '[DEPRECATED] the query function is deprecated since Retraceur 5.0.0.' );
 	},
 
 	// Local cache array for API queries.
@@ -375,21 +284,8 @@ themes.Collection = Backbone.Collection.extend({
 
 	// Send request to distant Themes API.
 	apiCall: function( request, paginated ) {
-		return wp.ajax.send( 'query-themes', {
-			data: {
-				// Request data.
-				request: _.extend({
-					per_page: 100
-				}, request)
-			},
-
-			beforeSend: function() {
-				if ( ! paginated ) {
-					// Spin it.
-					$( 'body' ).addClass( 'loading-content' ).removeClass( 'no-results' );
-				}
-			}
-		});
+		// @deprecated 5.0.0 Retraceur fork.
+		console.warn( '[DEPRECATED] the apiCall function is deprecated since Retraceur 5.0.0.' );
 	},
 
 	// Static status controller for when we are loading themes.
@@ -411,13 +307,11 @@ themes.view.Theme = wp.Backbone.View.extend({
 	html: themes.template( 'theme' ),
 
 	events: {
-		'click': themes.isInstall ? 'preview': 'expand',
-		'keydown': themes.isInstall ? 'preview': 'expand',
-		'touchend': themes.isInstall ? 'preview': 'expand',
+		'click': 'expand',
+		'keydown': 'expand',
+		'touchend': 'expand',
 		'keyup': 'addFocus',
-		'touchmove': 'preventExpand',
-		'click .theme-install': 'installTheme',
-		'click .update-message': 'updateTheme'
+		'touchmove': 'preventExpand'
 	},
 
 	touchDrag: false,
@@ -495,196 +389,31 @@ themes.view.Theme = wp.Backbone.View.extend({
 	},
 
 	preview: function( event ) {
-		var self = this,
-			current, preview;
-
 		event = event || window.event;
-
-		// Bail if the user scrolled on a touch device.
-		if ( this.touchDrag === true ) {
-			return this.touchDrag = false;
-		}
-
-		// Allow direct link path to installing a theme.
-		if ( $( event.target ).not( '.install-theme-preview' ).parents( '.theme-actions' ).length ) {
-			return;
-		}
-
-		// 'Enter' and 'Space' keys expand the details view when a theme is :focused.
-		if ( event.type === 'keydown' && ( event.which !== 13 && event.which !== 32 ) ) {
-			return;
-		}
-
-		// Pressing Enter while focused on the buttons shouldn't open the preview.
-		if ( event.type === 'keydown' && event.which !== 13 && $( ':focus' ).hasClass( 'button' ) ) {
-			return;
-		}
-
 		event.preventDefault();
 
-		event = event || window.event;
-
-		// Set focus to current theme.
-		themes.focusedTheme = this.$el;
-
-		// Construct a new Preview view.
-		themes.preview = preview = new themes.view.Preview({
-			model: this.model
-		});
-
-		// Render the view and append it.
-		preview.render();
-		this.setNavButtonsState();
-
-		// Hide previous/next navigation if there is only one theme.
-		if ( this.model.collection.length === 1 ) {
-			preview.$el.addClass( 'no-navigation' );
-		} else {
-			preview.$el.removeClass( 'no-navigation' );
-		}
-
-		// Append preview.
-		$( 'div.wrap' ).append( preview.el );
-
-		// Listen to our preview object
-		// for `theme:next` and `theme:previous` events.
-		this.listenTo( preview, 'theme:next', function() {
-
-			// Keep local track of current theme model.
-			current = self.model;
-
-			// If we have ventured away from current model update the current model position.
-			if ( ! _.isUndefined( self.current ) ) {
-				current = self.current;
-			}
-
-			// Get next theme model.
-			self.current = self.model.collection.at( self.model.collection.indexOf( current ) + 1 );
-
-			// If we have no more themes, bail.
-			if ( _.isUndefined( self.current ) ) {
-				self.options.parent.parent.trigger( 'theme:end' );
-				return self.current = current;
-			}
-
-			preview.model = self.current;
-
-			// Render and append.
-			preview.render();
-			this.setNavButtonsState();
-			$( '.next-theme' ).trigger( 'focus' );
-			themes.announceThemeDebounced( self.current );
-		})
-		.listenTo( preview, 'theme:previous', function() {
-
-			// Keep track of current theme model.
-			current = self.model;
-
-			// Bail early if we are at the beginning of the collection.
-			if ( self.model.collection.indexOf( self.current ) === 0 ) {
-				return;
-			}
-
-			// If we have ventured away from current model update the current model position.
-			if ( ! _.isUndefined( self.current ) ) {
-				current = self.current;
-			}
-
-			// Get previous theme model.
-			self.current = self.model.collection.at( self.model.collection.indexOf( current ) - 1 );
-
-			// If we have no more themes, bail.
-			if ( _.isUndefined( self.current ) ) {
-				return;
-			}
-
-			preview.model = self.current;
-
-			// Render and append.
-			preview.render();
-			this.setNavButtonsState();
-			$( '.previous-theme' ).trigger( 'focus' );
-			themes.announceThemeDebounced( self.current );
-		});
-
-		this.listenTo( preview, 'preview:close', function() {
-			self.current = self.model;
-		});
-
+		// @deprecated 5.0.0 Retraceur fork.
+		console.warn( '[DEPRECATED] the preview function is deprecated since Retraceur 5.0.0.' );
 	},
 
 	// Handles .disabled classes for previous/next buttons in theme installer preview.
 	setNavButtonsState: function() {
-		var $themeInstaller = $( '.theme-install-overlay' ),
-			current = _.isUndefined( this.current ) ? this.model : this.current,
-			previousThemeButton = $themeInstaller.find( '.previous-theme' ),
-			nextThemeButton = $themeInstaller.find( '.next-theme' );
-
-		// Disable previous at the zero position.
-		if ( 0 === this.model.collection.indexOf( current ) ) {
-			previousThemeButton
-				.addClass( 'disabled' )
-				.prop( 'disabled', true );
-
-			nextThemeButton.trigger( 'focus' );
-		}
-
-		// Disable next if the next model is undefined.
-		if ( _.isUndefined( this.model.collection.at( this.model.collection.indexOf( current ) + 1 ) ) ) {
-			nextThemeButton
-				.addClass( 'disabled' )
-				.prop( 'disabled', true );
-
-			previousThemeButton.trigger( 'focus' );
-		}
+		// @deprecated 5.0.0 Retraceur fork.
+		console.warn( '[DEPRECATED] the setNavButtonsState function is deprecated since Retraceur 5.0.0.' );
 	},
 
 	installTheme: function( event ) {
-		var _this = this;
-
 		event.preventDefault();
 
-		wp.updates.maybeRequestFilesystemCredentials( event );
-
-		$( document ).on( 'wp-theme-install-success', function( event, response ) {
-			if ( _this.model.get( 'id' ) === response.slug ) {
-				_this.model.set( { 'installed': true } );
-			}
-			if ( response.blockTheme ) {
-				_this.model.set( { 'block_theme': true } );
-			}
-		} );
-
-		wp.updates.installTheme( {
-			slug: $( event.target ).data( 'slug' )
-		} );
+		// @deprecated 5.0.0 Retraceur fork.
+		console.warn( '[DEPRECATED] the installTheme function is deprecated since Retraceur 5.0.0.' );
 	},
 
 	updateTheme: function( event ) {
-		var _this = this;
-
-		if ( ! this.model.get( 'hasPackage' ) ) {
-			return;
-		}
-
 		event.preventDefault();
 
-		wp.updates.maybeRequestFilesystemCredentials( event );
-
-		$( document ).on( 'wp-theme-update-success', function( event, response ) {
-			_this.model.off( 'change', _this.render, _this );
-			if ( _this.model.get( 'id' ) === response.slug ) {
-				_this.model.set( {
-					hasUpdate: false,
-					version: response.newVersion
-				} );
-			}
-			_this.model.on( 'change', _this.render, _this );
-		} );
-
-		wp.updates.updateTheme( {
-			slug: $( event.target ).parents( 'div.theme' ).first().data( 'slug' )
-		} );
+		// @deprecated 5.0.0 Retraceur fork.
+		console.warn( '[DEPRECATED] the updateTheme function is deprecated since Retraceur 5.0.0.' );
 	}
 });
 
@@ -699,8 +428,7 @@ themes.view.Details = wp.Backbone.View.extend({
 		'click': 'collapse',
 		'click .delete-theme': 'deleteTheme',
 		'click .left': 'previousTheme',
-		'click .right': 'nextTheme',
-		'click #update-theme': 'updateTheme'
+		'click .right': 'nextTheme'
 	},
 
 	// The HTML template for the theme overlay.
@@ -826,59 +554,26 @@ themes.view.Details = wp.Backbone.View.extend({
 
 	// Set state of the auto-update settings link after it has been changed and saved.
 	autoupdateState: function() {
-		console.log( 'The WP Automatic Updates feature is not supported by the Retraceur fork.' );
+		console.warn( 'The WP Automatic Updates feature is not supported by the Retraceur fork.' );
 	},
 
 	updateTheme: function( event ) {
-		var _this = this;
 		event.preventDefault();
 
-		wp.updates.maybeRequestFilesystemCredentials( event );
-
-		$( document ).on( 'wp-theme-update-success', function( event, response ) {
-			if ( _this.model.get( 'id' ) === response.slug ) {
-				_this.model.set( {
-					hasUpdate: false,
-					version: response.newVersion
-				} );
-			}
-			_this.render();
-		} );
-
-		wp.updates.updateTheme( {
-			slug: $( event.target ).data( 'slug' )
-		} );
+		// @deprecated 5.0.0 Retraceur fork.
+		console.warn( '[DEPRECATED] the updateTheme function is deprecated since Retraceur 5.0.0.' );
 	},
 
+	/*
+	 * Asks for a confirmation before deleting a theme.
+	 *
+	 * Deleting a theme is not done with Ajax anymore: when the user confirms,
+	 * the browser follows the `delete` action link of the theme.
+	 */
 	deleteTheme: function( event ) {
-		var _this = this,
-		    _collection = _this.model.collection,
-		    _themes = themes;
-		event.preventDefault();
-
-		// Confirmation dialog for deleting a theme.
 		if ( ! window.confirm( wp.themes.data.settings.confirmDelete ) ) {
-			return;
+			event.preventDefault();
 		}
-
-		wp.updates.maybeRequestFilesystemCredentials( event );
-
-		$( document ).one( 'wp-theme-delete-success', function( event, response ) {
-			_this.$el.find( '.close' ).trigger( 'click' );
-			$( '[data-slug="' + response.slug + '"]' ).css( { backgroundColor:'#faafaa' } ).fadeOut( 350, function() {
-				$( this ).remove();
-				_themes.data.themes = _.without( _themes.data.themes, _.findWhere( _themes.data.themes, { id: response.slug } ) );
-
-				$( '.wp-filter-search' ).val( '' );
-				_collection.doSearch( '' );
-				_collection.remove( _this.model );
-				_collection.trigger( 'themes:update' );
-			} );
-		} );
-
-		wp.updates.deleteTheme( {
-			slug: this.model.get( 'id' )
-		} );
 	},
 
 	nextTheme: function() {
@@ -910,160 +605,15 @@ themes.view.Details = wp.Backbone.View.extend({
 });
 
 // Theme Preview view.
-// Sets up a modal overlay with the expanded theme data.
+// @deprecated 5.0.0 Retraceur fork.
 themes.view.Preview = themes.view.Details.extend({
-
-	className: 'wp-full-overlay expanded',
-	el: '.theme-install-overlay',
-
-	events: {
-		'click .close-full-overlay': 'close',
-		'click .collapse-sidebar': 'collapse',
-		'click .devices button': 'previewDevice',
-		'click .previous-theme': 'previousTheme',
-		'click .next-theme': 'nextTheme',
-		'keydown': 'keyEvent',
-		'click .theme-install': 'installTheme'
+	initialize: function() {
+		console.warn( '[DEPRECATED] the Preview view is deprecated since Retraceur 5.0.0.' );
+		themes.view.Details.prototype.initialize.apply( this, arguments );
 	},
-
-	// The HTML template for the theme preview.
-	html: themes.template( 'theme-preview' ),
 
 	render: function() {
-		var self = this,
-			currentPreviewDevice,
-			data = this.model.toJSON(),
-			$body = $( document.body );
-
-		$body.attr( 'aria-busy', 'true' );
-
-		this.$el.removeClass( 'iframe-ready' ).html( this.html( data ) );
-
-		currentPreviewDevice = this.$el.data( 'current-preview-device' );
-		if ( currentPreviewDevice ) {
-			self.togglePreviewDeviceButtons( currentPreviewDevice );
-		}
-
-		themes.router.navigate( themes.router.baseUrl( themes.router.themePath + this.model.get( 'id' ) ), { replace: false } );
-
-		this.$el.fadeIn( 200, function() {
-			$body.addClass( 'theme-installer-active full-overlay-active' );
-		});
-
-		this.$el.find( 'iframe' ).one( 'load', function() {
-			self.iframeLoaded();
-		});
-	},
-
-	iframeLoaded: function() {
-		this.$el.addClass( 'iframe-ready' );
-		$( document.body ).attr( 'aria-busy', 'false' );
-	},
-
-	close: function() {
-		this.$el.fadeOut( 200, function() {
-			$( 'body' ).removeClass( 'theme-installer-active full-overlay-active' );
-
-			// Return focus to the theme div.
-			if ( themes.focusedTheme ) {
-				themes.focusedTheme.find('.more-details').trigger( 'focus' );
-			}
-		}).removeClass( 'iframe-ready' );
-
-		// Restore the previous browse tab if available.
-		if ( themes.router.selectedTab ) {
-			themes.router.navigate( themes.router.baseUrl( '?browse=' + themes.router.selectedTab ) );
-			themes.router.selectedTab = false;
-		} else {
-			themes.router.navigate( themes.router.baseUrl( '' ) );
-		}
-		this.trigger( 'preview:close' );
-		this.undelegateEvents();
-		this.unbind();
-
-		// Cancel any pending navigation announcement.
-		themes.announceThemeDebounced.cancel();
-		return false;
-	},
-
-	collapse: function( event ) {
-		var $button = $( event.currentTarget );
-		if ( 'true' === $button.attr( 'aria-expanded' ) ) {
-			$button.attr({ 'aria-expanded': 'false', 'aria-label': l10n.expandSidebar });
-		} else {
-			$button.attr({ 'aria-expanded': 'true', 'aria-label': l10n.collapseSidebar });
-		}
-
-		this.$el.toggleClass( 'collapsed' ).toggleClass( 'expanded' );
-		return false;
-	},
-
-	previewDevice: function( event ) {
-		var device = $( event.currentTarget ).data( 'device' );
-
-		this.$el
-			.removeClass( 'preview-desktop preview-tablet preview-mobile' )
-			.addClass( 'preview-' + device )
-			.data( 'current-preview-device', device );
-
-		this.togglePreviewDeviceButtons( device );
-	},
-
-	togglePreviewDeviceButtons: function( newDevice ) {
-		var $devices = $( '.wp-full-overlay-footer .devices' );
-
-		$devices.find( 'button' )
-			.removeClass( 'active' )
-			.attr( 'aria-pressed', false );
-
-		$devices.find( 'button.preview-' + newDevice )
-			.addClass( 'active' )
-			.attr( 'aria-pressed', true );
-	},
-
-	keyEvent: function( event ) {
-		// The escape key closes the preview.
-		if ( event.keyCode === 27 ) {
-			this.undelegateEvents();
-			this.close();
-		}
-
-		// Arrow key navigation requires Alt key to avoid interfering with screen reader navigation.
-		if ( ! event.altKey ) {
-			return;
-		}
-
-		// The right arrow key, next theme.
-		if ( event.keyCode === 39 ) {
-			event.preventDefault();
-			this.nextTheme();
-		}
-
-		// The left arrow key, previous theme.
-		if ( event.keyCode === 37 ) {
-			event.preventDefault();
-			this.previousTheme();
-		}
-	},
-
-	installTheme: function( event ) {
-		var _this   = this,
-		    $target = $( event.target );
-		event.preventDefault();
-
-		if ( $target.hasClass( 'disabled' ) ) {
-			return;
-		}
-
-		wp.updates.maybeRequestFilesystemCredentials( event );
-
-		$( document ).on( 'wp-theme-install-success', function() {
-			_this.model.set( { 'installed': true } );
-		} );
-
-		wp.updates.installTheme( {
-			slug: $target.data( 'slug' )
-		} );
+		return this;
 	}
 });
 
@@ -1193,14 +743,7 @@ themes.view.Themes = wp.Backbone.View.extend({
 		// Display a live theme count for the collection.
 		this.liveThemeCount = this.collection.count ? this.collection.count : this.collection.length;
 		this.count.text( this.liveThemeCount );
-
-		/*
-		 * In the theme installer the themes count is already announced
-		 * because `announceSearchResults` is called on `query:success`.
-		 */
-		if ( ! themes.isInstall ) {
-			this.announceSearchResults( this.liveThemeCount );
-		}
+		this.announceSearchResults( this.liveThemeCount );
 	},
 
 	// Iterates through each instance of the collection
@@ -1215,11 +758,6 @@ themes.view.Themes = wp.Backbone.View.extend({
 			// Fire a no-more-themes event.
 			this.parent.trigger( 'theme:end' );
 			return;
-		}
-
-		// Make sure the add-new stays at the end.
-		if ( ! themes.isInstall && page >= 1 ) {
-			$( '.add-new-theme' ).remove();
 		}
 
 		// Loop through the themes and setup each theme view.
@@ -1238,11 +776,6 @@ themes.view.Themes = wp.Backbone.View.extend({
 			// with the theme details.
 			self.listenTo( self.theme, 'theme:expand', self.expand, self );
 		});
-
-		// 'Add new theme' element shown at the end of the grid.
-		if ( ! themes.isInstall && themes.data.settings.canInstall ) {
-			this.$el.append( '<div class="theme add-new-theme"><a href="' + themes.data.settings.installURI + '"><div class="theme-screenshot"><span aria-hidden="true"></span></div><h2 class="theme-name">' + l10n.addNew + '</h2></a></div>' );
-		}
 
 		this.parent.page++;
 	},
@@ -1575,543 +1108,32 @@ themes.Run = {
 };
 
 // Extend the main Search view.
-themes.view.InstallerSearch =  themes.view.Search.extend({
-
-	events: {
-		'input': 'search',
-		'keyup': 'search'
-	},
-
-	terms: '',
-
-	// Handles Ajax request for searching through themes in public repo.
-	search: function( event ) {
-
-		// Tabbing or reverse tabbing into the search input shouldn't trigger a search.
-		if ( event.type === 'keyup' && ( event.which === 9 || event.which === 16 ) ) {
-			return;
-		}
-
-		this.collection = this.options.parent.view.collection;
-
-		// Clear on escape.
-		if ( event.type === 'keyup' && event.which === 27 ) {
-			event.target.value = '';
-		}
-
-		this.doSearch( event.target.value );
-	},
-
-	doSearch: function( value ) {
-		var request = {};
-
-		// Don't do anything if the search terms haven't changed.
-		if ( this.terms === value ) {
-			return;
-		}
-
-		// Updates terms with the value passed.
-		this.terms = value;
-
-		request.search = value;
-
-		/*
-		 * Intercept an [author] search.
-		 *
-		 * If input value starts with `author:` send a request
-		 * for `author` instead of a regular `search`.
-		 */
-		if ( value.substring( 0, 7 ) === 'author:' ) {
-			request.search = '';
-			request.author = value.slice( 7 );
-		}
-
-		/*
-		 * Intercept a [tag] search.
-		 *
-		 * If input value starts with `tag:` send a request
-		 * for `tag` instead of a regular `search`.
-		 */
-		if ( value.substring( 0, 4 ) === 'tag:' ) {
-			request.search = '';
-			request.tag = [ value.slice( 4 ) ];
-		}
-
-		$( '.filter-links li > a.current' )
-			.removeClass( 'current' )
-			.removeAttr( 'aria-current' );
-
-		$( 'body' ).removeClass( 'show-filters filters-applied show-favorites-form' );
-		$( '.drawer-toggle' ).attr( 'aria-expanded', 'false' );
-
-		// Get the themes by sending Ajax POST request distant Themes API.
-		// or searching the local cache.
-		this.collection.query( request );
-
-		// Set route.
-		themes.router.navigate( themes.router.baseUrl( themes.router.searchPath + encodeURIComponent( value ) ), { replace: true } );
+themes.view.InstallerSearch = themes.view.Search.extend({
+	initialize: function() {
+		// @deprecated 5.0.0 Retraceur fork.
+		console.warn( '[DEPRECATED] the InstallerSearch view is deprecated since Retraceur 5.0.0.' );
+		themes.view.Search.prototype.initialize.apply( this, arguments );
 	}
 });
 
 themes.view.Installer = themes.view.Appearance.extend({
-
-	el: '#wpbody-content .wrap',
-
-	// Register events for sorting and filters in theme-navigation.
-	events: {
-		'click .filter-links li > a': 'onSort',
-		'click .theme-filter': 'onFilter',
-		'click .drawer-toggle': 'moreFilters',
-		'click .filter-drawer .apply-filters': 'applyFilters',
-		'click .filter-group [type="checkbox"]': 'addFilter',
-		'click .filter-drawer .clear-filters': 'clearFilters',
-		'click .edit-filters': 'backToFilters',
-		'click .favorites-form-submit' : 'saveUsername',
-		'keyup #wporg-username-input': 'saveUsername'
-	},
-
-	// Initial render method.
-	render: function() {
-		var self = this;
-
-		this.search();
-		this.uploader();
-
-		this.collection = new themes.Collection();
-
-		// Bump `collection.currentQuery.page` and request more themes if we hit the end of the page.
-		this.listenTo( this, 'theme:end', function() {
-
-			// Make sure we are not already loading.
-			if ( self.collection.loadingThemes ) {
-				return;
-			}
-
-			// Set loadingThemes to true and bump page instance of currentQuery.
-			self.collection.loadingThemes = true;
-			self.collection.currentQuery.page++;
-
-			// Use currentQuery.page to build the themes request.
-			_.extend( self.collection.currentQuery.request, { page: self.collection.currentQuery.page } );
-			self.collection.query( self.collection.currentQuery.request );
-		});
-
-		this.listenTo( this.collection, 'query:success', function() {
-			$( 'body' ).removeClass( 'loading-content' );
-			$( '.theme-browser' ).find( 'div.error' ).remove();
-		});
-
-		this.listenTo( this.collection, 'query:fail', function() {
-			$( 'body' ).removeClass( 'loading-content' );
-			$( '.theme-browser' ).find( 'div.error' ).remove();
-			$( '.theme-browser' ).find( 'div.themes' ).before( '<div class="notice notice-error"><p>' + l10n.error + '</p></div>' );
-			$( '.theme-browser .error .try-again' ).on( 'click', function( e ) {
-				e.preventDefault();
-				$( 'input.wp-filter-search' ).trigger( 'input' );
-			} );
-		});
-
-		if ( this.view ) {
-			this.view.remove();
-		}
-
-		// Sets up the view and passes the section argument.
-		this.view = new themes.view.Themes({
-			collection: this.collection,
-			parent: this
-		});
-
-		// Reset pagination every time the install view handler is run.
-		this.page = 0;
-
-		// Render and append.
-		this.$el.find( '.themes' ).remove();
-		this.view.render();
-		this.$el.find( '.theme-browser' ).append( this.view.el ).addClass( 'rendered' );
-	},
-
-	// Handles all the rendering of the public theme directory.
-	browse: function( section ) {
-		// Create a new collection with the proper theme data
-		// for each section.
-		if ( 'block-themes' === section ) {
-			// Get the themes by sending Ajax POST request to distant Themes API
-			// or searching the local cache.
-			this.collection.query( { tag: 'full-site-editing' } );
-		} else {
-			this.collection.query( { browse: section } );
-		}
-	},
-
-	// Sorting navigation.
-	onSort: function( event ) {
-		var $el = $( event.target ),
-			sort = $el.data( 'sort' );
-
-		event.preventDefault();
-
-		$( 'body' ).removeClass( 'filters-applied show-filters' );
-		$( '.drawer-toggle' ).attr( 'aria-expanded', 'false' );
-
-		// Bail if this is already active.
-		if ( $el.hasClass( this.activeClass ) ) {
-			return;
-		}
-
-		this.sort( sort );
-
-		// Trigger a router.navigate update.
-		themes.router.navigate( themes.router.baseUrl( themes.router.browsePath + sort ) );
-	},
-
-	sort: function( sort ) {
-		this.clearSearch();
-
-		// Track sorting so we can restore the correct tab when closing preview.
-		themes.router.selectedTab = sort;
-
-		$( '.filter-links li > a, .theme-filter' )
-			.removeClass( this.activeClass )
-			.removeAttr( 'aria-current' );
-
-		$( '[data-sort="' + sort + '"]' )
-			.addClass( this.activeClass )
-			.attr( 'aria-current', 'page' );
-
-		if ( 'favorites' === sort ) {
-			$( 'body' ).addClass( 'show-favorites-form' );
-		} else {
-			$( 'body' ).removeClass( 'show-favorites-form' );
-		}
-
-		this.browse( sort );
-	},
-
-	// Filters and Tags.
-	onFilter: function( event ) {
-		var request,
-			$el = $( event.target ),
-			filter = $el.data( 'filter' );
-
-		// Bail if this is already active.
-		if ( $el.hasClass( this.activeClass ) ) {
-			return;
-		}
-
-		$( '.filter-links li > a, .theme-section' )
-			.removeClass( this.activeClass )
-			.removeAttr( 'aria-current' );
-		$el
-			.addClass( this.activeClass )
-			.attr( 'aria-current', 'page' );
-
-		if ( ! filter ) {
-			return;
-		}
-
-		// Construct the filter request
-		// using the default values.
-		filter = _.union( [ filter, this.filtersChecked() ] );
-		request = { tag: [ filter ] };
-
-		// Get the themes by sending Ajax POST request to distant Themes API
-		// or searching the local cache.
-		this.collection.query( request );
-	},
-
-	// Clicking on a checkbox to add another filter to the request.
-	addFilter: function() {
-		this.filtersChecked();
-	},
-
-	// Applying filters triggers a tag request.
-	applyFilters: function( event ) {
-		var name,
-			tags = this.filtersChecked(),
-			request = { tag: tags },
-			filteringBy = $( '.filtered-by .tags' );
-
-		if ( event ) {
-			event.preventDefault();
-		}
-
-		if ( ! tags ) {
-			wp.a11y.speak( l10n.selectFeatureFilter );
-			return;
-		}
-
-		$( 'body' ).addClass( 'filters-applied' );
-		$( '.filter-links li > a.current' )
-			.removeClass( 'current' )
-			.removeAttr( 'aria-current' );
-
-		filteringBy.empty();
-
-		_.each( tags, function( tag ) {
-			name = $( 'label[for="filter-id-' + tag + '"]' ).text();
-			filteringBy.append( '<span class="tag">' + name + '</span>' );
-		});
-
-		// Get the themes by sending Ajax POST request to distant Themes API
-		// or searching the local cache.
-		this.collection.query( request );
-	},
-
-	// Save the user's username and get his favorite themes.
-	saveUsername: function ( event ) {
-		var username = $( '#wporg-username-input' ).val(),
-			nonce = $( '#wporg-username-nonce' ).val(),
-			request = { browse: 'favorites', user: username },
-			that = this;
-
-		if ( event ) {
-			event.preventDefault();
-		}
-
-		// Save username on enter.
-		if ( event.type === 'keyup' && event.which !== 13 ) {
-			return;
-		}
-
-		return wp.ajax.send( 'save-wporg-username', {
-			data: {
-				_wpnonce: nonce,
-				username: username
-			},
-			success: function () {
-				// Get the themes by sending Ajax POST request to distant Themes API
-				// or searching the local cache.
-				that.collection.query( request );
-			}
-		} );
-	},
-
-	/**
-	 * Get the checked filters.
-	 *
-	 * @return {Array} of tags or false
-	 */
-	filtersChecked: function() {
-		var items = $( '.filter-group' ).find( ':checkbox' ),
-			tags = [];
-
-		_.each( items.filter( ':checked' ), function( item ) {
-			tags.push( $( item ).prop( 'value' ) );
-		});
-
-		// When no filters are checked, restore initial state and return.
-		if ( tags.length === 0 ) {
-			$( '.filter-drawer .apply-filters' ).find( 'span' ).text( '' );
-			$( '.filter-drawer .clear-filters' ).hide();
-			$( 'body' ).removeClass( 'filters-applied' );
-			return false;
-		}
-
-		$( '.filter-drawer .apply-filters' ).find( 'span' ).text( tags.length );
-		$( '.filter-drawer .clear-filters' ).css( 'display', 'inline-block' );
-
-		return tags;
-	},
-
-	activeClass: 'current',
-
-	/**
-	 * When users press the "Upload Theme" button, show the upload form in place.
-	 */
-	uploader: function() {
-		var uploadViewToggle = $( '.upload-view-toggle' ),
-			$body = $( document.body );
-
-		uploadViewToggle.on( 'click', function() {
-			// Toggle the upload view.
-			$body.toggleClass( 'show-upload-view' );
-			// Toggle the `aria-expanded` button attribute.
-			uploadViewToggle.attr( 'aria-expanded', $body.hasClass( 'show-upload-view' ) );
-		});
-	},
-
-	// Toggle the full filters navigation.
-	moreFilters: function( event ) {
-		var $body = $( 'body' ),
-			$toggleButton = $( '.drawer-toggle' );
-
-		event.preventDefault();
-
-		if ( $body.hasClass( 'filters-applied' ) ) {
-			return this.backToFilters();
-		}
-
-		this.clearSearch();
-
-		themes.router.navigate( themes.router.baseUrl( '' ) );
-		// Toggle the feature filters view.
-		$body.toggleClass( 'show-filters' );
-		// Toggle the `aria-expanded` button attribute.
-		$toggleButton.attr( 'aria-expanded', $body.hasClass( 'show-filters' ) );
-	},
-
-	/**
-	 * Clears all the checked filters.
-	 *
-	 * @uses filtersChecked()
-	 */
-	clearFilters: function( event ) {
-		var items = $( '.filter-group' ).find( ':checkbox' ),
-			self = this;
-
-		event.preventDefault();
-
-		_.each( items.filter( ':checked' ), function( item ) {
-			$( item ).prop( 'checked', false );
-			return self.filtersChecked();
-		});
-	},
-
-	backToFilters: function( event ) {
-		if ( event ) {
-			event.preventDefault();
-		}
-
-		$( 'body' ).removeClass( 'filters-applied' );
-	},
-
-	clearSearch: function() {
-		$( '#wp-filter-search-input').val( '' );
+	initialize: function() {
+		// @deprecated 5.0.0 Retraceur fork.
+		console.warn( '[DEPRECATED] the Installer view is deprecated since Retraceur 5.0.0.' );
+		themes.view.Appearance.prototype.initialize.apply( this, arguments );
 	}
 });
 
-themes.InstallerRouter = Backbone.Router.extend({
-	routes: {
-		'theme-install.php?theme=:slug': 'preview',
-		'theme-install.php?browse=:sort': 'sort',
-		'theme-install.php?search=:query': 'search',
-		'theme-install.php': 'sort'
-	},
-
-	baseUrl: function( url ) {
-		return 'theme-install.php' + url;
-	},
-
-	themePath: '?theme=',
-	browsePath: '?browse=',
-	searchPath: '?search=',
-
-	search: function( query ) {
-		$( '.wp-filter-search' ).val( query.replace( /\+/g, ' ' ) );
-	},
-
-	navigate: navigateRouter
-});
-
-
 themes.RunInstaller = {
-
 	init: function() {
-		// Set up the view.
-		// Passes the default 'section' as an option.
-		this.view = new themes.view.Installer({
-			section: 'popular',
-			SearchView: themes.view.InstallerSearch
-		});
-
-		// Render results.
-		this.render();
-
-		// Start debouncing user searches after Backbone.history.start().
-		this.view.SearchView.doSearch = _.debounce( this.view.SearchView.doSearch, 500 );
-	},
-
-	render: function() {
-
-		// Render results.
-		this.view.render();
-		this.routes();
-
-		if ( Backbone.History.started ) {
-			Backbone.history.stop();
-		}
-		Backbone.history.start({
-			root: themes.data.settings.adminUrl,
-			pushState: true,
-			hashChange: false
-		});
-	},
-
-	routes: function() {
-		var self = this,
-			request = {};
-
-		// Bind to our global `wp.themes` object
-		// so that the router is available to sub-views.
-		themes.router = new themes.InstallerRouter();
-
-		// Handles `theme` route event.
-		// Queries the API for the passed theme slug.
-		themes.router.on( 'route:preview', function( slug ) {
-
-			// Remove existing handlers.
-			if ( themes.preview ) {
-				themes.preview.undelegateEvents();
-				themes.preview.unbind();
-			}
-
-			// If the theme preview is active, set the current theme.
-			if ( self.view.view.theme && self.view.view.theme.preview ) {
-				self.view.view.theme.model = self.view.collection.findWhere( { 'slug': slug } );
-				self.view.view.theme.preview();
-			} else {
-
-				// Select the theme by slug.
-				request.theme = slug;
-				self.view.collection.query( request );
-				self.view.collection.trigger( 'update' );
-
-				// Open the theme preview. The slug comes from the URL, so escape it.
-				self.view.collection.once( 'query:success', function() {
-					$( 'div.theme[data-slug="' + $.escapeSelector( slug ) + '"]' ).trigger( 'click' );
-				});
-
-			}
-		});
-
-		/*
-		 * Handles sorting / browsing routes.
-		 * Also handles the root URL triggering a sort request
-		 * for `popular`, the default view.
-		 */
-		themes.router.on( 'route:sort', function( sort ) {
-			if ( ! sort ) {
-				sort = 'popular';
-				themes.router.navigate( themes.router.baseUrl( '?browse=popular' ), { replace: true } );
-			}
-			self.view.sort( sort );
-
-			// Close the preview if open.
-			if ( themes.preview ) {
-				themes.preview.close();
-			}
-		});
-
-		// The `search` route event. The router populates the input field.
-		themes.router.on( 'route:search', function() {
-			$( '.wp-filter-search' ).trigger( 'focus' ).trigger( 'keyup' );
-		});
-
-		this.extraRoutes();
-	},
-
-	extraRoutes: function() {
-		return false;
+		// @deprecated 5.0.0 Retraceur fork.
+		console.warn( '[DEPRECATED] the RunInstaller view is deprecated since Retraceur 5.0.0.' );
 	}
 };
 
 // Ready...
 $( function() {
-	if ( themes.isInstall ) {
-		themes.RunInstaller.init();
-	} else {
-		themes.Run.init();
-	}
+	themes.Run.init();
 
 	$( '.broken-themes .delete-theme' ).on( 'click', function() {
 		return confirm( _wpThemeSettings.settings.confirmDelete );

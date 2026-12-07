@@ -10,7 +10,6 @@
 
 /** Retraceur Administration Bootstrap */
 require_once __DIR__ . '/admin.php';
-require ABSPATH . 'wp-admin/includes/theme-install.php';
 
 if ( ! current_user_can( 'install_themes' ) ) {
 	wp_die( __( 'Sorry, you are not allowed to install themes on this site.' ) );
@@ -36,7 +35,7 @@ $title       = __( 'Discover Themes' );
 $parent_file = 'themes.php';
 
 if ( ! is_network_admin() ) {
-	$submenu_file = 'themes.php';
+	$submenu_file = 'theme-install.php';
 }
 
 wp_enqueue_script( 'retraceur-discovery' );
