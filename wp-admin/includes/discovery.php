@@ -487,3 +487,273 @@ function retraceur_discovery_flush_installed_map() {
 	delete_transient( 'retraceur_discovery_installed_map' );
 }
 add_action( 'upgrader_process_complete', 'retraceur_discovery_flush_installed_map' );
+
+/**
+ * Checks whether a string is a valid repository full name (owner/repo).
+ *
+ * It follows the `name` pattern of the manifest schema and rejects path segments made
+ * only of dots, as a full name is used to build the discovery provider request paths.
+ *
+ * @since 5.0.0 Retraceur fork.
+ *
+ * @param mixed $full_name The value to check.
+ * @return bool True if the value is a valid repository full name, false otherwise.
+ */
+function retraceur_discovery_is_valid_full_name( $full_name ) {
+	if ( ! is_string( $full_name ) || ! preg_match( '/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/D', $full_name ) ) {
+		return false;
+	}
+
+	foreach ( explode( '/', $full_name ) as $part ) {
+		if ( '' === trim( $part, '.' ) ) {
+			return false;
+		}
+	}
+
+	return true;
+}
+
+/**
+ * Sanitizes the dependencies declared in a `retraceur/manifest.json` file.
+ *
+ * Invalid entries are ignored, and so are never resolved nor installed. Only a theme can
+ * depend on a theme (its parent), and a theme can only have one parent.
+ *
+ * @since 5.0.0 Retraceur fork.
+ *
+ * @param mixed  $dependencies  The `requires.dependencies` value of the manifest.
+ * @param string $manifest_type Optional. The type of the manifest the dependencies belong to.
+ *                              Default empty string.
+ * @return array[] {
+ *     The list of sanitized dependencies.
+ *
+ *     @type string $type    The dependency type. Accepts 'plugin', 'block' or 'theme'.
+ *     @type string $repo    The dependency repository full name (owner/repo).
+ *     @type string $version The dependency version constraint. Default '*'.
+ * }
+ */
+function retraceur_discovery_sanitize_dependencies( $dependencies, $manifest_type = '' ) {
+	$sanitized = array();
+
+	if ( ! is_array( $dependencies ) ) {
+		return $sanitized;
+	}
+
+	$has_parent_theme = false;
+
+	foreach ( $dependencies as $dependency ) {
+		if ( ! is_array( $dependency ) ) {
+			continue;
+		}
+
+		$type = sanitize_text_field( $dependency['type'] ?? '' );
+		$repo = sanitize_text_field( $dependency['repo'] ?? '' );
+
+		if ( ! in_array( $type, array( 'plugin', 'block', 'theme' ), true ) || ! retraceur_discovery_is_valid_full_name( $repo ) ) {
+			continue;
+		}
+
+		if ( 'theme' === $type ) {
+			if ( 'theme' !== $manifest_type || $has_parent_theme ) {
+				continue;
+			}
+
+			$has_parent_theme = true;
+		}
+
+		$version = sanitize_text_field( $dependency['version'] ?? '' );
+
+		$sanitized[] = array(
+			'type'    => $type,
+			'repo'    => $repo,
+			'version' => $version ? $version : '*',
+		);
+	}
+
+	return $sanitized;
+}
+
+/**
+ * Gets the installable package (the `<repo>.zip` asset) of a repository's release.
+ *
+ * @since 5.0.0 Retraceur fork.
+ *
+ * @param string $full_name The repository full name (owner/repo).
+ * @param array  $release   The GitHub release data.
+ * @return string[] {
+ *     The package data. Empty strings if the release has no matching asset.
+ *
+ *     @type string $download_url The package download URL.
+ *     @type string $digest       The package digest, such as `sha256:abc123...`.
+ * }
+ */
+function retraceur_discovery_get_release_asset( $full_name, $release ) {
+	$package = array(
+		'download_url' => '',
+		'digest'       => '',
+	);
+
+	if ( ! is_array( $release ) || ! $release ) {
+		return $package;
+	}
+
+	$parts = explode( '/', $full_name );
+	$slug  = $parts[1] ?? '';
+
+	foreach ( $release['assets'] ?? array() as $asset ) {
+		if ( ( $asset['name'] ?? '' ) !== $slug . '.zip' ) {
+			continue;
+		}
+
+		$package['download_url'] = isset( $asset['browser_download_url'] ) ? esc_url_raw( $asset['browser_download_url'] ) : '';
+		$package['digest']       = isset( $asset['digest'] ) ? sanitize_text_field( $asset['digest'] ) : '';
+		break;
+	}
+
+	return $package;
+}
+
+/**
+ * Downloads a package and checks its integrity.
+ *
+ * @since 5.0.0 Retraceur fork.
+ *
+ * @param string $download_url The package download URL.
+ * @param string $digest       The expected package digest, formatted as `sha256:abc123...`.
+ * @return string|WP_Error The path to the downloaded temporary file on success. The caller is
+ *                         responsible for deleting it. A WP_Error object on failure.
+ */
+function retraceur_discovery_download_package( $download_url, $digest ) {
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+
+	if ( ! $digest ) {
+		return new WP_Error(
+			'rest_retraceur_discovery_required_param',
+			__( 'Please provide the repository’s asset digest.' ),
+			array( 'status' => 400 )
+		);
+	}
+
+	// Validate the GitHub hash format "sha256:abc123...".
+	if ( ! str_starts_with( $digest, 'sha256:' ) ) {
+		return new WP_Error(
+			'retraceur_install_invalid_digest',
+			__( 'Invalid digest format. Expected sha256:...' ),
+			array( 'status' => 422 )
+		);
+	}
+
+	// Set the hash to check against.
+	$expected_hash = substr( $digest, strlen( 'sha256:' ) );
+
+	// Download the repository asset.
+	$temp_file = download_url( $download_url );
+
+	if ( is_wp_error( $temp_file ) ) {
+		$temp_file->add_data( array( 'status' => 500 ) );
+		return $temp_file;
+	}
+
+	// Checks package's integrity.
+	$actual_hash = hash_file( 'sha256', $temp_file );
+
+	if ( false === $actual_hash || ! hash_equals( $expected_hash, $actual_hash ) ) {
+		@unlink( $temp_file );
+		return new WP_Error(
+			'retraceur_install_digest_mismatch',
+			__( 'The downloaded file digest does not match. Installation aborted.' ),
+			array( 'status' => 422 )
+		);
+	}
+
+	return $temp_file;
+}
+
+/**
+ * Resolves the installable package of a repository from its latest release.
+ *
+ * The returned object has the properties the upgrader skins rely on (`name` and `version`),
+ * so that it can be used where the WordPress.org Themes API response used to be.
+ *
+ * @since 5.0.0 Retraceur fork.
+ *
+ * @param string $full_name The repository full name (owner/repo).
+ * @param string $type      Optional. The expected type of the repository, as declared by its
+ *                          manifest. Accepts 'plugin', 'block' or 'theme'. Default empty string
+ *                          (the type is not checked).
+ * @return object|WP_Error {
+ *     The package data on success, a WP_Error object on failure.
+ *
+ *     @type string $slug          The repository name.
+ *     @type string $name          The repository name, as the display name.
+ *     @type string $full_name     The repository full name (owner/repo).
+ *     @type string $version       The latest release version.
+ *     @type string $download_link The package download URL.
+ *     @type string $digest        The package digest, such as `sha256:abc123...`.
+ *     @type array  $manifest      The repository manifest data.
+ * }
+ */
+function retraceur_discovery_resolve_package( $full_name, $type = '' ) {
+	if ( ! retraceur_discovery_is_valid_full_name( $full_name ) ) {
+		return new WP_Error(
+			'retraceur_discovery_invalid_repository',
+			__( 'Invalid repository name. Expected format: owner/repo.' )
+		);
+	}
+
+	$result = retraceur_discovery_api(
+		'retraceur-repository',
+		array(
+			'repository' => $full_name,
+		)
+	);
+
+	if ( is_wp_error( $result ) ) {
+		return $result;
+	}
+
+	$manifest = $result['manifest'] ?? array();
+
+	if ( $type && ( $manifest['type'] ?? '' ) !== $type ) {
+		return new WP_Error(
+			'retraceur_discovery_type_mismatch',
+			sprintf(
+				/* translators: 1: Repository full name, 2: Expected repository type. */
+				__( 'The repository %1$s is not a Retraceur %2$s.' ),
+				$full_name,
+				$type
+			)
+		);
+	}
+
+	$release = $result['release'] ?? array();
+
+	if ( ! $release ) {
+		return new WP_Error(
+			'retraceur_discovery_no_release',
+			__( 'The repository has no release.' )
+		);
+	}
+
+	$package = retraceur_discovery_get_release_asset( $full_name, $release );
+
+	// A package without digest cannot be checked, so it cannot be installed.
+	if ( ! $package['download_url'] || ! $package['digest'] ) {
+		return new WP_Error(
+			'retraceur_discovery_no_package',
+			__( 'The latest release does not provide a package that can be installed.' )
+		);
+	}
+
+	$parts = explode( '/', $full_name );
+
+	return (object) array(
+		'slug'          => $parts[1],
+		'name'          => wp_strip_all_tags( $result['repository']['name'] ?? $parts[1] ),
+		'full_name'     => $full_name,
+		'version'       => sanitize_text_field( $release['tag_name'] ?? '' ),
+		'download_link' => $package['download_url'],
+		'digest'        => $package['digest'],
+		'manifest'      => $manifest,
+	);
+}

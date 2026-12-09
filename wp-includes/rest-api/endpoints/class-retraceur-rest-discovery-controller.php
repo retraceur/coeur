@@ -400,44 +400,11 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 		$download_url = esc_url_raw( $request['download_url'] );
 		$digest       = sanitize_text_field( $request['digest'] ?? '' );
 
-		if ( ! $digest ) {
-			return new WP_Error(
-				'rest_retraceur_discovery_required_param',
-				__( 'Please provide the repository’s asset digest.' ),
-				array( 'status' => 400 )
-			);
-		}
-
-		// Validate the GitHub hash format "sha256:abc123..."
-		if ( ! str_starts_with( $digest, 'sha256:' ) ) {
-			return new WP_Error(
-				'retraceur_install_invalid_digest',
-				__( 'Invalid digest format. Expected sha256:...' ),
-				array( 'status' => 422 )
-			);
-		}
-
-		// Set the hash to check against.
-		$expected_hash = substr( $digest, strlen( 'sha256:' ) );
-
-		// Download the repository asset.
-		$temp_file = download_url( $download_url );
+		// Download the repository asset and check its integrity.
+		$temp_file = retraceur_discovery_download_package( $download_url, $digest );
 
 		if ( is_wp_error( $temp_file ) ) {
-			$temp_file->add_data( array( 'status' => 500 ) );
 			return $temp_file;
-		}
-
-		// Checks package's integrity.
-		$actual_hash = hash_file( 'sha256', $temp_file );
-
-		if ( ! hash_equals( $expected_hash, $actual_hash ) ) {
-			@unlink( $temp_file );
-			return new WP_Error(
-				'retraceur_install_digest_mismatch',
-				__( 'The downloaded file digest does not match. Installation aborted.' ),
-				array( 'status' => 422 )
-			);
 		}
 
 		// Use WP_Upgrader to install the repository.
@@ -691,22 +658,13 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 			$data['requires_php'] = sanitize_text_field( $manifest['requires']['php'] );
 		}
 
-		$data['dependencies'] = array();
-		if ( isset( $manifest['requires']['dependencies'] ) && is_array( $manifest['requires']['dependencies'] ) && $manifest['requires']['dependencies'] ) {
-			$data['dependencies'] = array_map( 'sanitize_text_field', $manifest['requires']['dependencies'] );
-		}
+		$data['dependencies'] = retraceur_discovery_sanitize_dependencies( $manifest['requires']['dependencies'] ?? array(), $data['type'] );
 
 		// Enrich the response with latest release data.
 		$release      = $item['release'] ?? array();
 		$release_data = array();
 		if ( $release ) {
-			$slug  = explode( '/', $data['full_name'] )[1];
-			$asset = array_values(
-				array_filter(
-					$release['assets'] ?? array(),
-					fn( $a ) => $a['name'] === $slug . '.zip'
-				)
-			)[0] ?? null;
+			$asset = retraceur_discovery_get_release_asset( $data['full_name'], $release );
 
 			$release_data = $this->prepare_release_for_response(
 				array(
@@ -714,8 +672,8 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 					'version'      => $release['tag_name'] ?? '',
 					'note'         => $release['body'] ?? '',
 					'release_url'  => $release['html_url'] ?? '',
-					'download_url' => isset( $asset['browser_download_url'] ) ? esc_url_raw( $asset['browser_download_url'] ) : '',
-					'digest'       => isset( $asset['digest'] ) ? sanitize_text_field( $asset['digest'] ) : '',
+					'download_url' => $asset['download_url'],
+					'digest'       => $asset['digest'],
 				),
 				$request
 			)->get_data();
@@ -988,7 +946,22 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 				'description' => __( 'The list of repository dependencies.' ),
 				'type'        => 'array',
 				'items'       => array(
-					'type' => 'string',
+					'type'       => 'object',
+					'properties' => array(
+						'type'    => array(
+							'description' => __( 'The type of the dependency.' ),
+							'type'        => 'string',
+							'enum'        => array( 'plugin', 'block', 'theme' ),
+						),
+						'repo'    => array(
+							'description' => __( 'The repository full name of the dependency.' ),
+							'type'        => 'string',
+						),
+						'version' => array(
+							'description' => __( 'The version constraint the dependency must satisfy.' ),
+							'type'        => 'string',
+						),
+					),
 				),
 				'context'     => array( 'view' ),
 			),
