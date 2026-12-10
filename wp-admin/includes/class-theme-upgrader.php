@@ -93,6 +93,8 @@ class Theme_Upgrader extends WP_Upgrader {
 		$this->strings['parent_theme_install_success'] = __( 'Successfully installed the parent theme, <strong>%1$s %2$s</strong>.' );
 		/* translators: %s: Theme name. */
 		$this->strings['parent_theme_not_found'] = sprintf( __( '<strong>The parent theme could not be found.</strong> You will need to install the parent theme, %s, before you can use this child theme.' ), '<strong>%s</strong>' );
+		/* translators: %s: Theme name. */
+		$this->strings['parent_theme_mismatch'] = sprintf( __( '<strong>The installed package does not provide the parent theme %s.</strong> You will need to install the right parent theme before you can use this child theme.' ), '<strong>%s</strong>' );
 		/* translators: %s: Theme error. */
 		$this->strings['current_theme_has_errors'] = __( 'The active theme has the following error: "%s".' );
 
@@ -117,6 +119,9 @@ class Theme_Upgrader extends WP_Upgrader {
 	 * Hooked to the {@see 'upgrader_post_install'} filter by Theme_Upgrader::install().
 	 *
 	 * @since WP 3.4.0
+	 * @since 5.0.0 Retraceur fork. The parent theme is the one declared by the manifest of the
+	 *                              child theme, and it is installed from its repository after
+	 *                              its package digest has been checked.
 	 *
 	 * @param bool  $install_result
 	 * @param array $hook_extra
@@ -124,6 +129,8 @@ class Theme_Upgrader extends WP_Upgrader {
 	 * @return bool
 	 */
 	public function check_parent_theme_filter( $install_result, $hook_extra, $child_result ) {
+		require_once ABSPATH . 'wp-admin/includes/discovery.php';
+
 		// Check to see if we need to install a parent theme.
 		$theme_info = $this->theme_info();
 
@@ -139,31 +146,52 @@ class Theme_Upgrader extends WP_Upgrader {
 			return $install_result;
 		}
 
-		// We don't have the parent theme, let's install it.
-		$api = themes_api(
-			'theme_information',
-			array(
-				'slug'   => $theme_info->get( 'Template' ),
-				'fields' => array(
-					'sections' => false,
-					'tags'     => false,
-				),
-			)
-		); // Save on a bit of bandwidth.
+		// We don't have the parent theme, let's install it if the child theme declares where to find it.
+		$template   = $theme_info->get( 'Template' );
+		$dependency = retraceur_discovery_get_parent_theme_dependency( $theme_info );
+		$api        = null;
+
+		if ( $dependency ) {
+			$api = retraceur_discovery_resolve_package( $dependency['repo'], 'theme' );
+
+			if ( ! is_wp_error( $api ) && ! retraceur_discovery_version_satisfies( $api->version, $dependency['version'] ) ) {
+				$api = new WP_Error(
+					'retraceur_discovery_version_mismatch',
+					sprintf(
+						/* translators: 1: Repository full name, 2: Latest release version, 3: Required version constraint. */
+						__( 'The latest release of %1$s is %2$s, which does not satisfy the version %3$s required by the child theme.' ),
+						esc_html( $dependency['repo'] ),
+						esc_html( $api->version ),
+						esc_html( $dependency['version'] )
+					)
+				);
+			}
+		}
 
 		if ( ! $api || is_wp_error( $api ) ) {
-			$this->skin->feedback( 'parent_theme_not_found', $theme_info->get( 'Template' ) );
+			$this->skin->feedback( 'parent_theme_not_found', $template );
+
+			if ( is_wp_error( $api ) ) {
+				$this->skin->feedback( $api->get_error_message() );
+			}
+
 			// Don't show activate or preview actions after installation.
 			add_filter( 'install_theme_complete_actions', array( $this, 'hide_activate_preview_actions' ) );
 			return $install_result;
 		}
 
-		// Backup required data we're going to override:
-		$child_api             = $this->skin->api;
+		/*
+		 * Backup required data we're going to override. The skin used by the REST API
+		 * does not have an `api` property, so it must not be created.
+		 */
+		$has_api               = property_exists( $this->skin, 'api' );
+		$child_api             = $has_api ? $this->skin->api : null;
 		$child_success_message = $this->strings['process_success'];
 
 		// Override them.
-		$this->skin->api = $api;
+		if ( $has_api ) {
+			$this->skin->api = $api;
+		}
 
 		$this->strings['process_success_specific'] = $this->strings['parent_theme_install_success'];
 
@@ -171,17 +199,30 @@ class Theme_Upgrader extends WP_Upgrader {
 
 		add_filter( 'install_theme_complete_actions', '__return_false', 999 ); // Don't show any actions after installing the theme.
 
-		// Install the parent theme.
-		$parent_result = $this->run(
-			array(
-				'package'           => $api->download_link,
-				'destination'       => get_theme_root(),
-				'clear_destination' => false, // Do not overwrite files.
-				'clear_working'     => true,
-			)
-		);
+		// Download the package and check its integrity before installing the parent theme.
+		$package = retraceur_discovery_download_package( $api->download_link, $api->digest );
 
-		if ( is_wp_error( $parent_result ) ) {
+		if ( is_wp_error( $package ) ) {
+			$parent_result = $package;
+			$this->skin->error( $package );
+		} else {
+			$parent_result = $this->run(
+				array(
+					'package'           => $package,
+					'destination'       => get_theme_root(),
+					'clear_destination' => false, // Do not overwrite files.
+					'clear_working'     => true,
+				)
+			);
+
+			wp_delete_file( $package );
+		}
+
+		if ( ! $parent_result || is_wp_error( $parent_result ) ) {
+			add_filter( 'install_theme_complete_actions', array( $this, 'hide_activate_preview_actions' ) );
+		} elseif ( ! is_dir( get_theme_root( $template ) . '/' . $template ) ) {
+			// The installed package does not provide the theme referenced by the `Template` header.
+			$this->skin->feedback( 'parent_theme_mismatch', $template );
 			add_filter( 'install_theme_complete_actions', array( $this, 'hide_activate_preview_actions' ) );
 		}
 
@@ -190,8 +231,11 @@ class Theme_Upgrader extends WP_Upgrader {
 
 		// Reset child's result and data.
 		$this->result                     = $child_result;
-		$this->skin->api                  = $child_api;
 		$this->strings['process_success'] = $child_success_message;
+
+		if ( $has_api ) {
+			$this->skin->api = $child_api;
+		}
 
 		return $install_result;
 	}
