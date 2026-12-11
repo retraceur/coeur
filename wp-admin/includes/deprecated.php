@@ -4528,7 +4528,105 @@ function install_theme_information() {
 }
 
 /**
- * Handles getting themes from themes_api() via AJAX.
+ * Retrieves theme installer pages.
+ *
+ * The Retraceur fork does not use the WP Themes API. A theme is installed from its
+ * GitHub repository, which is resolved by the Discovery API.
+ *
+ * The `themes_api_args`, `themes_api` and `themes_api_result` filters are deprecated too.
+ * As long as a filter overrides the Themes API response, this response is still returned.
+ *
+ * @since WP 2.8.0
+ * @deprecated 5.0.0 Retraceur fork.
+ *
+ * @see retraceur_discovery_resolve_package()
+ *
+ * @param string       $action API action to perform: Accepts 'query_themes', 'theme_information',
+ *                             'hot_tags' or 'feature_list'.
+ * @param array|object $args   Optional. Arguments to serialize for the Themes API.
+ * @return object|array|WP_Error Response object or array on success, WP_Error on failure.
+ */
+function themes_api( $action, $args = array() ) {
+	_deprecated_function( __FUNCTION__, '5.0.0', '', true );
+	$not_supported = __( 'The WP `themes_api()` is not used by the Retraceur fork.' );
+
+	if ( is_array( $args ) ) {
+		$args = (object) $args;
+	}
+
+	/**
+	 * Filters arguments used to query for installer pages from the Themes API.
+	 *
+	 * Important: An object MUST be returned to this filter.
+	 *
+	 * @since WP 2.8.0
+	 * @deprecated 5.0.0 Retraceur fork.
+	 *
+	 * @param object $args   Arguments used to query for installer pages from the Themes API.
+	 * @param string $action Requested action. Likely values are 'theme_information',
+	 *                       'feature_list', or 'query_themes'.
+	 */
+	$args = apply_filters_deprecated(
+		'themes_api_args',
+		array( $args, $action ),
+		'5.0.0',
+		'',
+		$not_supported
+	);
+
+	/**
+	 * Filters whether to override the Themes API.
+	 *
+	 * Returning a non-false value will effectively short-circuit the API request.
+	 *
+	 * If `$action` is 'query_themes', 'theme_information', or 'feature_list', an object MUST
+	 * be passed. If `$action` is 'hot_tags', an array should be passed.
+	 *
+	 * @since WP 2.8.0
+	 * @deprecated 5.0.0 Retraceur fork.
+	 *
+	 * @param false|object|array $override Whether to override the Themes API. Default false.
+	 * @param string             $action   Requested action. Likely values are 'theme_information',
+	 *                                     'feature_list', or 'query_themes'.
+	 * @param object             $args     Arguments used to query for installer pages from the Themes API.
+	 */
+	$res = apply_filters_deprecated(
+		'themes_api',
+		array( false, $action, $args ),
+		'5.0.0',
+		'',
+		$not_supported
+	);
+
+	if ( false === $res ) {
+		$res = new WP_Error(
+			'themes_api_disabled',
+			__( 'Retraceur does not use the WP `themes_api()`.' )
+		);
+	}
+
+	/**
+	 * Filters the returned Themes API response.
+	 *
+	 * @since WP 2.8.0
+	 * @deprecated 5.0.0 Retraceur fork.
+	 *
+	 * @param array|object|WP_Error $res    Themes API response.
+	 * @param string                $action Requested action. Likely values are 'theme_information',
+	 *                                      'feature_list', or 'query_themes'.
+	 * @param object                $args   Arguments used to query for installer pages from the Themes API.
+	 */
+	return apply_filters_deprecated(
+		'themes_api_result',
+		array( $res, $action, $args ),
+		'5.0.0',
+		'',
+		$not_supported
+	);
+}
+
+/**
+ * Handles getting themes via AJAX.
  *
  * @since WP 3.9.0
  * @deprecated 5.0.0 Retraceur fork.
@@ -4641,21 +4739,5 @@ function wp_ajax_edit_theme_plugin_file() {
 function install_themes_feature_list() {
 	_deprecated_function( __FUNCTION__, '3.1.0', 'get_theme_feature_list()' );
 
-	$cache = get_transient( 'wporg_theme_feature_list' );
-	if ( ! $cache ) {
-		set_transient( 'wporg_theme_feature_list', array(), 3 * HOUR_IN_SECONDS );
-	}
-
-	if ( $cache ) {
-		return $cache;
-	}
-
-	$feature_list = themes_api( 'feature_list', array() );
-	if ( is_wp_error( $feature_list ) ) {
-		return array();
-	}
-
-	set_transient( 'wporg_theme_feature_list', $feature_list, 3 * HOUR_IN_SECONDS );
-
-	return $feature_list;
+	return get_theme_feature_list();
 }
