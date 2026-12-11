@@ -24,6 +24,8 @@ wp_enqueue_script( 'wp-a11y' );
 if ( isset( $_GET['action'] ) ) {
 	$plugin = isset( $_REQUEST['plugin'] ) ? trim( $_REQUEST['plugin'] ) : '';
 	$theme  = isset( $_REQUEST['theme'] ) ? urldecode( $_REQUEST['theme'] ) : '';
+
+	$repository = isset( $_REQUEST['repository'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['repository'] ) ) : '';
 	$action = $_REQUEST['action'] ?? '';
 
 	if ( 'update-selected' === $action ) {
@@ -262,22 +264,21 @@ if ( isset( $_GET['action'] ) ) {
 			wp_die( __( 'Sorry, you are not allowed to install themes on this site.' ) );
 		}
 
-		require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php'; // For themes_api().
+		require_once ABSPATH . 'wp-admin/includes/discovery.php';
 
-		check_admin_referer( 'install-theme_' . $theme );
-		$api = themes_api(
-			'theme_information',
-			array(
-				'slug'   => $theme,
-				'fields' => array(
-					'sections' => false,
-					'tags'     => false,
-				),
-			)
-		); // Save on a bit of bandwidth.
+		check_admin_referer( 'install-theme_' . $repository );
+
+		$api = retraceur_discovery_resolve_package( $repository, 'theme' );
 
 		if ( is_wp_error( $api ) ) {
 			wp_die( $api );
+		}
+
+		// Download the package and check its integrity before anything is displayed.
+		$package = retraceur_discovery_download_package( $api->download_link, $api->digest );
+
+		if ( is_wp_error( $package ) ) {
+			wp_die( $package );
 		}
 
 		// Used in the HTML title tag.
@@ -289,12 +290,14 @@ if ( isset( $_GET['action'] ) ) {
 
 		/* translators: %s: Theme name and version. */
 		$title = sprintf( __( 'Installing Theme: %s' ), $api->name . ' ' . $api->version );
-		$nonce = 'install-theme_' . $theme;
-		$url   = 'update.php?action=install-theme&theme=' . urlencode( $theme );
+		$nonce = 'install-theme_' . $repository;
+		$url   = 'update.php?action=install-theme&repository=' . urlencode( $repository );
 		$type  = 'web'; // Install theme type, From Web or an Upload.
 
 		$upgrader = new Theme_Upgrader( new Theme_Installer_Skin( compact( 'title', 'url', 'nonce', 'plugin', 'api' ) ) );
-		$upgrader->install( $api->download_link );
+		$upgrader->install( $package );
+
+		wp_delete_file( $package );
 
 		require_once ABSPATH . 'wp-admin/admin-footer.php';
 

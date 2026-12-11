@@ -757,3 +757,114 @@ function retraceur_discovery_resolve_package( $full_name, $type = '' ) {
 		'manifest'      => $manifest,
 	);
 }
+
+/**
+ * Checks whether a version satisfies a version constraint.
+ *
+ * The constraint can be a bare version (treated as a minimum), a version prefixed with
+ * `>=`, `<=`, `>`, `<` or `=`, a caret range (`^X.Y.Z`), or `*` (any version). A constraint
+ * or a version that cannot be understood is never satisfied.
+ *
+ * @since 5.0.0 Retraceur fork.
+ *
+ * @param string $version    The version to check. A leading `v` is ignored.
+ * @param string $constraint The version constraint. An empty constraint accepts any version.
+ * @return bool True if the version satisfies the constraint, false otherwise.
+ */
+function retraceur_discovery_version_satisfies( $version, $constraint ) {
+	$version    = ltrim( trim( (string) $version ), 'vV' );
+	$constraint = trim( (string) $constraint );
+	$pattern    = '/^\d+(\.\d+)*([-+.]?[0-9A-Za-z.-]+)?$/D';
+
+	// Pads the numeric part to 3 segments, as `version_compare()` considers 1.0 lower than 1.0.0.
+	$normalize = static function ( $value ) {
+		return preg_replace_callback(
+			'/^\d+(\.\d+)*/',
+			static function ( $matches ) {
+				return implode( '.', array_pad( explode( '.', $matches[0] ), 3, '0' ) );
+			},
+			$value
+		);
+	};
+
+	if ( '' === $constraint || '*' === $constraint ) {
+		return true;
+	}
+
+	if ( ! preg_match( $pattern, $version ) ) {
+		return false;
+	}
+
+	$version = $normalize( $version );
+
+	if ( '^' === $constraint[0] ) {
+		$minimum = ltrim( substr( $constraint, 1 ), 'vV' );
+
+		if ( ! preg_match( $pattern, $minimum ) ) {
+			return false;
+		}
+
+		$minimum = $normalize( $minimum );
+
+		list( $major, $minor, $patch ) = array_map( 'intval', array_slice( array_pad( explode( '.', $minimum ), 3, 0 ), 0, 3 ) );
+
+		if ( $major > 0 ) {
+			$upper_bound = ( $major + 1 ) . '.0.0';
+		} elseif ( $minor > 0 ) {
+			$upper_bound = '0.' . ( $minor + 1 ) . '.0';
+		} else {
+			$upper_bound = '0.0.' . ( $patch + 1 );
+		}
+
+		return version_compare( $version, $minimum, '>=' ) && version_compare( $version, $upper_bound, '<' );
+	}
+
+	if ( ! preg_match( '/^(>=|<=|>|<|=)?\s*[vV]?(.+)$/', $constraint, $matches ) || ! preg_match( $pattern, $matches[2] ) ) {
+		return false;
+	}
+
+	$operator = $matches[1] ? $matches[1] : '>=';
+
+	return version_compare( $version, $normalize( $matches[2] ), $operator );
+}
+
+/**
+ * Gets the parent theme dependency declared by the manifest of an installed theme.
+ *
+ * The manifest is read from the theme directory (`retraceur/manifest.json`), so no
+ * request to the discovery provider is needed to know where the parent theme comes from.
+ *
+ * @since 5.0.0 Retraceur fork.
+ *
+ * @param WP_Theme $theme The installed theme (a child theme).
+ * @return array|null {
+ *     The parent theme dependency, or null if the theme does not declare one.
+ *
+ *     @type string $type    The dependency type. Always 'theme'.
+ *     @type string $repo    The parent theme repository full name (owner/repo).
+ *     @type string $version The parent theme version constraint. Default '*'.
+ * }
+ */
+function retraceur_discovery_get_parent_theme_dependency( $theme ) {
+	$manifest_file = $theme->get_stylesheet_directory() . '/retraceur/manifest.json';
+
+	if ( ! is_readable( $manifest_file ) ) {
+		return null;
+	}
+
+	$manifest = json_decode( (string) file_get_contents( $manifest_file ), true );
+
+	if ( ! is_array( $manifest ) || 'theme' !== ( $manifest['type'] ?? '' ) ) {
+		return null;
+	}
+
+	$dependencies = retraceur_discovery_sanitize_dependencies( $manifest['requires']['dependencies'] ?? array(), 'theme' );
+
+	foreach ( $dependencies as $dependency ) {
+		if ( 'theme' === $dependency['type'] ) {
+			return $dependency;
+		}
+	}
+
+	return null;
+}

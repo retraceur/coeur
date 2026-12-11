@@ -10,6 +10,7 @@
 
 /** Retraceur Administration Bootstrap */
 require_once __DIR__ . '/admin.php';
+require_once ABSPATH . 'wp-admin/includes/discovery.php';
 
 if ( ! current_user_can( 'switch_themes' ) && ! current_user_can( 'edit_theme_options' ) ) {
 	wp_die(
@@ -608,18 +609,18 @@ if ( ! is_multisite() && $broken_themes ) {
 			}
 
 			if ( $can_install && 'theme_no_parent' === $broken_theme->errors()->get_error_code() ) {
-				$parent_theme_name = $broken_theme->get( 'Template' );
-				$parent_theme      = themes_api( 'theme_information', array( 'slug' => urlencode( $parent_theme_name ) ) );
+				// The child theme declares its parent theme in its manifest: no request is needed here.
+				$parent_dependency = retraceur_discovery_get_parent_theme_dependency( $broken_theme );
 
-				if ( ! is_wp_error( $parent_theme ) ) {
+				if ( $parent_dependency ) {
 					$install_url = add_query_arg(
 						array(
-							'action' => 'install-theme',
-							'theme'  => urlencode( $parent_theme_name ),
+							'action'     => 'install-theme',
+							'repository' => $parent_dependency['repo'],
 						),
 						admin_url( 'update.php' )
 					);
-					$install_url = wp_nonce_url( $install_url, 'install-theme_' . $parent_theme_name );
+					$install_url = wp_nonce_url( $install_url, 'install-theme_' . $parent_dependency['repo'] );
 					?>
 					<td><a href="<?php echo esc_url( $install_url ); ?>" class="button install-theme"><?php _e( 'Install Parent Theme' ); ?></a></td>
 					<?php
