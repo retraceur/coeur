@@ -673,7 +673,7 @@ function retraceur_discovery_download_package( $download_url, $digest ) {
  * Resolves the installable package of a repository from its latest release.
  *
  * The returned object has the properties the upgrader skins rely on (`name` and `version`),
- * so that it can be used where the WordPress.org Themes API response used to be.
+ * so that it can be used where the WP.org Themes API response used to be.
  *
  * @since 5.0.0 Retraceur fork.
  *

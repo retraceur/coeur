@@ -146,6 +146,87 @@ function retraceur_find_coeur_update( $version, $locale, $options = array() ) {
 }
 
 /**
+ * Gets the markup of the link to the release page of an available update.
+ *
+ * Shared by the plugins, blocks and themes lists of the `wp-admin/update-core.php` screen.
+ * Callers keep their own `_x()` calls so that strings remain translatable with their own context.
+ *
+ * @since 5.0.0 Retraceur fork.
+ *
+ * @param string $details_url URL of the release page.
+ * @param string $label       Accessible label of the links.
+ * @param string $text        Text of the first link.
+ * @return string The links markup, or an empty string if there is no URL.
+ */
+function retraceur_get_release_details_link( $details_url, $label, $text ) {
+	if ( ! $details_url ) {
+		return '';
+	}
+
+	return sprintf(
+		'<a href="%1$s" aria-label="%2$s">%3$s</a> <a href="%1$s" aria-label="%2$s" target="_blank" class="open-external"><span class="dashicons dashicons-external"></span></a>',
+		esc_url( $details_url ),
+		esc_attr( $label ),
+		esc_html( $text )
+	);
+}
+
+/**
+ * Checks if an available update of a plugin, a block or a theme works with the site.
+ *
+ * Shared by the plugins, blocks and themes lists of the `wp-admin/update-core.php` screen.
+ *
+ * @since 5.0.0 Retraceur fork.
+ *
+ * @param array|object $update {
+ *     The update data, as stored in the `update_plugins` or `update_themes` site transient.
+ *
+ *     @type string $requires     Optional. Minimum WP version required.
+ *     @type string $requires_r   Optional. Minimum Retraceur version required.
+ *     @type string $requires_php Optional. Minimum PHP version required.
+ * }
+ * @return array {
+ *     The compatibility of the update.
+ *
+ *     @type bool   $is_compatible  Whether the WP and Retraceur versions meet the requirements.
+ *     @type bool   $compatible_php Whether the PHP version meets the requirements.
+ *     @type bool   $compatible     Whether the update can be installed (both of the above).
+ *     @type string $message        Markup explaining why the update does not work, empty if it does.
+ * }
+ */
+function retraceur_get_update_compatibility( $update ) {
+	$update = (array) $update;
+
+	$is_compatible  = is_wp_version_compatible( $update['requires'] ?? null ) && is_retraceur_version_compatible( $update['requires_r'] ?? null );
+	$compatible_php = is_php_version_compatible( $update['requires_php'] ?? null );
+	$message        = '';
+
+	$update_link = '';
+	if ( ! $is_compatible && current_user_can( 'update_core' ) ) {
+		$update_link = sprintf(
+			/* translators: %s: URL to Retraceur Updates screen. */
+			__( '<a href="%s">Please update Retraceur</a>.' ),
+			esc_url( self_admin_url( 'update-core.php' ) )
+		);
+	}
+
+	if ( ! $is_compatible && ! $compatible_php ) {
+		$message = '<br />' . __( 'This update does not work with your versions of Retraceur and PHP.' ) . '&nbsp;' . $update_link;
+	} elseif ( ! $is_compatible ) {
+		$message = '<br />' . __( 'This update does not work with your version of Retraceur.' ) . '&nbsp;' . $update_link;
+	} elseif ( ! $compatible_php ) {
+		$message = '<br />' . __( 'This update does not work with your version of PHP.' );
+	}
+
+	return array(
+		'is_compatible'  => $is_compatible,
+		'compatible_php' => $compatible_php,
+		'compatible'     => $is_compatible && $compatible_php,
+		'message'        => $message,
+	);
+}
+
+/**
  * Returns core update footer message.
  *
  * @since WP 2.3.0
@@ -331,13 +412,11 @@ function get_plugin_updates() {
  *
  * @since WP 2.9.0
  * @since 2.0.0 Retraceur fork disabled Theme updates.
+ * @since 5.0.0 Retraceur fork now supports Theme updates.
  *
  * @return array<string, WP_Theme> Array of theme objects with available updates.
  */
 function get_theme_updates() {
-	// Disable Theme updates for now.
-	return array();
-
 	$current = get_site_transient( 'update_themes' );
 
 	if ( ! isset( $current->response ) ) {
@@ -352,185 +431,6 @@ function get_theme_updates() {
 	}
 
 	return $update_themes;
-}
-
-/**
- * Adds a callback to display update information for themes with updates available.
- *
- * @since WP 3.1.0
- */
-function wp_theme_update_rows() {
-	if ( ! current_user_can( 'update_themes' ) ) {
-		return;
-	}
-
-	$themes = get_site_transient( 'update_themes' );
-
-	if ( isset( $themes->response ) && is_array( $themes->response ) ) {
-		$themes = array_keys( $themes->response );
-
-		foreach ( $themes as $theme ) {
-			add_action( "after_theme_row_{$theme}", 'wp_theme_update_row', 10, 2 );
-		}
-	}
-}
-
-/**
- * Displays update information for a theme.
- *
- * @since WP 3.1.0
- *
- * @param string   $theme_key Theme stylesheet.
- * @param WP_Theme $theme     Theme object.
- * @return void|false Void on success, false if the theme update is not available.
- */
-function wp_theme_update_row( $theme_key, $theme ) {
-	$current = get_site_transient( 'update_themes' );
-
-	if ( ! isset( $current->response[ $theme_key ] ) ) {
-		return false;
-	}
-
-	$response = $current->response[ $theme_key ];
-
-	$details_url = add_query_arg(
-		array(
-			'TB_iframe' => 'true',
-			'width'     => 1024,
-			'height'    => 800,
-		),
-		$current->response[ $theme_key ]['url']
-	);
-
-	/** @var WP_MS_Themes_List_Table $wp_list_table */
-	$wp_list_table = _get_list_table( 'WP_MS_Themes_List_Table' );
-
-	$active = $theme->is_allowed( 'network' ) ? ' active' : '';
-
-	$requires_wp  = $response['requires'] ?? null;
-	$requires_r   = $response['requires_r'] ?? null;
-	$requires_php = $response['requires_php'] ?? null;
-
-	$is_compatible  = is_wp_version_compatible( $requires_wp ) && is_retraceur_version_compatible( $requires_r );
-	$compatible_php = is_php_version_compatible( $requires_php );
-
-	printf(
-		'<tr class="plugin-update-tr%s" id="%s" data-slug="%s">' .
-		'<td colspan="%s" class="plugin-update colspanchange">' .
-		'<div class="update-message notice inline notice-warning notice-alt"><p>',
-		$active,
-		esc_attr( $theme->get_stylesheet() . '-update' ),
-		esc_attr( $theme->get_stylesheet() ),
-		$wp_list_table->get_column_count()
-	);
-
-	if ( $is_compatible && $compatible_php ) {
-		if ( ! current_user_can( 'update_themes' ) ) {
-			printf(
-				/* translators: 1: Theme name, 2: Theme details URL, 3: Additional link attributes, 4: Version number. */
-				_x( 'There is a new version of %1$s available. <a href="%2$s" %3$s>View version %4$s details</a>.', 'theme' ),
-				$theme['Name'],
-				esc_url( $details_url ),
-				sprintf(
-					'class="thickbox open-plugin-details-modal" aria-label="%s"',
-					/* translators: 1: Theme name, 2: Version number. */
-					esc_attr( sprintf( _x( 'View %1$s version %2$s details', 'theme' ), $theme['Name'], $response['new_version'] ) )
-				),
-				$response['new_version']
-			);
-		} elseif ( empty( $response['package'] ) ) {
-			printf(
-				/* translators: 1: Theme name, 2: Theme details URL, 3: Additional link attributes, 4: Version number. */
-				_x( 'There is a new version of %1$s available. <a href="%2$s" %3$s>View version %4$s details</a>. <em>Automatic update is unavailable for this theme.</em>', 'theme' ),
-				$theme['Name'],
-				esc_url( $details_url ),
-				sprintf(
-					'class="thickbox open-plugin-details-modal" aria-label="%s"',
-					/* translators: 1: Theme name, 2: Version number. */
-					esc_attr( sprintf( _x( 'View %1$s version %2$s details', 'theme' ), $theme['Name'], $response['new_version'] ) )
-				),
-				$response['new_version']
-			);
-		} else {
-			printf(
-				/* translators: 1: Theme name, 2: Theme details URL, 3: Additional link attributes, 4: Version number, 5: Update URL, 6: Additional link attributes. */
-				_x( 'There is a new version of %1$s available. <a href="%2$s" %3$s>View version %4$s details</a> or <a href="%5$s" %6$s>update now</a>.', 'theme' ),
-				$theme['Name'],
-				esc_url( $details_url ),
-				sprintf(
-					'class="thickbox open-plugin-details-modal" aria-label="%s"',
-					/* translators: 1: Theme name, 2: Version number. */
-					esc_attr( sprintf( _x( 'View %1$s version %2$s details', 'theme' ), $theme['Name'], $response['new_version'] ) )
-				),
-				$response['new_version'],
-				wp_nonce_url( self_admin_url( 'update.php?action=upgrade-theme&theme=' ) . $theme_key, 'upgrade-theme_' . $theme_key ),
-				sprintf(
-					'class="update-link" aria-label="%s"',
-					/* translators: %s: Theme name. */
-					esc_attr( sprintf( _x( 'Update %s now', 'theme' ), $theme['Name'] ) )
-				)
-			);
-		}
-	} else {
-		if ( ! $is_compatible && ! $compatible_php ) {
-			printf(
-				/* translators: %s: Theme name. */
-				__( 'There is a new version of %s available, but it does not work with your versions of Retraceur and PHP.' ),
-				$theme['Name']
-			);
-			if ( current_user_can( 'update_core' ) && current_user_can( 'update_php' ) ) {
-				printf(
-					/* translators: %s: URL to Retraceur Updates screen. */
-					' ' . __( '<a href="%s">Please update Retraceur</a>.' ),
-					self_admin_url( 'update-core.php' )
-				);
-			} elseif ( current_user_can( 'update_core' ) ) {
-				printf(
-					/* translators: %s: URL to Retraceur Updates screen. */
-					' ' . __( '<a href="%s">Please update Retraceur</a>.' ),
-					self_admin_url( 'update-core.php' )
-				);
-			}
-		} elseif ( ! $is_compatible ) {
-			printf(
-				/* translators: %s: Theme name. */
-				__( 'There is a new version of %s available, but it does not work with your version of Retraceur.' ),
-				$theme['Name']
-			);
-			if ( current_user_can( 'update_core' ) ) {
-				printf(
-					/* translators: %s: URL to Retraceur Updates screen. */
-					' ' . __( '<a href="%s">Please update Retraceur</a>.' ),
-					self_admin_url( 'update-core.php' )
-				);
-			}
-		} elseif ( ! $compatible_php ) {
-			printf(
-				/* translators: %s: Theme name. */
-				__( 'There is a new version of %s available, but it does not work with your version of PHP.' ),
-				$theme['Name']
-			);
-		}
-	}
-
-	/**
-	 * Fires at the end of the update message container in each
-	 * row of the themes list table.
-	 *
-	 * @since WP 3.1.0
-	 *
-	 * @param WP_Theme $theme    The WP_Theme object.
-	 * @param array    $response {
-	 *     An array of metadata about the available theme update.
-	 *
-	 *     @type string $new_version New theme version.
-	 *     @type string $url         Theme URL.
-	 *     @type string $package     Theme update package URL.
-	 * }
-	 */
-	do_action( "in_theme_update_message-{$theme_key}", $theme, $response ); // phpcs:ignore Retraceur.NamingConventions.ValidHookName.UseUnderscores
-
-	echo '</p></div></td></tr>';
 }
 
 /**

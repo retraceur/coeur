@@ -26,7 +26,7 @@ if ( isset( $_GET['action'] ) ) {
 	$theme  = isset( $_REQUEST['theme'] ) ? urldecode( $_REQUEST['theme'] ) : '';
 
 	$repository = isset( $_REQUEST['repository'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['repository'] ) ) : '';
-	$action = $_REQUEST['action'] ?? '';
+	$action     = $_REQUEST['action'] ?? '';
 
 	if ( 'update-selected' === $action ) {
 		if ( ! current_user_can( 'update_plugins' ) ) {
