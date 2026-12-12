@@ -262,8 +262,6 @@ class WP_Themes_List_Table extends WP_List_Table {
 					<li class="hide-if-no-js"><a href="#" class="theme-detail"><?php _e( 'Details' ); ?></a></li>
 				</ul>
 				<?php echo $delete_action; ?>
-
-				<?php theme_update_available( $theme ); ?>
 			</div>
 
 			<div class="themedetaildiv hide-if-js">

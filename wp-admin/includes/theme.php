@@ -168,117 +168,6 @@ function _get_template_edit_filename( $fullpath, $containingfolder ) {
 }
 
 /**
- * Check if there is an update for a theme available.
- *
- * Will display link, if there is an update available.
- *
- * @since WP 2.7.0
- *
- * @see get_theme_update_available()
- *
- * @param WP_Theme $theme Theme data object.
- */
-function theme_update_available( $theme ) {
-	echo get_theme_update_available( $theme );
-}
-
-/**
- * Retrieves the update link if there is a theme update available.
- *
- * Will return a link if there is an update available.
- *
- * @since WP 3.8.0
- *
- * @param WP_Theme $theme WP_Theme object.
- * @return string|false HTML for the update link, or false if invalid info was passed.
- */
-function get_theme_update_available( $theme ) {
-	static $themes_update = null;
-
-	if ( ! current_user_can( 'update_themes' ) ) {
-		return false;
-	}
-
-	if ( ! isset( $themes_update ) ) {
-		$themes_update = get_site_transient( 'update_themes' );
-	}
-
-	if ( ! ( $theme instanceof WP_Theme ) ) {
-		return false;
-	}
-
-	$stylesheet = $theme->get_stylesheet();
-
-	$html = '';
-
-	if ( isset( $themes_update->response[ $stylesheet ] ) ) {
-		$update      = $themes_update->response[ $stylesheet ];
-		$theme_name  = $theme->display( 'Name' );
-		$details_url = add_query_arg(
-			array(
-				'TB_iframe' => 'true',
-				'width'     => 1024,
-				'height'    => 800,
-			),
-			$update['url']
-		); // Theme browser inside WP? Replace this. Also, theme preview JS will override this on the available list.
-		$update_url  = wp_nonce_url( admin_url( 'update.php?action=upgrade-theme&amp;theme=' . urlencode( $stylesheet ) ), 'upgrade-theme_' . $stylesheet );
-
-		if ( ! is_multisite() ) {
-			if ( ! current_user_can( 'update_themes' ) ) {
-				$html = sprintf(
-					/* translators: 1: Theme name, 2: Theme details URL, 3: Additional link attributes, 4: Version number. */
-					'<p><strong>' . _x( 'There is a new version of %1$s available. <a href="%2$s" %3$s>View version %4$s details</a>.', 'theme' ) . '</strong></p>',
-					$theme_name,
-					esc_url( $details_url ),
-					sprintf(
-						'class="thickbox open-plugin-details-modal" aria-label="%s"',
-						/* translators: 1: Theme name, 2: Version number. */
-						esc_attr( sprintf( _x( 'View %1$s version %2$s details', 'theme' ), $theme_name, $update['new_version'] ) )
-					),
-					$update['new_version']
-				);
-			} elseif ( empty( $update['package'] ) ) {
-				$html = sprintf(
-					/* translators: 1: Theme name, 2: Theme details URL, 3: Additional link attributes, 4: Version number. */
-					'<p><strong>' . _x( 'There is a new version of %1$s available. <a href="%2$s" %3$s>View version %4$s details</a>. <em>Automatic update is unavailable for this theme.</em>', 'theme' ) . '</strong></p>',
-					$theme_name,
-					esc_url( $details_url ),
-					sprintf(
-						'class="thickbox open-plugin-details-modal" aria-label="%s"',
-						/* translators: 1: Theme name, 2: Version number. */
-						esc_attr( sprintf( _x( 'View %1$s version %2$s details', 'theme' ), $theme_name, $update['new_version'] ) )
-					),
-					$update['new_version']
-				);
-			} else {
-				$html = sprintf(
-					/* translators: 1: Theme name, 2: Theme details URL, 3: Additional link attributes, 4: Version number, 5: Update URL, 6: Additional link attributes. */
-					'<p><strong>' . _x( 'There is a new version of %1$s available. <a href="%2$s" %3$s>View version %4$s details</a> or <a href="%5$s" %6$s>update now</a>.', 'theme' ) . '</strong></p>',
-					$theme_name,
-					esc_url( $details_url ),
-					sprintf(
-						'class="thickbox open-plugin-details-modal" aria-label="%s"',
-						/* translators: 1: Theme name, 2: Version number. */
-						esc_attr( sprintf( _x( 'View %1$s version %2$s details', 'theme' ), $theme_name, $update['new_version'] ) )
-					),
-					$update['new_version'],
-					$update_url,
-					sprintf(
-						'aria-label="%s" id="update-theme" data-slug="%s"',
-						/* translators: %s: Theme name. */
-						esc_attr( sprintf( _x( 'Update %s now', 'theme' ), $theme_name ) ),
-						$stylesheet
-					)
-				);
-			}
-		}
-	}
-
-	return $html;
-}
-
-/**
  * Retrieves list of Retraceur theme features (aka theme tags).
  *
  * @since WP 3.1.0
@@ -406,18 +295,6 @@ function wp_prepare_themes_for_js( $themes = null ) {
 		}
 	}
 
-	$updates    = array();
-	$no_updates = array();
-	if ( ! is_multisite() && current_user_can( 'update_themes' ) ) {
-		$updates_transient = get_site_transient( 'update_themes' );
-		if ( isset( $updates_transient->response ) ) {
-			$updates = $updates_transient->response;
-		}
-		if ( isset( $updates_transient->no_update ) ) {
-			$no_updates = $updates_transient->no_update;
-		}
-	}
-
 	WP_Theme::sort_by_name( $themes );
 
 	$parents = array();
@@ -453,43 +330,32 @@ function wp_prepare_themes_for_js( $themes = null ) {
 			$customize_action = esc_url( $customize_action );
 		}
 
-		$update_requires_wp  = $updates[ $slug ]['requires'] ?? null;
-		$update_requires_r   = $updates[ $slug ]['requires_r'] ?? null;
-		$update_requires_php = $updates[ $slug ]['requires_php'] ?? null;
-
 		$prepared_themes[ $slug ] = array(
-			'id'             => $slug,
-			'name'           => $theme->display( 'Name' ),
-			'screenshot'     => array( $theme->get_screenshot() ), // @todo Multiple screenshots.
-			'description'    => $theme->display( 'Description' ),
-			'author'         => $theme->display( 'Author', false, true ),
-			'authorAndUri'   => $theme->display( 'Author' ),
-			'tags'           => $theme->display( 'Tags' ),
-			'version'        => $theme->get( 'Version' ),
-			'compatibleWP'   => is_wp_version_compatible( $theme->get( 'RequiresWP' ) ) && is_retraceur_version_compatible( $theme->get( 'RequiresR' ) ),
-			'isRetraceurD'   => ! empty( $theme->get( 'RequiresR' ) ),
-			'compatiblePHP'  => is_php_version_compatible( $theme->get( 'RequiresPHP' ) ),
-			'updateResponse' => array(
-				'compatibleWP'  => is_wp_version_compatible( $update_requires_wp ) && is_retraceur_version_compatible( $update_requires_r ),
-				'compatiblePHP' => is_php_version_compatible( $update_requires_php ),
-			),
-			'parent'         => $parent,
-			'active'         => $slug === $current_theme,
-			'hasUpdate'      => isset( $updates[ $slug ] ),
-			'hasPackage'     => isset( $updates[ $slug ] ) && ! empty( $updates[ $slug ]['package'] ),
-			'update'         => get_theme_update_available( $theme ),
-			'autoupdate'     => array(
+			'id'            => $slug,
+			'name'          => $theme->display( 'Name' ),
+			'screenshot'    => array( $theme->get_screenshot() ), // @todo Multiple screenshots.
+			'description'   => $theme->display( 'Description' ),
+			'author'        => $theme->display( 'Author', false, true ),
+			'authorAndUri'  => $theme->display( 'Author' ),
+			'tags'          => $theme->display( 'Tags' ),
+			'version'       => $theme->get( 'Version' ),
+			'compatibleWP'  => is_wp_version_compatible( $theme->get( 'RequiresWP' ) ) && is_retraceur_version_compatible( $theme->get( 'RequiresR' ) ),
+			'isRetraceurD'  => ! empty( $theme->get( 'RequiresR' ) ),
+			'compatiblePHP' => is_php_version_compatible( $theme->get( 'RequiresPHP' ) ),
+			'parent'        => $parent,
+			'active'        => $slug === $current_theme,
+			'autoupdate'    => array(
 				'enabled'   => false,
 				'supported' => false,
 				'forced'    => false,
 			),
-			'actions'        => array(
+			'actions'       => array(
 				'activate'   => current_user_can( 'switch_themes' ) ? wp_nonce_url( admin_url( 'themes.php?action=activate&amp;stylesheet=' . $encoded_slug ), 'switch-theme_' . $slug ) : null,
 				'customize'  => $customize_action,
 				'delete'     => ( ! is_multisite() && current_user_can( 'delete_themes' ) ) ? wp_nonce_url( admin_url( 'themes.php?action=delete&amp;stylesheet=' . $encoded_slug ), 'delete-theme_' . $slug ) : null,
 				'autoupdate' => null,
 			),
-			'blockTheme'     => $theme->is_block_theme(),
+			'blockTheme'    => $theme->is_block_theme(),
 		);
 	}
 
