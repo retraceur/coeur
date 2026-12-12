@@ -4789,3 +4789,34 @@ function wp_theme_update_row( $theme_key, $theme ) {
 		__( 'Retraceur manage Theme and other updates from a unique place: the `wp-admin/update-core.php` page.' )
 	);
 }
+
+/**
+ * Check if there is an update for a theme available.
+ *
+ * Will display link, if there is an update available.
+ *
+ * @since WP 2.7.0
+ * @deprecated 5.0.0 Themes are updated from the wp-admin/update-core.php screen.
+ *
+ * @see get_theme_update_available()
+ *
+ * @param WP_Theme $theme Theme data object.
+ */
+function theme_update_available( $theme ) {
+	_deprecated_function( __FUNCTION__, '5.0.0' );
+}
+
+/**
+ * Retrieves the update link if there is a theme update available.
+ *
+ * @since WP 3.8.0
+ * @deprecated 5.0.0 Themes are updated from the wp-admin/update-core.php screen.
+ *
+ * @param WP_Theme $theme WP_Theme object.
+ * @return false Always false.
+ */
+function get_theme_update_available( $theme ) {
+	_deprecated_function( __FUNCTION__, '5.0.0' );
+
+	return false;
+}

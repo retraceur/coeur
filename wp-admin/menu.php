@@ -172,21 +172,7 @@ $appearance_capability = current_user_can( 'switch_themes' ) ? 'switch_themes' :
 
 $menu[60] = array( __( 'Appearance' ), $appearance_capability, 'themes.php', '', 'menu-top menu-icon-appearance', 'menu-appearance', 'dashicons-admin-appearance' );
 
-$count = '';
-if ( ! is_multisite() && current_user_can( 'update_themes' ) ) {
-	if ( ! isset( $update_data ) ) {
-		$update_data = wp_get_update_data();
-	}
-
-	$count = sprintf(
-		'<span class="update-plugins count-%s"><span class="theme-count">%s</span></span>',
-		$update_data['counts']['themes'],
-		number_format_i18n( $update_data['counts']['themes'] )
-	);
-}
-
-	/* translators: %s: Number of available theme updates. */
-	$submenu['themes.php'][5] = array( sprintf( __( 'Themes %s' ), $count ), $appearance_capability, 'themes.php' );
+$submenu['themes.php'][5] = array( __( 'Themes' ), $appearance_capability, 'themes.php' );
 
 if ( ! is_multisite() ) {
 	$submenu['themes.php'][6] = array( __( 'Discover Themes' ), 'install_themes', 'theme-install.php' );

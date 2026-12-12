@@ -357,72 +357,7 @@ foreach ( $themes as $theme ) :
 		<div class="theme-screenshot blank"></div>
 	<?php } ?>
 
-	<?php if ( $theme['hasUpdate'] ) : ?>
-		<?php
-		if ( $theme['updateResponse']['compatibleWP'] && $theme['updateResponse']['compatiblePHP'] ) :
-			if ( $theme['hasPackage'] ) {
-				$new_version_available = __( 'New version available. <button class="button-link" type="button">Update now</button>' );
-			} else {
-				$new_version_available = __( 'New version available.' );
-			}
-			wp_admin_notice(
-				$new_version_available,
-				array(
-					'type'               => 'warning',
-					'additional_classes' => array( 'notice-alt', 'inline', 'update-message' ),
-				)
-			);
-		else :
-			$theme_update_error = '';
-			if ( ! $theme['updateResponse']['compatibleWP'] && ! $theme['updateResponse']['compatiblePHP'] ) {
-				$theme_update_error .= sprintf(
-					/* translators: %s: Theme name. */
-					__( 'There is a new version of %s available, but it does not work with your versions of Retraceur and PHP.' ),
-					$theme['name']
-				);
-				if ( current_user_can( 'update_core' ) && current_user_can( 'update_php' ) ) {
-					$theme_update_error .= sprintf(
-						/* translators: %s: URL to Retraceur Updates screen. */
-						' ' . __( '<a href="%s">Please update Retraceur</a>.' ),
-						self_admin_url( 'update-core.php' )
-					);
-				} elseif ( current_user_can( 'update_core' ) ) {
-					$theme_update_error .= sprintf(
-						/* translators: %s: URL to Retraceur Updates screen. */
-						' ' . __( '<a href="%s">Please update Retraceur</a>.' ),
-						self_admin_url( 'update-core.php' )
-					);
-				}
-			} elseif ( ! $theme['updateResponse']['compatibleWP'] ) {
-				$theme_update_error .= sprintf(
-					/* translators: %s: Theme name. */
-					__( 'There is a new version of %s available, but it does not work with your version of Retraceur.' ),
-					$theme['name']
-				);
-				if ( current_user_can( 'update_core' ) ) {
-					$theme_update_error .= sprintf(
-						/* translators: %s: URL to Retraceur Updates screen. */
-						' ' . __( '<a href="%s">Please update Retraceur</a>.' ),
-						self_admin_url( 'update-core.php' )
-					);
-				}
-			} elseif ( ! $theme['updateResponse']['compatiblePHP'] ) {
-				$theme_update_error .= sprintf(
-					/* translators: %s: Theme name. */
-					__( 'There is a new version of %s available, but it does not work with your version of PHP.' ),
-					$theme['name']
-				);
-			}
-			wp_admin_notice(
-				$theme_update_error,
-				array(
-					'type'               => 'error',
-					'additional_classes' => array( 'notice-alt', 'inline', 'update-message' ),
-				)
-			);
-		endif;
-	endif;
-
+	<?php
 	if ( ! $theme['compatibleWP'] || ! $theme['compatiblePHP'] ) {
 		$message = '';
 		if ( ! $theme['compatibleWP'] && ! $theme['compatiblePHP'] ) {
@@ -653,66 +588,6 @@ if ( ! is_multisite() && $broken_themes ) {
 		<div class="theme-screenshot blank"></div>
 	<# } #>
 
-	<# if ( data.hasUpdate ) { #>
-		<# if ( data.updateResponse.compatibleWP && data.updateResponse.compatiblePHP ) { #>
-			<div class="update-message notice inline notice-warning notice-alt"><p>
-				<# if ( data.hasPackage ) { #>
-					<?php _e( 'New version available. <button class="button-link" type="button">Update now</button>' ); ?>
-				<# } else { #>
-					<?php _e( 'New version available.' ); ?>
-				<# } #>
-			</p></div>
-		<# } else { #>
-			<div class="update-message notice inline notice-error notice-alt"><p>
-				<# if ( ! data.updateResponse.compatibleWP && ! data.updateResponse.compatiblePHP ) { #>
-					<?php
-					printf(
-						/* translators: %s: Theme name. */
-						__( 'There is a new version of %s available, but it does not work with your versions of Retraceur and PHP.' ),
-						'{{{ data.name }}}'
-					);
-					if ( current_user_can( 'update_core' ) && current_user_can( 'update_php' ) ) {
-						printf(
-							/* translators: %s: URL to Retraceur Updates screen. */
-							' ' . __( '<a href="%s">Please update Retraceur</a>.' ),
-							self_admin_url( 'update-core.php' )
-						);
-					} elseif ( current_user_can( 'update_core' ) ) {
-						printf(
-							/* translators: %s: URL to Retraceur Updates screen. */
-							' ' . __( '<a href="%s">Please update Retraceur</a>.' ),
-							self_admin_url( 'update-core.php' )
-						);
-					}
-					?>
-				<# } else if ( ! data.updateResponse.compatibleWP ) { #>
-					<?php
-					printf(
-						/* translators: %s: Theme name. */
-						__( 'There is a new version of %s available, but it does not work with your version of Retraceur.' ),
-						'{{{ data.name }}}'
-					);
-					if ( current_user_can( 'update_core' ) ) {
-						printf(
-							/* translators: %s: URL to Retraceur Updates screen. */
-							' ' . __( '<a href="%s">Please update Retraceur</a>.' ),
-							self_admin_url( 'update-core.php' )
-						);
-					}
-					?>
-				<# } else if ( ! data.updateResponse.compatiblePHP ) { #>
-					<?php
-					printf(
-						/* translators: %s: Theme name. */
-						__( 'There is a new version of %s available, but it does not work with your version of PHP.' ),
-						'{{{ data.name }}}'
-					);
-					?>
-				<# } #>
-			</p></div>
-		<# } #>
-	<# } #>
-
 	<# if ( ! data.compatibleWP || ! data.compatiblePHP ) { #>
 		<div class="notice notice-error notice-alt"><p>
 			<# if ( ! data.compatibleWP && ! data.compatiblePHP ) { #>
@@ -907,66 +782,6 @@ if ( ! is_multisite() && $broken_themes ) {
 					<div class="notice notice-warning notice-alt notice-large">
 						<p><?php esc_html_e( 'The theme’s author has not declared compatibility with Retraceur. Activating it may generate issues.' ); ?></p>
 					</div>
-				<# } #>
-
-				<# if ( data.hasUpdate ) { #>
-					<# if ( data.updateResponse.compatibleWP && data.updateResponse.compatiblePHP ) { #>
-						<div class="notice notice-warning notice-alt notice-large">
-							<h3 class="notice-title"><?php _e( 'Update Available' ); ?></h3>
-							{{{ data.update }}}
-						</div>
-					<# } else { #>
-						<div class="notice notice-error notice-alt notice-large">
-							<h3 class="notice-title"><?php _e( 'Update Incompatible' ); ?></h3>
-							<p>
-								<# if ( ! data.updateResponse.compatibleWP && ! data.updateResponse.compatiblePHP ) { #>
-									<?php
-									printf(
-										/* translators: %s: Theme name. */
-										__( 'There is a new version of %s available, but it does not work with your versions of Retraceur and PHP.' ),
-										'{{{ data.name }}}'
-									);
-									if ( current_user_can( 'update_core' ) && current_user_can( 'update_php' ) ) {
-										printf(
-											/* translators: %s: URL to Retraceur Updates screen. */
-											' ' . __( '<a href="%s">Please update Retraceur</a>.' ),
-											self_admin_url( 'update-core.php' )
-										);
-									} elseif ( current_user_can( 'update_core' ) ) {
-										printf(
-											/* translators: %s: URL to Retraceur Updates screen. */
-											' ' . __( '<a href="%s">Please update Retraceur</a>.' ),
-											self_admin_url( 'update-core.php' )
-										);
-									}
-									?>
-								<# } else if ( ! data.updateResponse.compatibleWP ) { #>
-									<?php
-									printf(
-										/* translators: %s: Theme name. */
-										__( 'There is a new version of %s available, but it does not work with your version of Retraceur.' ),
-										'{{{ data.name }}}'
-									);
-									if ( current_user_can( 'update_core' ) ) {
-										printf(
-											/* translators: %s: URL to Retraceur Updates screen. */
-											' ' . __( '<a href="%s">Please update Retraceur</a>.' ),
-											self_admin_url( 'update-core.php' )
-										);
-									}
-									?>
-								<# } else if ( ! data.updateResponse.compatiblePHP ) { #>
-									<?php
-									printf(
-										/* translators: %s: Theme name. */
-										__( 'There is a new version of %s available, but it does not work with your version of PHP.' ),
-										'{{{ data.name }}}'
-									);
-									?>
-								<# } #>
-							</p>
-						</div>
-					<# } #>
 				<# } #>
 
 				<# if ( 'Point' === data.name ) { #>
