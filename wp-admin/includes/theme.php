@@ -255,6 +255,39 @@ function get_theme_feature_list() {
 }
 
 /**
+ * Checks whether a theme can be activated.
+ *
+ * Retraceur only supports block themes: a classic theme can be installed or uploaded, but
+ * it cannot be activated.
+ *
+ * @since 5.0.0 Retraceur fork.
+ *
+ * @param WP_Theme $theme The theme to check.
+ * @return true|WP_Error True if the theme can be activated, a WP_Error object otherwise.
+ */
+function retraceur_theme_can_be_activated( $theme ) {
+	if ( ! $theme instanceof WP_Theme || ! $theme->exists() ) {
+		return new WP_Error(
+			'retraceur_theme_not_found',
+			__( 'The requested theme does not exist.' )
+		);
+	}
+
+	if ( ! $theme->is_block_theme() ) {
+		return new WP_Error(
+			'retraceur_classic_theme',
+			sprintf(
+				/* translators: %s: Theme name. */
+				__( '%s is a classic theme. Retraceur only supports block themes, so it cannot be activated.' ),
+				$theme->get( 'Name' )
+			)
+		);
+	}
+
+	return true;
+}
+
+/**
  * Prepares themes for JavaScript.
  *
  * @since WP 3.8.0

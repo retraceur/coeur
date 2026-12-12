@@ -33,6 +33,16 @@ if ( current_user_can( 'switch_themes' ) && isset( $_GET['action'] ) ) {
 			);
 		}
 
+		$can_be_activated = retraceur_theme_can_be_activated( $theme );
+
+		if ( is_wp_error( $can_be_activated ) ) {
+			wp_die(
+				'<h1>' . __( 'An error occurred.' ) . '</h1>' .
+				'<p>' . esc_html( $can_be_activated->get_error_message() ) . '</p>',
+				403
+			);
+		}
+
 		switch_theme( $theme->get_stylesheet() );
 		wp_redirect( admin_url( 'themes.php?activated=true' ) );
 		exit;
@@ -441,7 +451,7 @@ foreach ( $themes as $theme ) :
 					aria-label="<?php echo esc_attr( $customize_aria_label ); ?>"
 				><?php _e( 'Customize' ); ?></a>
 			<?php } ?>
-		<?php } elseif ( $theme['compatibleWP'] && $theme['compatiblePHP'] ) { ?>
+		<?php } elseif ( $theme['compatibleWP'] && $theme['compatiblePHP'] && $theme['blockTheme'] ) { ?>
 			<?php
 			/* translators: %s: Theme name. */
 			$aria_label = sprintf( _x( 'Activate %s', 'theme' ), '{{ data.name }}' );
@@ -668,7 +678,7 @@ if ( ! is_multisite() && $broken_themes ) {
 					><?php _e( 'Customize' ); ?></a>
 				<# } #>
 			<# } else { #>
-				<# if ( data.compatibleWP && data.compatiblePHP ) { #>
+				<# if ( data.compatibleWP && data.compatiblePHP && data.blockTheme ) { #>
 					<?php
 					/* translators: %s: Theme name. */
 					$aria_label = sprintf( _x( 'Activate %s', 'theme' ), '{{ data.name }}' );
@@ -815,7 +825,7 @@ if ( ! is_multisite() && $broken_themes ) {
 			</div>
 
 			<div class="inactive-theme">
-				<# if ( data.compatibleWP && data.compatiblePHP ) { #>
+				<# if ( data.compatibleWP && data.compatiblePHP && data.blockTheme ) { #>
 					<# if ( data.actions.activate ) { #>
 						<?php
 						/* translators: %s: Theme name. */

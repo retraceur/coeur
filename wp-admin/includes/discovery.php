@@ -614,6 +614,49 @@ function retraceur_discovery_get_release_asset( $full_name, $release ) {
 }
 
 /**
+ * Checks that a package URL is a release asset of the repository to install.
+ *
+ * Packages are only downloaded from the releases of the repository being installed, hosted on
+ * github.com. Anything else (another host, another repository, credentials, a custom port or a
+ * path traversal) is refused, whatever the digest provided with the URL.
+ *
+ * @since 5.0.0 Retraceur fork.
+ *
+ * @param mixed  $download_url The package download URL.
+ * @param string $full_name    The repository full name (owner/repo).
+ * @return bool True if the URL is a release asset URL of the repository, false otherwise.
+ */
+function retraceur_discovery_is_valid_package_url( $download_url, $full_name ) {
+	if ( ! is_string( $download_url ) || ! retraceur_discovery_is_valid_full_name( $full_name ) ) {
+		return false;
+	}
+
+	$url = wp_parse_url( $download_url );
+
+	if ( ! is_array( $url ) || 'https' !== ( $url['scheme'] ?? '' ) || 'github.com' !== strtolower( $url['host'] ?? '' ) ) {
+		return false;
+	}
+
+	if ( isset( $url['user'] ) || isset( $url['pass'] ) || isset( $url['port'] ) ) {
+		return false;
+	}
+
+	$path = strtolower( rawurldecode( $url['path'] ?? '' ) );
+	$base = strtolower( '/' . $full_name . '/releases/download/' );
+
+	if ( ! str_starts_with( $path, $base ) || strlen( $path ) === strlen( $base ) ) {
+		return false;
+	}
+
+	// A path traversal could leave the repository's releases.
+	if ( str_contains( $path, '\\' ) || in_array( '..', explode( '/', $path ), true ) ) {
+		return false;
+	}
+
+	return true;
+}
+
+/**
  * Downloads a package and checks its integrity.
  *
  * @since 5.0.0 Retraceur fork.

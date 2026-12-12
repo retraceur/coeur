@@ -284,6 +284,7 @@ class Theme_Upgrader extends WP_Upgrader {
 		$this->install_strings();
 
 		add_filter( 'upgrader_source_selection', array( $this, 'check_package' ) );
+		add_filter( 'upgrader_source_selection', array( $this, 'check_block_theme' ) );
 		add_filter( 'upgrader_post_install', array( $this, 'check_parent_theme_filter' ), 10, 3 );
 
 		if ( $parsed_args['clear_update_cache'] ) {
@@ -306,6 +307,7 @@ class Theme_Upgrader extends WP_Upgrader {
 
 		remove_action( 'upgrader_process_complete', 'wp_clean_themes_cache', 9 );
 		remove_filter( 'upgrader_source_selection', array( $this, 'check_package' ) );
+		remove_filter( 'upgrader_source_selection', array( $this, 'check_block_theme' ) );
 		remove_filter( 'upgrader_post_install', array( $this, 'check_parent_theme_filter' ) );
 
 		if ( ! $this->result || is_wp_error( $this->result ) ) {
@@ -691,6 +693,60 @@ class Theme_Upgrader extends WP_Upgrader {
 		$this->new_theme_data = $new_theme_data;
 
 		return $source;
+	}
+
+	/**
+	 * Checks that the package source contains a block theme.
+	 *
+	 * Retraceur only supports block themes: a classic theme is refused when it is installed or
+	 * uploaded. A child theme is not checked, as it only has the templates of its parent theme,
+	 * which is checked when it is installed.
+	 *
+	 * Hooked to the {@see 'upgrader_source_selection'} filter by Theme_Upgrader::install().
+	 *
+	 * @since 5.0.0 Retraceur fork.
+	 *
+	 * @global WP_Filesystem_Base $wp_filesystem Retraceur filesystem subclass.
+	 *
+	 * @param string|WP_Error $source The path to the downloaded package source.
+	 * @return string|WP_Error The source as passed, or a WP_Error object on failure.
+	 */
+	public function check_block_theme( $source ) {
+		global $wp_filesystem;
+
+		if ( is_wp_error( $source ) ) {
+			return $source;
+		}
+
+		$working_directory = str_replace( $wp_filesystem->wp_content_dir(), trailingslashit( WP_CONTENT_DIR ), $source );
+		if ( ! is_dir( $working_directory ) || ! file_exists( $working_directory . 'style.css' ) ) { // Let Theme_Upgrader::check_package() report it.
+			return $source;
+		}
+
+		$headers = get_file_data( $working_directory . 'style.css', array( 'Template' => 'Template' ) );
+
+		if ( ! empty( $headers['Template'] ) ) {
+			return $source;
+		}
+
+		// The same files as WP_Theme::is_block_theme().
+		if (
+			file_exists( $working_directory . 'templates/index.html' ) ||
+			file_exists( $working_directory . 'block-templates/index.html' )
+		) {
+			return $source;
+		}
+
+		return new WP_Error(
+			'incompatible_archive_theme_not_block',
+			$this->strings['incompatible_archive'],
+			sprintf(
+				/* translators: 1: templates/index.html, 2: Retraceur */
+				__( 'The theme is a classic theme. %2$s only supports block themes, which need a %1$s template file.' ),
+				'<code>templates/index.html</code>',
+				'Retraceur'
+			)
+		);
 	}
 
 	/**
