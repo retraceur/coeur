@@ -4741,3 +4741,51 @@ function install_themes_feature_list() {
 
 	return get_theme_feature_list();
 }
+
+/**
+ * Adds a callback to display update information for themes with updates available.
+ *
+ * @since WP 3.1.0
+ * @deprecated 5.0.0 Retraceur fork.
+ */
+function wp_theme_update_rows() {
+	_deprecated_function( __FUNCTION__, '5.0.0', '', true );
+}
+
+/**
+ * Displays update information for a theme.
+ *
+ * @since WP 3.1.0
+ * @deprecated 5.0.0 Retraceur fork.
+ *
+ * @param string   $theme_key Theme stylesheet.
+ * @param WP_Theme $theme     Theme object.
+ * @return void|false Void on success, false if the theme update is not available.
+ */
+function wp_theme_update_row( $theme_key, $theme ) {
+	_deprecated_function( __FUNCTION__, '5.0.0', '', true );
+
+	/**
+	 * Fires at the end of the update message container in each
+	 * row of the themes list table.
+	 *
+	 * @since WP 3.1.0
+	 * @deprecated 5.0.0 Retraceur fork.
+	 *
+	 * @param WP_Theme $theme    The WP_Theme object.
+	 * @param array    $response {
+	 *     An array of metadata about the available theme update.
+	 *
+	 *     @type string $new_version New theme version.
+	 *     @type string $url         Theme URL.
+	 *     @type string $package     Theme update package URL.
+	 * }
+	 */
+	do_action_deprecated(
+		"in_theme_update_message-{$theme_key}", // phpcs:ignore Retraceur.NamingConventions.ValidHookName.UseUnderscores
+		array( $theme, $response ),
+		'5.0.0',
+		'',
+		__( 'Retraceur manage Theme and other updates from a unique place: the `wp-admin/update-core.php` page.' )
+	);
+}

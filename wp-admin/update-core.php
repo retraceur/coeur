@@ -380,12 +380,8 @@ function list_plugin_updates() {
 			}
 		}
 
-		$requires_php   = $plugin_data->update->requires_php ?? null;
-		$compatible_php = is_php_version_compatible( $requires_php );
-
-		if ( ! $compatible_php && current_user_can( 'update_php' ) ) {
-			$compat .= '<br />' . __( 'This update does not work with your version of PHP.' );
-		}
+		$compat_data = retraceur_get_update_compatibility( $plugin_data->update );
+		$compat     .= $compat_data['message'];
 
 		// Get the upgrade notice for the new plugin version.
 		if ( isset( $plugin_data->update->upgrade_notice ) ) {
@@ -403,23 +399,19 @@ function list_plugin_updates() {
 			$details_url = $plugin_data->update->url;
 		}
 
-		$details = '';
-		if ( $details_url ) {
-			$details = sprintf(
-				'<a href="%1$s" aria-label="%2$s">%3$s</a> <a href="%1$s" aria-label="%2$s" target="_blank" class="open-external"><span class="dashicons dashicons-external"></span></a>',
-				esc_url( $details_url ),
-				/* translators: 1: Plugin name, 2: Version number. */
-				esc_attr( sprintf( __( 'View %1$s version %2$s details' ), $plugin_data->Name, $plugin_data->update->new_version ) ), // phpcs:ignore Retraceur.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
-				/* translators: %s: Plugin version. */
-				sprintf( __( 'View version %s details.' ), $plugin_data->update->new_version )
-			);
-		}
+		$details = retraceur_get_release_details_link(
+			$details_url,
+			/* translators: 1: Plugin name, 2: Version number. */
+			sprintf( _x( 'View %1$s version %2$s details', 'plugin view release page' ), $plugin_data->Name, $plugin_data->update->new_version ), // phpcs:ignore Retraceur.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+			/* translators: %s: Plugin version. */
+			sprintf( _x( 'View version %s details.', 'plugin view release version' ), $plugin_data->update->new_version )
+		);
 
 		$checkbox_id = 'checkbox_' . md5( $plugin_file );
 		?>
 	<tr>
 		<td class="check-column">
-			<?php if ( $compatible_php ) : ?>
+			<?php if ( $compat_data['compatible'] ) : ?>
 				<input type="checkbox" name="checked[]" id="<?php echo $checkbox_id; ?>" value="<?php echo esc_attr( $plugin_file ); ?>" />
 				<label for="<?php echo $checkbox_id; ?>">
 					<span class="screen-reader-text">
@@ -470,15 +462,19 @@ function list_plugin_updates() {
  *
  * @since WP 2.9.0
  * @since 2.0.0 Retraceur fork disabled the Theme updates.
+ * @since 5.0.0 Retraceur fork now supports Theme updates.
  */
 function list_theme_updates() {
-	// Disable Theme updates for now.
-	return '';
-
 	$themes = get_theme_updates();
 	if ( empty( $themes ) ) {
-		echo '<h2>' . __( 'Themes' ) . '</h2>';
-		echo '<p>' . __( 'Your themes are all up to date.' ) . '</p>';
+		echo '<h2>' . esc_html__( 'Themes' ) . '</h2>';
+		wp_admin_notice(
+			__( 'Your themes are all up to date.' ),
+			array(
+				'type'               => 'info',
+				'additional_classes' => array( 'inline' ),
+			)
+		);
 		return;
 	}
 
@@ -510,49 +506,30 @@ function list_theme_updates() {
 
 	<tbody class="plugins">
 	<?php
+	$icon = '<span class="dashicons dashicons-admin-appearance repo-icon"></span>';
 	foreach ( $themes as $stylesheet => $theme ) {
-		$requires_wp  = $theme->update['requires'] ?? null;
-		$requires_r   = $theme->update['requires_r'] ?? null;
-		$requires_php = $theme->update['requires_php'] ?? null;
+		$compat_data = retraceur_get_update_compatibility( $theme->update );
+		$compat      = $compat_data['message'];
 
-		$is_compatible  = is_wp_version_compatible( $requires_wp ) && is_retraceur_version_compatible( $requires_r );
-		$compatible_php = is_php_version_compatible( $requires_php );
+		/*
+		 * The release URL provided by the Update API is the exact GitHub release page
+		 * (tags can have a leading `v` that `new_version` does not have).
+		 */
+		$details_url = $theme->update['url'] ?? '';
 
-		$compat = '';
-
-		if ( ! $is_compatible && ! $compatible_php ) {
-			$compat .= '<br />' . __( 'This update does not work with your versions of Retraceur and PHP.' ) . '&nbsp;';
-			if ( current_user_can( 'update_core' ) && current_user_can( 'update_php' ) ) {
-				$compat .= sprintf(
-					/* translators: %s: URL to Retraceur Updates screen. */
-					__( '<a href="%s">Please update Retraceur</a>.' ),
-					esc_url( self_admin_url( 'update-core.php' ) )
-				);
-			} elseif ( current_user_can( 'update_core' ) ) {
-				$compat .= sprintf(
-					/* translators: %s: URL to Retraceur Updates screen. */
-					__( '<a href="%s">Please update Retraceur</a>.' ),
-					esc_url( self_admin_url( 'update-core.php' ) )
-				);
-			}
-		} elseif ( ! $is_compatible ) {
-			$compat .= '<br />' . __( 'This update does not work with your version of Retraceur.' ) . '&nbsp;';
-			if ( current_user_can( 'update_core' ) ) {
-				$compat .= sprintf(
-					/* translators: %s: URL to Retraceur Updates screen. */
-					__( '<a href="%s">Please update Retraceur</a>.' ),
-					esc_url( self_admin_url( 'update-core.php' ) )
-				);
-			}
-		} elseif ( ! $compatible_php ) {
-			$compat .= '<br />' . __( 'This update does not work with your version of PHP.' );
-		}
+		$details = retraceur_get_release_details_link(
+			$details_url,
+			/* translators: 1: Theme name, 2: Version number. */
+			sprintf( _x( 'View %1$s version %2$s details', 'theme view release page' ), $theme->display( 'Name' ), $theme->update['new_version'] ),
+			/* translators: %s: Theme version. */
+			sprintf( _x( 'View version %s details.', 'theme view release version' ), $theme->update['new_version'] )
+		);
 
 		$checkbox_id = 'checkbox_' . md5( $theme->get( 'Name' ) );
 		?>
 	<tr>
 		<td class="check-column">
-			<?php if ( $compatible_wp && $compatible_php ) : ?>
+			<?php if ( $compat_data['compatible'] ) : ?>
 				<input type="checkbox" name="checked[]" id="<?php echo $checkbox_id; ?>" value="<?php echo esc_attr( $stylesheet ); ?>" />
 				<label for="<?php echo $checkbox_id; ?>">
 					<span class="screen-reader-text">
@@ -565,7 +542,7 @@ function list_theme_updates() {
 			<?php endif; ?>
 		</td>
 		<td class="plugin-title"><p>
-			<img src="<?php echo esc_url( $theme->get_screenshot() . '?ver=' . $theme->version ); ?>" width="85" height="64" class="updates-table-screenshot" alt="" />
+			<?php echo $icon; ?>
 			<strong><?php echo $theme->display( 'Name' ); ?></strong>
 			<?php
 			printf(
@@ -575,7 +552,7 @@ function list_theme_updates() {
 				$theme->update['new_version']
 			);
 
-			echo ' ' . $compat;
+			echo ' ' . $details . $compat;
 			?>
 		</p></td>
 	</tr>
@@ -820,6 +797,7 @@ get_current_screen()->add_help_tab(
 
 $updates_howto  = '<p>' . __( '<strong>Retraceur</strong> &mdash; Updating your Retraceur installation is a simple one-click procedure: just <strong>click on the &#8220;Update to version X.Y.Z&#8221; button</strong> when you are notified that a new version is available.' ) . ' ' . __( 'Alternatively, you can perform a manual upgrade using the &#8220;Download & upgrade to version X.Y.Z&#8221; button.' ) . '</p>';
 $updates_howto .= '<p>' . __( '<strong>Plugins & Blocks</strong> &mdash; To update individual Plugins or Blocks from this screen, use the checkboxes to make your selection, then <strong>click on the &#8220;Update Plugins/Blocks&#8221; button</strong>. To update all of your Plugins or Blocks at once, you can check the box at the top of the section to select all before clicking the update button.' ) . '</p>';
+$updates_howto .= '<p>' . __( '<strong>Themes</strong> &mdash; To update individual Themes from this screen, use the checkboxes to make your selection, then <strong>click on the &#8220;Update Themes&#8221; button</strong>. To update all of your Themes at once, you can check the box at the top of the section to select all before clicking the update button.' ) . '</p>';
 
 /*if ( 'en_US' !== get_locale() ) {
 	$updates_howto .= '<p>' . __( '<strong>Translations</strong> &mdash; The files translating Retraceur into your language are updated for you whenever any other updates occur. But if these files are out of date, you can <strong>click the &#8220;Update Translations&#8221;</strong> button.' ) . '</p>';
@@ -855,7 +833,7 @@ if ( 'upgrade-core' === $action ) {
 
 	<?php
 	if ( $upgrade_error ) {
-		/*if ( 'themes' === $upgrade_error ) {
+		if ( 'themes' === $upgrade_error ) {
 			$theme_updates = get_theme_updates();
 			if ( ! empty( $theme_updates ) ) {
 				wp_admin_notice(
@@ -865,7 +843,7 @@ if ( 'upgrade-core' === $action ) {
 					)
 				);
 			}
-		}*/
+		}
 		if ( 'plugins' === $upgrade_error ) {
 			$plugin_updates = get_plugin_updates();
 			if ( ! empty( $plugin_updates ) ) {
@@ -912,13 +890,14 @@ if ( 'upgrade-core' === $action ) {
 		list_plugin_updates();
 	}
 
+	if ( current_user_can( 'update_themes' ) ) {
+		list_theme_updates();
+	}
+
 	/*
 	 * Disable this for now.
 	 * @todo Restore when the Retraceur Update API will be ready.
 	 *
-	if ( current_user_can( 'update_themes' ) ) {
-		list_theme_updates();
-	}
 	if ( current_user_can( 'update_languages' ) ) {
 		list_translation_updates();
 	}
@@ -1019,12 +998,6 @@ if ( 'upgrade-core' === $action ) {
 	require_once ABSPATH . 'wp-admin/admin-footer.php';
 
 } elseif ( 'do-theme-upgrade' === $action ) {
-	wp_die(
-		'<h1>' . __( 'Retraceur does not provide an API to update themes yet.' ) . '</h1>' .
-		'<p>' . __( 'You can always go to the Theme’s "Add new" screen to upload and replace outdated packages.' ) . '</p>',
-		500
-	);
-
 	if ( ! current_user_can( 'update_themes' ) ) {
 		wp_die( __( 'Sorry, you are not allowed to update this site.' ) );
 	}

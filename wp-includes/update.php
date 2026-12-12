@@ -214,69 +214,106 @@ function retraceur_version_check( $force_check = false ) {
 }
 
 /**
- * Builds the update offer for a GitHub-hosted plugin or block.
+ * Gets the latest stable release of a GitHub repository.
  *
- * Reads the repository's `releases.atom` feed, selects the latest stable release
- * (pre-releases such as `v1.2.0-beta1` are skipped), and assembles the data
- * expected in the `update_plugins` site transient. The download package is derived
- * by convention from the release tag and the plugin slug:
- * `https://github.com/{owner}/{repo}/releases/download/{tag}/{slug}.zip`.
+ * Reads the repository's `releases.atom` feed (one request at most, benefiting from the
+ * standard feed cache) and returns the first release whose tag is a plain dotted version.
+ * Pre-releases such as `v1.2.0-beta1` or `1.0.0-rc1` are skipped.
  *
- * The result is intentionally returned as an array: {@see wp_update_plugins()} casts
- * it to an object, compares its version and sorts it into the transient's `response`
- * or `no_update` list.
+ * @since 5.0.0 Retraceur fork.
  *
- * @since 4.0.0 Retraceur fork.
- *
- * @param string   $owner_repo  GitHub full name of the repository, as `owner/repo`.
- * @param array    $plugin_data Plugin headers, as returned by {@see get_plugin_data()}.
- * @param string   $plugin_file Path to the plugin file, relative to the plugins directory.
- * @param string[] $locales     Installed locales to look up translations for.
+ * @param string $owner_repo GitHub full name of the repository, as `owner/repo`.
  * @return array|false {
- *     Update data for the plugin, or false when no stable release was found or the feed
- *     could not be read.
+ *     The latest stable release, or false when none was found or the feed could not be read.
  *
- *     @type string $id           GitHub full name of the repository (`owner/repo`).
- *     @type string $slug         Plugin slug (the plugin directory name).
- *     @type string $plugin       Path to the plugin file, relative to the plugins directory.
- *     @type string $version      Latest stable version available (tag without a leading `v`).
- *     @type string $package      URL of the release ZIP asset to install.
- *     @type string $url          URL of the release details on GitHub.
- *     @type string $requires_php Minimum PHP version required, from the `Requires PHP` header.
- *     @type string $requires_r   Minimum Retraceur version required, from the `Requires Retraceur` header.
- *     @type string $requires     Minimum WP version required, from the `Requires at least` header.
+ *     @type string $tag     The release tag, as published (can have a leading `v`).
+ *     @type string $version The release version (tag without a leading `v`).
+ *     @type string $url     URL of the release page on GitHub.
  * }
  */
-function retraceur_get_plugin_update( $owner_repo, $plugin_data, $plugin_file, $locales ) {
+function retraceur_get_latest_stable_release( $owner_repo ) {
 	$items = retraceur_fetch_repository_releases( "https://github.com/{$owner_repo}/releases.atom" );
 
-	if ( ! is_wp_error( $items ) && $items ) {
-		foreach ( $items as $release ) {
-			$id           = explode( '/', rtrim( $release->get_id(), '/' ) );
-			$version      = end( $id );
-			$stable_probe = ltrim( $version, 'vV' );
+	if ( is_wp_error( $items ) || ! $items ) {
+		return false;
+	}
 
-			if ( ! $version || ! is_numeric( str_replace( '.', '', $stable_probe ) ) ) {
-				continue;
-			}
+	foreach ( $items as $release ) {
+		$id      = explode( '/', rtrim( $release->get_id(), '/' ) );
+		$tag     = end( $id );
+		$version = ltrim( $tag, 'vV' );
 
-			$slug = dirname( $plugin_file );
-
-			return array(
-				'id'           => $owner_repo,
-				'slug'         => $slug,
-				'plugin'       => $plugin_file,
-				'version'      => $stable_probe,
-				'package'      => "https://github.com/{$owner_repo}/releases/download/{$version}/{$slug}.zip",
-				'url'          => $release->get_link(),
-				'requires_php' => $plugin_data['RequiresPHP'],
-				'requires_r'   => $plugin_data['RequiresR'],
-				'requires'     => $plugin_data['RequiresWP'],
-			);
+		if ( ! $tag || ! is_numeric( str_replace( '.', '', $version ) ) ) {
+			continue;
 		}
+
+		return array(
+			'tag'     => $tag,
+			'version' => $version,
+			'url'     => $release->get_link(),
+		);
 	}
 
 	return false;
+}
+
+/**
+ * Builds the update offer for a GitHub-hosted plugin, block or theme.
+ *
+ * Plugins, blocks and themes share the same GitHub repository organization: the latest
+ * stable release provides a ZIP asset named after the item slug. This function is the
+ * single place where this convention is implemented. The download package is derived
+ * by convention from the release tag and the item slug:
+ * `https://github.com/{owner}/{repo}/releases/download/{tag}/{slug}.zip`.
+ *
+ * - For a plugin or a block, `$item_file` is the plugin file relative to the plugins
+ *   directory (eg: `my-plugin/my-plugin.php`) and the slug is its directory name.
+ * - For a theme, `$item_file` is the theme stylesheet (its directory name) which is also
+ *   the slug.
+ *
+ * @since 5.0.0 Retraceur fork.
+ *
+ * @param string $owner_repo GitHub full name of the repository, as `owner/repo`.
+ * @param string $repo_type  The type of repository: `plugin` (also used by blocks) or `theme`.
+ * @param string $item_file  Plugin file or theme stylesheet.
+ * @param array  $headers    Item headers. The `RequiresPHP`, `RequiresR` and `RequiresWP` keys are used.
+ * @return array|false {
+ *     Update data for the item, or false when no stable release was found.
+ *
+ *     @type string $id           GitHub full name of the repository (`owner/repo`).
+ *     @type string $slug         The item slug (its directory name).
+ *     @type string $plugin       Path to the plugin file. Only for plugins and blocks.
+ *     @type string $theme        The theme stylesheet. Only for themes.
+ *     @type string $version      Latest stable version available (tag without a leading `v`).
+ *     @type string $package      URL of the release ZIP asset to install.
+ *     @type string $url          URL of the release details on GitHub.
+ *     @type string $requires_php Minimum PHP version required.
+ *     @type string $requires_r   Minimum Retraceur version required.
+ *     @type string $requires     Minimum WP version required.
+ * }
+ */
+function retraceur_get_repository_update( $owner_repo, $repo_type, $item_file, $headers = array() ) {
+	$release = retraceur_get_latest_stable_release( $owner_repo );
+
+	if ( ! $release ) {
+		return false;
+	}
+
+	$is_theme = 'theme' === $repo_type;
+	$item_key = $is_theme ? 'theme' : 'plugin';
+	$slug     = $is_theme ? $item_file : dirname( $item_file );
+
+	return array(
+		'id'           => $owner_repo,
+		'slug'         => $slug,
+		$item_key      => $item_file,
+		'version'      => $release['version'],
+		'package'      => "https://github.com/{$owner_repo}/releases/download/{$release['tag']}/{$slug}.zip",
+		'url'          => $release['url'],
+		'requires_php' => $headers['RequiresPHP'] ?? '',
+		'requires_r'   => $headers['RequiresR'] ?? '',
+		'requires'     => $headers['RequiresWP'] ?? '',
+	);
 }
 
 /**
@@ -300,9 +337,7 @@ function wp_update_plugins() {
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
 	}
 
-	$plugins      = get_plugins();
-	$translations = wp_get_installed_translations( 'plugins' );
-
+	$plugins = get_plugins();
 	$active  = get_option( 'active_plugins', array() );
 	$current = get_site_transient( 'update_plugins' );
 
@@ -467,7 +502,7 @@ function wp_update_plugins() {
 
 		// Default to the Retraceur updater if none was given.
 		if ( ! $update && isset( $installed_map[ $plugin_file ] ) ) {
-			$update = retraceur_get_plugin_update( $installed_map[ $plugin_file ], $plugin_data, $plugin_file, $locales );
+			$update = retraceur_get_repository_update( $installed_map[ $plugin_file ], 'plugin', $plugin_file, $plugin_data );
 		}
 
 		if ( ! $update ) {
@@ -535,27 +570,23 @@ function wp_update_plugins() {
  *
  * Despite its name this function does not actually perform any updates, it only checks for available updates.
  *
- * A list of all themes installed is sent to remote directory provider, along with the site locale.
+ * Themes hosted on GitHub (see the `GitHub Theme URI` header) are checked using their releases feed, just like
+ * plugins and blocks: one feed request per theme at most, relying on the standard feed cache. Drafts and
+ * pre-releases are ignored.
  *
  * @since WP 2.7.0
  * @since 1.0.0 Retraceur fork.
+ * @since 5.0.0 Retraceur fork: use the Retraceur Update API (themes need to be hosted on GitHub).
  *
- * @global string $retraceur_version The Retraceur version string.
- *
- * @param array $extra_stats Extra statistics.
+ * @param array $extra_stats Unused. Kept for backward compatibility.
  */
 function wp_update_themes( $extra_stats = array() ) {
-	// Disable theme updates for now.
-	return;
-
 	if ( wp_installing() ) {
 		return;
 	}
 
 	$installed_themes = wp_get_themes();
-	$translations     = wp_get_installed_translations( 'themes' );
-
-	$last_update = get_site_transient( 'update_themes' );
+	$last_update      = get_site_transient( 'update_themes' );
 
 	if ( ! is_object( $last_update ) ) {
 		$last_update = new stdClass();
@@ -563,23 +594,31 @@ function wp_update_themes( $extra_stats = array() ) {
 
 	$themes  = array();
 	$checked = array();
-	$request = array();
-
-	// Put slug of active theme into request.
-	$request['active'] = get_option( 'stylesheet' );
 
 	foreach ( $installed_themes as $theme ) {
-		$checked[ $theme->get_stylesheet() ] = $theme->get( 'Version' );
+		// Skip Point's default theme as it's bundled with Cœur.
+		if ( 'https://github.com/retraceur/coeur/tree/trunk/wp-content/themes/point' === $theme->get( 'GitHubThemeURI' ) ) {
+			continue;
+		}
 
-		$themes[ $theme->get_stylesheet() ] = array(
-			'Name'       => $theme->get( 'Name' ),
-			'Title'      => $theme->get( 'Name' ),
-			'Version'    => $theme->get( 'Version' ),
-			'Author'     => $theme->get( 'Author' ),
-			'Author URI' => $theme->get( 'AuthorURI' ),
-			'UpdateURI'  => $theme->get( 'UpdateURI' ),
-			'Template'   => $theme->get_template(),
-			'Stylesheet' => $theme->get_stylesheet(),
+		$stylesheet = $theme->get_stylesheet();
+
+		$checked[ $stylesheet ] = $theme->get( 'Version' );
+
+		$themes[ $stylesheet ] = array(
+			'Name'           => $theme->get( 'Name' ),
+			'Title'          => $theme->get( 'Name' ),
+			'Version'        => $theme->get( 'Version' ),
+			'Author'         => $theme->get( 'Author' ),
+			'Author URI'     => $theme->get( 'AuthorURI' ),
+			'UpdateURI'      => $theme->get( 'UpdateURI' ),
+			'ThemeURI'       => $theme->get( 'ThemeURI' ),
+			'GitHubThemeURI' => $theme->get( 'GitHubThemeURI' ),
+			'RequiresPHP'    => $theme->get( 'RequiresPHP' ),
+			'RequiresR'      => $theme->get( 'RequiresR' ),
+			'RequiresWP'     => $theme->get( 'RequiresWP' ),
+			'Template'       => $theme->get_template(),
+			'Stylesheet'     => $stylesheet,
 		);
 	}
 
@@ -607,7 +646,7 @@ function wp_update_themes( $extra_stats = array() ) {
 
 	$time_not_changed = isset( $last_update->last_checked ) && $timeout > ( time() - $last_update->last_checked );
 
-	if ( $time_not_changed && ! $extra_stats ) {
+	if ( $time_not_changed ) {
 		$theme_changed = false;
 
 		foreach ( $checked as $slug => $v ) {
@@ -635,8 +674,6 @@ function wp_update_themes( $extra_stats = array() ) {
 	$last_update->last_checked = time();
 	set_site_transient( 'update_themes', $last_update );
 
-	$request['themes'] = $themes;
-
 	$locales = array_values( get_available_languages() );
 
 	/**
@@ -650,103 +687,87 @@ function wp_update_themes( $extra_stats = array() ) {
 	$locales = apply_filters( 'themes_update_check_locales', $locales );
 	$locales = array_unique( $locales );
 
-	if ( $doing_cron ) {
-		$timeout = 30; // 30 seconds.
-	} else {
-		// Three seconds, plus one extra second for every 10 themes.
-		$timeout = 3 + (int) ( count( $themes ) / 10 );
-	}
-
-	$options = array(
-		'timeout'    => $timeout,
-		'body'       => array(
-			'themes'       => wp_json_encode( $request ),
-			'translations' => wp_json_encode( $translations ),
-			'locale'       => wp_json_encode( $locales ),
-		),
-		'user-agent' => 'Retraceur/' . retraceur_get_version() . '; ' . home_url( '/' ),
-	);
-
-	// @todo See what's doable using GitHub.
-	$url      = '';
-	$http_url = $url;
-	$ssl      = wp_http_supports( array( 'ssl' ) );
-
-	if ( $ssl ) {
-		$url = set_url_scheme( $url, 'https' );
-	}
-
-	$raw_response = wp_remote_post( $url, $options );
-
-	if ( $ssl && is_wp_error( $raw_response ) ) {
-		wp_trigger_error(
-			__FUNCTION__,
-			__( 'An unexpected error occurred. Something may be wrong with this server&#8217;s configuration.' ) . ' ' . __( '(Retraceur could not establish a secure connection to Theme updater. Please contact your server administrator.)' ),
-			headers_sent() || WP_DEBUG ? E_USER_WARNING : E_USER_NOTICE
-		);
-		$raw_response = wp_remote_post( $http_url, $options );
-	}
-
-	if ( is_wp_error( $raw_response ) || 200 !== wp_remote_retrieve_response_code( $raw_response ) ) {
-		return;
-	}
-
 	$new_update               = new stdClass();
 	$new_update->last_checked = time();
 	$new_update->checked      = $checked;
+	$new_update->response     = array();
+	$new_update->no_update    = array();
+	$new_update->translations = array();
 
-	$response = json_decode( wp_remote_retrieve_body( $raw_response ), true );
-
-	if ( is_array( $response ) ) {
-		$new_update->response     = $response['themes'];
-		$new_update->no_update    = $response['no_update'];
-		$new_update->translations = $response['translations'];
+	// Make sure the discovery functions are available.
+	if ( ! function_exists( 'retraceur_discovery_get_installed_map' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/discovery.php';
 	}
 
-	// Support updates for any themes using the `Update URI` header field.
+	// Maps the theme stylesheets to the GitHub full name of their repository.
+	$installed_map = array_flip( retraceur_discovery_get_installed_map( $themes, 'themes' ) );
+
 	foreach ( $themes as $theme_stylesheet => $theme_data ) {
-		if ( ! $theme_data['UpdateURI'] || isset( $new_update->response[ $theme_stylesheet ] ) ) {
-			continue;
+		$update = false;
+
+		// Let themes use their own updater first.
+		if ( $theme_data['UpdateURI'] ) {
+			// Tiers qui n'utilise pas l'API de Retraceur.
+			$hostname = wp_parse_url( sanitize_url( $theme_data['UpdateURI'] ), PHP_URL_HOST );
+
+			/**
+			 * Filters the update response for a given theme hostname.
+			 *
+			 * The dynamic portion of the hook name, `$hostname`, refers to the hostname
+			 * of the URI specified in the `Update URI` header field.
+			 *
+			 * @since WP 6.1.0
+			 *
+			 * @param array|false $update {
+			 *     The theme update data with the latest details. Default false.
+			 *
+			 *     @type string $id           Optional. ID of the theme for update purposes, should be a URI
+			 *                                specified in the `Update URI` header field.
+			 *     @type string $theme        Directory name of the theme.
+			 *     @type string $version      The version of the theme.
+			 *     @type string $url          The URL for details of the theme.
+			 *     @type string $package      Optional. The update ZIP for the theme.
+			 *     @type string $tested       Optional. The version of WP the theme is tested against.
+			 *     @type string $requires_php Optional. The version of PHP which the theme requires.
+			 *     @type bool   $autoupdate   Optional. Whether the theme should automatically update.
+			 *     @type array  $translations {
+			 *         Optional. List of translation updates for the theme.
+			 *
+			 *         @type string $language   The language the translation update is for.
+			 *         @type string $version    The version of the theme this translation is for.
+			 *                                  This is not the version of the language file.
+			 *         @type string $updated    The update timestamp of the translation file.
+			 *                                  Should be a date in the `YYYY-MM-DD HH:MM:SS` format.
+			 *         @type string $package    The ZIP location containing the translation update.
+			 *     }
+			 * }
+			 * @param array       $theme_data       Theme headers.
+			 * @param string      $theme_stylesheet Theme stylesheet.
+			 * @param string[]    $locales          Installed locales to look up translations for.
+			 */
+			$update = apply_filters( "update_themes_{$hostname}", false, $theme_data, $theme_stylesheet, $locales );
+
+			if ( ! $update && 'github.com' === $hostname && ! isset( $installed_map[ $theme_stylesheet ] ) ) {
+				_doing_it_wrong(
+					__FUNCTION__,
+					sprintf(
+						/* translators: 1: Theme stylesheet. 2: The update_themes_{hostname} filter name. */
+						esc_html__( '%1$s defines the `Update URI` theme header but does not filter `%2$s`. To use the Retraceur built-in updater, please use the `GitHub Theme URI` header tag instead.' ),
+						$theme_stylesheet,
+						"update_themes_{$hostname}"
+					),
+					'5.0.0',
+					true
+				);
+
+				continue;
+			}
 		}
 
-		$hostname = wp_parse_url( sanitize_url( $theme_data['UpdateURI'] ), PHP_URL_HOST );
-
-		/**
-		 * Filters the update response for a given theme hostname.
-		 *
-		 * The dynamic portion of the hook name, `$hostname`, refers to the hostname
-		 * of the URI specified in the `Update URI` header field.
-		 *
-		 * @since WP 6.1.0
-		 *
-		 * @param array|false $update {
-		 *     The theme update data with the latest details. Default false.
-		 *
-		 *     @type string $id           Optional. ID of the theme for update purposes, should be a URI
-		 *                                specified in the `Update URI` header field.
-		 *     @type string $theme        Directory name of the theme.
-		 *     @type string $version      The version of the theme.
-		 *     @type string $url          The URL for details of the theme.
-		 *     @type string $package      Optional. The update ZIP for the theme.
-		 *     @type string $tested       Optional. The version of WP the theme is tested against.
-		 *     @type string $requires_php Optional. The version of PHP which the theme requires.
-		 *     @type bool   $autoupdate   Optional. Whether the theme should automatically update.
-		 *     @type array  $translations {
-		 *         Optional. List of translation updates for the theme.
-		 *
-		 *         @type string $language   The language the translation update is for.
-		 *         @type string $version    The version of the theme this translation is for.
-		 *                                  This is not the version of the language file.
-		 *         @type string $updated    The update timestamp of the translation file.
-		 *                                  Should be a date in the `YYYY-MM-DD HH:MM:SS` format.
-		 *         @type string $package    The ZIP location containing the translation update.
-		 *     }
-		 * }
-		 * @param array       $theme_data       Theme headers.
-		 * @param string      $theme_stylesheet Theme stylesheet.
-		 * @param string[]    $locales          Installed locales to look up translations for.
-		 */
-		$update = apply_filters( "update_themes_{$hostname}", false, $theme_data, $theme_stylesheet, $locales );
+		// Default to the Retraceur updater if none was given.
+		if ( ! $update && isset( $installed_map[ $theme_stylesheet ] ) ) {
+			$update = retraceur_get_repository_update( $installed_map[ $theme_stylesheet ], 'theme', $theme_stylesheet, $theme_data );
+		}
 
 		if ( ! $update ) {
 			continue;
@@ -759,8 +780,14 @@ function wp_update_themes( $extra_stats = array() ) {
 			continue;
 		}
 
-		// This should remain constant.
-		$update->id = $theme_data['UpdateURI'];
+		// These should remain constant.
+		if ( ! isset( $update->id ) ) {
+			$update->id = $theme_data['UpdateURI'];
+		}
+
+		if ( ! isset( $update->theme ) ) {
+			$update->theme = $theme_stylesheet;
+		}
 
 		// WP needs the version field specified as 'new_version'.
 		if ( ! isset( $update->new_version ) ) {
@@ -779,8 +806,10 @@ function wp_update_themes( $extra_stats = array() ) {
 			}
 		}
 
+		unset( $update->translations, $update->compatibility );
 		unset( $new_update->no_update[ $theme_stylesheet ], $new_update->response[ $theme_stylesheet ] );
 
+		// Themes updates are stored as arrays, as WP does.
 		if ( version_compare( $update->new_version, $theme_data['Version'], '>' ) ) {
 			$new_update->response[ $theme_stylesheet ] = (array) $update;
 		} else {
@@ -1024,14 +1053,9 @@ function wp_schedule_update_checks() {
 		wp_schedule_event( time(), 'twicedaily', 'wp_update_plugins' );
 	}
 
-	/**
-	 * Disable Theme new update checks for now.
-	 *
-	 * @todo Restore it once adaptations to Retraceur fork are put in place.
-	 */
-	/*if ( ! wp_next_scheduled( 'wp_update_themes' ) && ! wp_installing() ) {
+	if ( ! wp_next_scheduled( 'wp_update_themes' ) && ! wp_installing() ) {
 		wp_schedule_event( time(), 'twicedaily', 'wp_update_themes' );
-	}*/
+	}
 }
 
 /**
@@ -1137,13 +1161,13 @@ add_action( 'load-update-core.php', 'wp_update_plugins' );
 add_action( 'admin_init', '_maybe_update_plugins' );
 add_action( 'wp_update_plugins', 'wp_update_plugins' );
 
-/*
 add_action( 'load-themes.php', 'wp_update_themes' );
 add_action( 'load-update.php', 'wp_update_themes' );
 add_action( 'load-update-core.php', 'wp_update_themes' );
 add_action( 'admin_init', '_maybe_update_themes' );
 add_action( 'wp_update_themes', 'wp_update_themes' );
 
+/*
 add_action( 'update_option_WPLANG', 'wp_clean_update_cache', 10, 0 );
 */
 

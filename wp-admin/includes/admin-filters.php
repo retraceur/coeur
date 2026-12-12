@@ -99,7 +99,6 @@ add_action( 'profile_update', 'default_password_nag_edit_user', 10, 2 );
 add_action( 'personal_options_update', 'send_confirmation_on_profile_email' );
 
 // Update hooks.
-add_action( 'load-themes.php', 'wp_theme_update_rows', 20 ); // After wp_update_themes() is called.
 
 add_action( 'admin_notices', 'update_nag', 3 );
 add_action( 'admin_notices', 'deactivated_plugins_notice', 5 );
@@ -114,11 +113,7 @@ add_filter( 'update_footer', 'core_update_footer' );
 // Only keep Coeur upgrade checks.
 add_action( 'upgrader_process_complete', 'retraceur_version_check', 10, 0 );
 add_action( 'upgrader_process_complete', 'wp_update_plugins', 10, 0 );
-
-/**
- * @todo Restore when Retraceur adapted its API to handle it.
- */
-// add_action( 'upgrader_process_complete', 'wp_update_themes', 10, 0 );
+add_action( 'upgrader_process_complete', 'wp_update_themes', 10, 0 );
 
 // Privacy hooks.
 add_filter( 'wp_privacy_personal_data_erasure_page', 'wp_privacy_process_personal_data_erasure_page', 10, 5 );

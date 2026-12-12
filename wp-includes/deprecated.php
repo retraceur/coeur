@@ -16761,3 +16761,44 @@ function block_core_navigation_submenu_render_submenu_icon() {
 	_deprecated_function( __FUNCTION__, '7.0.0', 'block_core_shared_navigation_render_submenu_icon()' );
 	return block_core_shared_navigation_render_submenu_icon();
 }
+
+/**
+ * Builds the update offer for a GitHub-hosted plugin or block.
+ *
+ * Reads the repository's `releases.atom` feed, selects the latest stable release
+ * (pre-releases such as `v1.2.0-beta1` are skipped), and assembles the data
+ * expected in the `update_plugins` site transient. The download package is derived
+ * by convention from the release tag and the plugin slug:
+ * `https://github.com/{owner}/{repo}/releases/download/{tag}/{slug}.zip`.
+ *
+ * The result is intentionally returned as an array: {@see wp_update_plugins()} casts
+ * it to an object, compares its version and sorts it into the transient's `response`
+ * or `no_update` list.
+ *
+ * @since 4.0.0 Retraceur fork.
+ * @deprecated 5.0.0 Retraceur fork: replaced by {@see retraceur_get_repository_update()}.
+ *
+ * @param string   $owner_repo  GitHub full name of the repository, as `owner/repo`.
+ * @param array    $plugin_data Plugin headers, as returned by {@see get_plugin_data()}.
+ * @param string   $plugin_file Path to the plugin file, relative to the plugins directory.
+ * @param string[] $locales     Installed locales to look up translations for.
+ * @return array|false {
+ *     Update data for the plugin, or false when no stable release was found or the feed
+ *     could not be read.
+ *
+ *     @type string $id           GitHub full name of the repository (`owner/repo`).
+ *     @type string $slug         Plugin slug (the plugin directory name).
+ *     @type string $plugin       Path to the plugin file, relative to the plugins directory.
+ *     @type string $version      Latest stable version available (tag without a leading `v`).
+ *     @type string $package      URL of the release ZIP asset to install.
+ *     @type string $url          URL of the release details on GitHub.
+ *     @type string $requires_php Minimum PHP version required, from the `Requires PHP` header.
+ *     @type string $requires_r   Minimum Retraceur version required, from the `Requires Retraceur` header.
+ *     @type string $requires     Minimum WP version required, from the `Requires at least` header.
+ * }
+ */
+function retraceur_get_plugin_update( $owner_repo, $plugin_data, $plugin_file, $locales ) {
+	_deprecated_function( __FUNCTION__, '5.0.0', 'retraceur_get_repository_update()', true );
+
+	return retraceur_get_repository_update( $owner_repo, 'plugin', $plugin_file, $plugin_data );
+}
