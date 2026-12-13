@@ -400,6 +400,15 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 		$download_url = esc_url_raw( $request['download_url'] );
 		$digest       = sanitize_text_field( $request['digest'] ?? '' );
 
+		// The package must be a release asset of the repository to install, hosted on github.com.
+		if ( ! retraceur_discovery_is_valid_package_url( $download_url, $full_name ) ) {
+			return new WP_Error(
+				'retraceur_install_invalid_package_url',
+				__( 'Invalid package URL. Packages can only be downloaded from the releases of the repository on github.com.' ),
+				array( 'status' => 422 )
+			);
+		}
+
 		// Download the repository asset and check its integrity.
 		$temp_file = retraceur_discovery_download_package( $download_url, $digest );
 
