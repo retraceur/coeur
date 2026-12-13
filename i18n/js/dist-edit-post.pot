@@ -1,205 +1,201 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Retraceur 4.0.0\n"
+"Project-Id-Version: Retraceur 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/retraceur/coeur/issues\n"
 "Last-Translator: imath <contact@imathi.eu>\n"
 "Language-Team: Retraceur <retraceur@proton.me>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-16T08:40:41+00:00\n"
+"POT-Creation-Date: 2026-12-13T01:28:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
-#: wp-includes/js/dist/edit-post.js:690
-msgid "Site Icon"
-msgstr ""
-
-#: wp-includes/js/dist/edit-post.js:711
+#: wp-includes/js/dist/edit-post.js:9589
 msgid "Back"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1181
-#: wp-includes/js/dist/edit-post.js:1943
+#: wp-includes/js/dist/edit-post.js:10035
+#: wp-includes/js/dist/edit-post.js:10904
 msgid "Fullscreen mode deactivated."
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1181
-#: wp-includes/js/dist/edit-post.js:1942
+#: wp-includes/js/dist/edit-post.js:10035
+#: wp-includes/js/dist/edit-post.js:10903
 msgid "Fullscreen mode activated."
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1187
-#: wp-includes/js/dist/edit-post.js:2156
+#: wp-includes/js/dist/edit-post.js:10041
+#: wp-includes/js/dist/edit-post.js:11117
 msgid "Undo"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1501
+#: wp-includes/js/dist/edit-post.js:10355
 msgid "Enable or disable fullscreen mode."
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1537
+#: wp-includes/js/dist/edit-post.js:10388
 msgid "Create pattern"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1559
+#: wp-includes/js/dist/edit-post.js:10410
 msgid "Name"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1562
+#: wp-includes/js/dist/edit-post.js:10413
 msgid "My pattern"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1570
+#: wp-includes/js/dist/edit-post.js:10420
 msgctxt "pattern (singular)"
 msgid "Synced"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1571
+#: wp-includes/js/dist/edit-post.js:10421
 msgid "Sync this pattern across multiple locations."
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1590
+#: wp-includes/js/dist/edit-post.js:10438
 msgid "Create"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1750
+#: wp-includes/js/dist/edit-post.js:10716
 msgid "Manage patterns"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1770
+#: wp-includes/js/dist/edit-post.js:10736
 msgid "Welcome Guide"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1806
+#: wp-includes/js/dist/edit-post.js:10772
 msgid "A page reload is required for this change. Make sure your content is saved before reloading."
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1821
+#: wp-includes/js/dist/edit-post.js:10787
 msgid "Show & Reload Page"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1821
+#: wp-includes/js/dist/edit-post.js:10787
 msgid "Hide & Reload Page"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1888
+#: wp-includes/js/dist/edit-post.js:10858
 msgid "Custom fields"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1915
+#: wp-includes/js/dist/edit-post.js:10876
 msgid "Advanced"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1921
+#: wp-includes/js/dist/edit-post.js:10882
 msgid "Make the editor look like your theme."
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1922
+#: wp-includes/js/dist/edit-post.js:10883
 msgid "Use theme styles"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1940
+#: wp-includes/js/dist/edit-post.js:10901
 msgid "Fullscreen mode"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1941
+#: wp-includes/js/dist/edit-post.js:10902
 msgid "Show and hide the admin user interface"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1990
-#: wp-includes/js/dist/edit-post.js:2003
-#: wp-includes/js/dist/edit-post.js:2059
+#: wp-includes/js/dist/edit-post.js:10951
+#: wp-includes/js/dist/edit-post.js:10964
+#: wp-includes/js/dist/edit-post.js:11020
 msgid "Welcome to the Block Editor"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:1991
-#: wp-includes/js/dist/edit-post.js:2082
+#: wp-includes/js/dist/edit-post.js:10952
+#: wp-includes/js/dist/edit-post.js:11043
 msgid "Get started"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:2004
-msgid "In this Editor, each paragraph, image, or video is presented as a distinct “block” of content."
+#: wp-includes/js/dist/edit-post.js:10965
+msgid "In the Block Editor, each paragraph, image, or video is presented as a distinct “block” of content."
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:2018
+#: wp-includes/js/dist/edit-post.js:10979
 msgid "Customize each block"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:2019
+#: wp-includes/js/dist/edit-post.js:10980
 msgid "Each block comes with its own set of controls for changing things like color, width, and alignment. These will show and hide automatically when you have a block selected."
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:2033
+#: wp-includes/js/dist/edit-post.js:10994
 msgid "Explore all blocks"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:2035
+#: wp-includes/js/dist/edit-post.js:10996
 msgid "All of the blocks available to you live in the block library. You’ll find it wherever you see the <InserterIconImage /> icon."
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:2042
+#: wp-includes/js/dist/edit-post.js:11003
 msgid "inserter"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:2060
+#: wp-includes/js/dist/edit-post.js:11021
 msgid "A documentation will soon be available."
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:2081
-#: wp-includes/js/dist/edit-post.js:2094
+#: wp-includes/js/dist/edit-post.js:11042
+#: wp-includes/js/dist/edit-post.js:11055
 msgid "Welcome to the template editor"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:2095
+#: wp-includes/js/dist/edit-post.js:11056
 msgid "Templates help define the layout of the site. You can customize all aspects of your posts and pages using blocks and patterns in this editor."
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:2143
+#: wp-includes/js/dist/edit-post.js:11104
 msgid "Exit fullscreen"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:2143
+#: wp-includes/js/dist/edit-post.js:11104
 msgid "Enter fullscreen"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:2150
+#: wp-includes/js/dist/edit-post.js:11111
 msgid "Fullscreen off."
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:2150
+#: wp-includes/js/dist/edit-post.js:11111
 msgid "Fullscreen on."
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:2519
+#: wp-includes/js/dist/edit-post.js:11447
 msgid "Meta Boxes"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:2537
-#: wp-includes/js/dist/edit-post.js:2543
+#: wp-includes/js/dist/edit-post.js:11475
+#: wp-includes/js/dist/edit-post.js:11482
 msgid "Drag to resize"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:2548
+#: wp-includes/js/dist/edit-post.js:11484
 msgid "Use up and down arrow keys to resize the meta box pane."
 msgstr ""
 
 #. translators: %s: plugin name
-#: wp-includes/js/dist/edit-post.js:2678
+#: wp-includes/js/dist/edit-post.js:11612
 #, js-format
 msgid "The \"%s\" plugin has encountered an error and cannot be rendered."
 msgstr ""
 
 #. translators: %s: Title of the created post or template, e.g: "Hello world".
-#: wp-includes/js/dist/edit-post.js:2705
+#: wp-includes/js/dist/edit-post.js:11639
 #, js-format
 msgid "\"%s\" successfully created."
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:2706
+#: wp-includes/js/dist/edit-post.js:11640
 msgid "(no title)"
 msgstr ""
 
-#: wp-includes/js/dist/edit-post.js:2713
+#: wp-includes/js/dist/edit-post.js:11647
 msgid "Edit"
 msgstr ""

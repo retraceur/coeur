@@ -1,83 +1,87 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Retraceur 4.0.0\n"
+"Project-Id-Version: Retraceur 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/retraceur/coeur/issues\n"
 "Last-Translator: imath <contact@imathi.eu>\n"
 "Language-Team: Retraceur <retraceur@proton.me>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-16T08:40:32+00:00\n"
+"POT-Creation-Date: 2026-12-13T01:28:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
-#: wp-includes/js/dist/core-data.js:14474
+#: wp-includes/js/dist/core-data.js:15821
 msgid "Base"
 msgstr ""
 
-#: wp-includes/js/dist/core-data.js:14508
+#: wp-includes/js/dist/core-data.js:15855
 msgid "Post Type"
 msgstr ""
 
-#: wp-includes/js/dist/core-data.js:14522
+#: wp-includes/js/dist/core-data.js:15870
 msgid "Media"
 msgstr ""
 
-#: wp-includes/js/dist/core-data.js:14533
+#: wp-includes/js/dist/core-data.js:15881
 msgid "Taxonomy"
 msgstr ""
 
-#: wp-includes/js/dist/core-data.js:14542
+#: wp-includes/js/dist/core-data.js:15891
 msgid "Widgets"
 msgstr ""
 
-#: wp-includes/js/dist/core-data.js:14550
+#: wp-includes/js/dist/core-data.js:15900
 msgid "Widget types"
 msgstr ""
 
-#: wp-includes/js/dist/core-data.js:14553
+#: wp-includes/js/dist/core-data.js:15904
 msgid "User"
 msgstr ""
 
-#: wp-includes/js/dist/core-data.js:14563
+#: wp-includes/js/dist/core-data.js:15914
 msgid "Global Styles"
 msgstr ""
 
-#: wp-includes/js/dist/core-data.js:14570
+#: wp-includes/js/dist/core-data.js:15921
 msgid "Custom Styles"
 msgstr ""
 
-#: wp-includes/js/dist/core-data.js:14575
+#: wp-includes/js/dist/core-data.js:15926
 msgid "Themes"
 msgstr ""
 
-#: wp-includes/js/dist/core-data.js:14584
+#: wp-includes/js/dist/core-data.js:15936
 msgid "Plugins"
 msgstr ""
 
-#: wp-includes/js/dist/core-data.js:14593
+#: wp-includes/js/dist/core-data.js:15946
 msgid "Status"
 msgstr ""
 
-#: wp-includes/js/dist/core-data.js:14602
+#: wp-includes/js/dist/core-data.js:15956
 msgid "Registered Templates"
 msgstr ""
 
-#: wp-includes/js/dist/core-data.js:14609
+#: wp-includes/js/dist/core-data.js:15964
 msgid "Font Collections"
 msgstr ""
 
-#: wp-includes/js/dist/core-data.js:14618
+#: wp-includes/js/dist/core-data.js:15974
 msgid "Icons"
 msgstr ""
 
-#: wp-includes/js/dist/core-data.js:14793
+#: wp-includes/js/dist/core-data.js:15984
+msgid "Icon Collections"
+msgstr ""
+
+#: wp-includes/js/dist/core-data.js:16163
 msgid "Site"
 msgstr ""
 
-#: wp-includes/js/dist/core-data.js:17261
-#: wp-includes/js/dist/core-data.js:17285
-#: wp-includes/js/dist/core-data.js:17309
-#: wp-includes/js/dist/core-data.js:17331
+#: wp-includes/js/dist/core-data.js:18750
+#: wp-includes/js/dist/core-data.js:18774
+#: wp-includes/js/dist/core-data.js:18798
+#: wp-includes/js/dist/core-data.js:18820
 msgid "(no title)"
 msgstr ""

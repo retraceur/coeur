@@ -9,6 +9,135 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## [5.0.0-beta1] - 2026-12-15
+
+### Added
+
+- Introduce theme support in the Discovery & Update APIs: themes hosted on GitHub.com and tagged with the `retraceur-theme` topic can now be discovered, installed and updated like blocks and plugins. See [#277](https://github.com/retraceur/coeur/issues/277), [#289](https://github.com/retraceur/coeur/pull/289), [#290](https://github.com/retraceur/coeur/pull/290), [#320](https://github.com/retraceur/coeur/pull/320) and [#331](https://github.com/retraceur/coeur/pull/331).
+  - Add the `GitHub Theme URI` theme header, used to safely resolve the theme's GitHub full name.
+  - Add `WP_Theme::get_data()` and `retraceur_get_themes_data()` to expose the sanitized headers of installed themes and whether they are block themes.
+  - Discovery REST API: add the `type` argument (`plugin`, `block` or `theme`, defaulting to `plugin`) to the repository, releases, changelog and install routes, add `get_repository_types()` (filterable with `retraceur_discovery_repository_types`) and a dedicated permission callback on the install route, which also requires the capability to activate what gets installed.
+  - Discovery UI: list, inspect and install themes from `wp-admin/theme-install.php`, now powered by the React application. The `pluginType` setting is renamed `repositoryType`.
+  - Update API: check GitHub releases for installed themes and store the results in the `update_themes` site transient. Drafts and pre-releases are ignored, and the existing scheduled check and cache are reused. Theme updates are listed in `wp-admin/update-core.php`.
+  - Share the release logic between plugins, blocks and themes with `retraceur_get_latest_stable_release()`, `retraceur_get_repository_update()`, `retraceur_get_release_details_link()` and `retraceur_get_update_compatibility()`. Plugin updates requiring a newer Retraceur or WP version can no longer be selected.
+- Add dependencies support to the Discovery API. A dependency is now an object (`type`, `repo`, `version`) declared in the `requires.dependencies` property of the `retraceur/manifest.json` file. See [#326](https://github.com/retraceur/coeur/issues/326).
+  - The parent theme of a child theme is installed from the dependency declared by the child theme's manifest instead of the WP.org Themes API. A parent theme is never guessed from the `Template` header, and its package digest is always checked.
+  - Add `retraceur_discovery_is_valid_full_name()`, `retraceur_discovery_sanitize_dependencies()`, `retraceur_discovery_get_release_asset()`, `retraceur_discovery_download_package()`, `retraceur_discovery_resolve_package()`, `retraceur_discovery_get_parent_theme_dependency()` and `retraceur_discovery_version_satisfies()`.
+- Add a "default Open Graph image" setting (`default_opengraph_image`) to the Site Editor's Design > Identity panel, next to the site logo and the site icon. See [#298](https://github.com/retraceur/coeur/issues/298).
+- Add a Site Health test to separate Blocks from Plugins. See [#249](https://github.com/retraceur/coeur/issues/249).
+- Add the Retraceur specific PHPCS rules (see [retraceur/php-coding-standards](https://github.com/retraceur/php-coding-standards)) and a GitHub Action to check the PHP coding standards of Pull Requests. See [#291](https://github.com/retraceur/coeur/issues/291).
+- Add `bin/phpunit.mjs` and the `phpunit`, `phpunit:install-db`, `phpunit:update` and `phpunit:pin` npm scripts to run the unit tests of [retraceur/phpunit-testcases](https://github.com/retraceur/phpunit-testcases) without Composer. The PHPUnit phar is downloaded into `/.phpunit` and checked against a pinned SHA-256 digest. PHPUnit 12 requires PHP 8.3 or later.
+- Cherry pick 344 commits from the WP 7.1-branch, see [#252](https://github.com/retraceur/coeur/issues/252). Retraceur code is now synchronized with WP 7.1.5.
+- Update the "Éditeur" (Gutenberg fork) JavaScript packages and styles according to the `wp/7.1` branch, and cherry pick 17 WP 7.1 commits to refresh the server side code of `wp-includes/blocks`. See [#252](https://github.com/retraceur/coeur/issues/252) and [#276](https://github.com/retraceur/coeur/issues/276).
+
+### Changed
+
+- **Raise the minimum required PHP version to 8.3** (recommended version: 8.3.37), as the PHPUnit 12 based unit tests need it. Make sure your hosting environment runs PHP 8.3 or later before upgrading.
+- Retraceur now only supports block themes. See [#277](https://github.com/retraceur/coeur/issues/277).
+  - `Theme_Upgrader::check_block_theme()` refuses to install or upload a theme package which has neither a `templates/index.html` nor a `block-templates/index.html` file. Child themes are not checked, their parent is, and updates are not concerned.
+  - `retraceur_theme_can_be_activated()` refuses (403) the activation of a classic theme from `wp-admin/themes.php`, where the "Activate" buttons are replaced by "Cannot Activate".
+- Themes administration. See [#277](https://github.com/retraceur/coeur/issues/277), [#324](https://github.com/retraceur/coeur/pull/324) and [#332](https://github.com/retraceur/coeur/pull/332).
+  - Move the theme upload UI from `wp-admin/theme-install.php` to `wp-admin/themes.php`, behind an "Upload Theme" button.
+  - Share the script toggling the upload form between the Plugins and the Themes screens: `plugin-install.js` is replaced by `zip-install.js` (the `plugin-install` handle is kept as a deprecated alias).
+  - Themes are now updated from `wp-admin/update-core.php` only: remove the update count bubble from the "Themes" submenu, as well as the "New version available" and "Update Incompatible" notices from `wp-admin/themes.php`. The total of the "Updates" bubble still includes the themes.
+  - Delete themes from the theme overlay by following the delete link after a confirmation, instead of using Ajax.
+  - The `install-theme` action of `wp-admin/update.php` now takes a `repository` (`owner/repo`) parameter instead of a WordPress.org slug.
+  - The "Install Parent Theme" button of a broken child theme is displayed when its manifest declares a parent, without requesting the discovery provider on screen load. A new `parent_theme_mismatch` message is displayed when the installed parent doesn't match the `Template` header.
+- Discovery API: move the request functions, the installed map & cache functions to the new `wp-admin/includes/discovery.php` file so that the API is no longer tied to plugins. See [#277](https://github.com/retraceur/coeur/issues/277), [#281](https://github.com/retraceur/coeur/pull/281) and [#285](https://github.com/retraceur/coeur/pull/285).
+  - `retraceur_discovery_get_installed_map()` now receives the list of installed items and their type.
+  - `discovery.php` is loaded on all Administration screens so that the `upgrader_process_complete` hook is always registered.
+- Plugins screen: the upload wrapper is only output for users who can `upload_plugins`, and the `install_plugins_pre_upload` and `install_blocks_pre_upload` actions are now fired inside this wrapper, right before the form.
+- `install_themes_feature_list()` no longer calls `themes_api()` nor uses the `wporg_theme_feature_list` transient: it returns `get_theme_feature_list()`.
+- Improve the Plugins & Blocks Admin error codes, and remove the `$api` usage which is no longer instantiated.
+- Block Admin screen: use the block terminology in all feedbacks (item links, admin notices, table row compatibility notices). See [#254](https://github.com/retraceur/coeur/issues/254).
+- Post Content block: style the post password form input with neutral, theme-agnostic styles that themes can override without `!important`. The Point theme aligns the input with its button styles. See [#312](https://github.com/retraceur/coeur/issues/312).
+- Improve the display of OpenMojis.
+- Rename the default icon collection of the editor to "Retraceur".
+- Use Node.js modules instead of shell scripts and manual steps to build the project. See [#257](https://github.com/retraceur/coeur/issues/257) and [#259](https://github.com/retraceur/coeur/issues/259).
+  - Generate the JavaScript POT files.
+  - Move the Retraceur package assets (`./tools/move-pkg-assets.mjs` replaces `./tools/update-admin-assets.sh`) and deal with minified `admin/css` styles.
+- Update `@wordpress/scripts` dependency to v34.0.0.
+- Update `.gitignore` to ignore the upgrade folders (`/wp-content/upgrade/` and `/wp-content/upgrade-temp-backup/`), custom themes, `/wp-content/fonts`, `/wp-content/bacasable-emails.json`, `/phpunit-testcases` and `/.phpunit`. Exclude the bacÀsable database from PHPCS checks.
+- Security (backport of WP 7.0.3, 7.0.4, 7.1.1, 7.1.2, 7.1.3, 7.1.4 and 7.1.5 security fixes). Props to the WP security team and all contributors involved in identifying, reporting, and fixing these vulnerabilities. **Upgrade is strongly recommended**. See [#252](https://github.com/retraceur/coeur/issues/252), [#263](https://github.com/retraceur/coeur/issues/263) and [#267](https://github.com/retraceur/coeur/issues/267).
+  - Interactivity API: `wp_interactivity_data_wp_context()` now escapes the store namespace.
+  - REST API: a term search resolving to no taxonomy no longer returns terms.
+  - REST API: `wp_is_json_media_type()` now escapes a hyphen in its regular expression.
+  - REST API: only serve `rest_route` requests outside of the admin.
+  - REST API: restrict post and template author assignment to site members.
+  - Meta API: `WP_Meta_Query` now validates its `relation` argument.
+  - Query: use prepared statements for more `WP_Query` clauses.
+  - Shortcodes: prevent attribute escape sequences from forming HTML.
+  - Embeds: only embed handlers can return scripts from the oEmbed proxy.
+  - Editor: apply the Gutenberg `wp/7.1` security fixes to the `block-library` and `core-data` packages.
+- Security (Retraceur hardening).
+  - Discovery REST install endpoint: only download packages which are release assets of the requested repository on github.com (`retraceur_discovery_is_valid_package_url()`). Another host, another repository, credentials, a custom port or a path traversal are refused with a 422 error, whatever the digest provided with the URL.
+  - Discovery API: validate `owner/repo` names (dot-only segments are rejected) and sanitize third party manifest dependencies, ignoring invalid entries so they are never resolved.
+  - Discovery API: package downloads shared by dependencies cannot bypass the SHA-256 integrity check, and a `false` result from `hash_file()` is handled as a digest mismatch instead of causing a TypeError.
+  - Open Graph API: do not expose the excerpt, the content or the featured image of a password protected or non publicly viewable post in meta tags, falling back to the site defaults. The description is now built with `do_blocks()` rather than the whole `the_content` filter chain. See [#311](https://github.com/retraceur/coeur/issues/311).
+- Bug fixes
+  * Discovery API: the provider's error message (e.g. rate limit) is displayed again, as `$body` was read before being defined. See [#278](https://github.com/retraceur/coeur/issues/278).
+  * Discovery API: add the missing schema for the Discovery Install REST API route. See [#322](https://github.com/retraceur/coeur/pull/322).
+  * Discovery UI: fix `useSelect` unstable reference warnings by returning a shared empty array and memoizing selectors that build new objects. See [#265](https://github.com/retraceur/coeur/issues/265).
+  * Blocks Admin: single row Delete links now use the list table's own nonce suffix instead of the hard-coded `bulk-plugins` one. See [#286](https://github.com/retraceur/coeur/issues/286).
+  * General Settings: the site address description is displayed again (missing echo). Props @DAnn2012. See [#273](https://github.com/retraceur/coeur/pull/273).
+  * Open Graph: the option storing the default image was misspelled `default_ogengraph_image`. It is now `default_opengraph_image`, the stored attachment ID is migrated and `$wp_db_version` is bumped to `20261114`. See [#269](https://github.com/retraceur/coeur/issues/269).
+  * Open Graph: avoid using `null` inside `add_query_arg()`, using `get_pagenum_link()` to build the URL of paginated content listings. See [#306](https://github.com/retraceur/coeur/pull/306) and [#307](https://github.com/retraceur/coeur/issues/307).
+  * PHP 8.5: `add_query_arg()` no longer triggers the "Using null as an array offset is deprecated" notice. See [#305](https://github.com/retraceur/coeur/issues/305).
+  * Admin bar: improve the login tooltip positioning. See [#297](https://github.com/retraceur/coeur/issues/297).
+  * Use `esc_html_e()` instead of `echo esc_html__()`. See [#274](https://github.com/retraceur/coeur/issues/274).
+  * Remove potential warnings in `wp-includes/class-wp-query.php`.
+  * Fix `installImporterError()` using `console.log()` instead of `console.warn()`.
+- Fix the PHPCS errors and warnings of the `wp-admin` and `wp-includes` files. See [#294](https://github.com/retraceur/coeur/issues/294) and [#299](https://github.com/retraceur/coeur/issues/299).
+- Rebuild the `core-data` and `edit-site` JavaScript packages to include the Open Graph image setting.
+
+### Deprecated
+
+- The Ajax plugin & block management features, see [#250](https://github.com/retraceur/coeur/issues/250):
+  - `wp_ajax_delete_plugin()`.
+  - `wp_ajax_activate_plugin()`.
+  - `wp_ajax_update_plugin()`.
+- The WP.org Themes API, see [#326](https://github.com/retraceur/coeur/issues/326):
+  - `themes_api()`, which now only returns a `themes_api_disabled` error.
+  - The `themes_api_args`, `themes_api` and `themes_api_result` filters.
+- The former theme installer UI, see [#277](https://github.com/retraceur/coeur/issues/277) and [#324](https://github.com/retraceur/coeur/pull/324):
+  - `install_theme_search_form()`.
+  - `install_themes_dashboard()`.
+  - `install_themes_upload()`.
+  - `display_themes()`.
+  - `install_theme_information()`.
+  - `wp_ajax_query_themes()`.
+  - `wp_ajax_install_theme()`.
+  - `wp_ajax_update_theme()`.
+  - `wp_ajax_delete_theme()`.
+  - `WP_Theme_Install_List_Table` and `wp-admin/includes/theme-install.php`.
+  - The legacy `install_themes_*` hooks and the `install_themes_tabs` filter.
+  - The matching `wp.updates` and `wp.themes` JavaScript functions. The ones that used to send a request now return a rejected promise so that chained callbacks do not throw.
+  - The `plugin-install` script handle, an alias of `zip-install`.
+- The theme file editor Ajax action: `wp_ajax_edit_theme_plugin_file()`.
+- Theme updates are now managed from `wp-admin/update-core.php`, see [#277](https://github.com/retraceur/coeur/issues/277):
+  - `theme_update_available()`.
+  - `get_theme_update_available()`, which now always returns `false`.
+  - `wp_theme_update_rows()`.
+  - `wp_theme_update_row()`, as well as its `in_theme_update_message-{$theme_key}` action.
+  - `retraceur_get_plugin_update()`, replaced by `retraceur_get_repository_update()`.
+- `wp-admin/includes/plugin-install.php`, which now only triggers `_deprecated_file()`, as well as `install_plugins_upload()` and `retraceur_block_upload()`, whose forms are printed directly in the Plugins screen.
+
+### Removed
+
+- Remove all the Ajax plugin management features. See [#250](https://github.com/retraceur/coeur/issues/250).
+- Remove the multisite specific branches from `updates.js`, as multisite is not supported by Retraceur.
+- Remove the remaining Comment styles from the Admin bar. See [#256](https://github.com/retraceur/coeur/issues/256).
+- Remove the Plugin info & detail modal styles from the common ones. See [#262](https://github.com/retraceur/coeur/issues/262).
+- Get rid of the remaining WP trademark occurrences, including inline comments, thanks to the Retraceur PHPCS specific rules. See [#291](https://github.com/retraceur/coeur/issues/291).
+
+
+## [4.8.0] - TBD
+
+### Changed
+
+- Add missing schema for the Discovery Install REST API route. See [#322](https://github.com/retraceur/coeur/pull/322).
+
+
 ## [4.7.0] - 2026-11-18
 
 ### Changed

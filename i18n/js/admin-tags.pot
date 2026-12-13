@@ -1,24 +1,36 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Retraceur 4.0.0\n"
+"Project-Id-Version: Retraceur 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/retraceur/coeur/issues\n"
 "Last-Translator: imath <contact@imathi.eu>\n"
 "Language-Team: Retraceur <retraceur@proton.me>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-16T08:39:55+00:00\n"
+"POT-Creation-Date: 2026-12-13T01:27:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
-#: wp-admin/js/tags.js:75
+#: wp-admin/js/tags.js:77
 msgid "The selected tag has been deleted."
 msgstr ""
 
-#: wp-admin/js/tags.js:78
+#: wp-admin/js/tags.js:80
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: wp-admin/js/tags.js:83
+#: wp-admin/js/tags.js:85
 msgid "An error occurred while processing your request. Please try again later."
+msgstr ""
+
+#. translators: %s: Number of items.
+#: wp-admin/js/tags.js:129
+#, js-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: wp-admin/js/tags.js:142
+msgid "No tags found."
 msgstr ""

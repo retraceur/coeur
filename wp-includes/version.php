@@ -27,7 +27,7 @@ $wp_version = '7.1.5';
  *
  * @global string $retraceur_version
  */
-$retraceur_version = '5.0.0-alpha';
+$retraceur_version = '5.0.0-beta1';
 
 /**
  * Holds the WP DB revision, increments when changes are made to the WP DB schema.
@@ -48,7 +48,7 @@ $tinymce_version = '49110-20250317';
  *
  * @global string $required_php_version
  */
-$required_php_version = '7.4';
+$required_php_version = '8.3';
 
 /**
  * Holds the names of required PHP extensions.
@@ -65,7 +65,7 @@ $required_php_extensions = array(
  *
  * @global string $recommended_php_version
  */
-$recommended_php_version = '7.4';
+$recommended_php_version = '8.3.37';
 
 /**
  * Holds the minimum required MySQL version.

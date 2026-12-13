@@ -1,79 +1,79 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Retraceur 4.0.0\n"
+"Project-Id-Version: Retraceur 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/retraceur/coeur/issues\n"
 "Last-Translator: imath <contact@imathi.eu>\n"
 "Language-Team: Retraceur <retraceur@proton.me>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-16T08:40:23+00:00\n"
+"POT-Creation-Date: 2026-12-13T01:28:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
-#: wp-includes/js/dist/components.js:23294
+#: wp-includes/js/dist/components.js:22660
 msgid "Top Left"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:23295
+#: wp-includes/js/dist/components.js:22661
 msgid "Top Center"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:23296
+#: wp-includes/js/dist/components.js:22662
 msgid "Top Right"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:23297
+#: wp-includes/js/dist/components.js:22663
 msgid "Center Left"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:23298
-#: wp-includes/js/dist/components.js:23299
+#: wp-includes/js/dist/components.js:22664
+#: wp-includes/js/dist/components.js:22665
 msgid "Center"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:23300
+#: wp-includes/js/dist/components.js:22666
 msgid "Center Right"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:23301
+#: wp-includes/js/dist/components.js:22667
 msgid "Bottom Left"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:23302
+#: wp-includes/js/dist/components.js:22668
 msgid "Bottom Center"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:23303
+#: wp-includes/js/dist/components.js:22669
 msgid "Bottom Right"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:23421
+#: wp-includes/js/dist/components.js:22931
 msgid "Alignment Matrix Control"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:27535
+#: wp-includes/js/dist/components.js:27407
 msgid "Increment"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:27541
+#: wp-includes/js/dist/components.js:27413
 msgid "Decrement"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:27682
+#: wp-includes/js/dist/components.js:27626
 msgid "Angle"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:28865
-#: wp-includes/js/dist/components.js:38895
-#: wp-includes/js/dist/components.js:45561
+#: wp-includes/js/dist/components.js:28945
+#: wp-includes/js/dist/components.js:39070
+#: wp-includes/js/dist/components.js:46514
 msgid "Close"
 msgstr ""
 
 #. translators: %d: number of results.
-#: wp-includes/js/dist/components.js:28998
-#: wp-includes/js/dist/components.js:38402
-#: wp-includes/js/dist/components.js:42937
+#: wp-includes/js/dist/components.js:29077
+#: wp-includes/js/dist/components.js:38587
+#: wp-includes/js/dist/components.js:44857
 #, js-format
 msgid "%d result found, use up and down arrow keys to navigate."
 msgid_plural "%d results found, use up and down arrow keys to navigate."
@@ -81,539 +81,491 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of results.
-#: wp-includes/js/dist/components.js:29004
+#: wp-includes/js/dist/components.js:29083
 #, js-format
 msgid "Initial %d result loaded. Type to filter all available results. Use up and down arrow keys to navigate."
 msgid_plural "Initial %d results loaded. Type to filter all available results. Use up and down arrow keys to navigate."
 msgstr[0] ""
 msgstr[1] ""
 
-#: wp-includes/js/dist/components.js:29009
-#: wp-includes/js/dist/components.js:38404
-#: wp-includes/js/dist/components.js:42939
+#: wp-includes/js/dist/components.js:29088
+#: wp-includes/js/dist/components.js:38589
+#: wp-includes/js/dist/components.js:44859
 msgid "No results."
 msgstr ""
 
-#: wp-includes/js/dist/components.js:29457
-#: wp-includes/js/dist/components.js:34986
+#: wp-includes/js/dist/components.js:29627
+#: wp-includes/js/dist/components.js:35130
 msgid "Unlink sides"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:29457
-#: wp-includes/js/dist/components.js:34986
+#: wp-includes/js/dist/components.js:29627
+#: wp-includes/js/dist/components.js:35130
 msgid "Link sides"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:30150
+#: wp-includes/js/dist/components.js:30271
 msgid "Solid"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:30154
+#: wp-includes/js/dist/components.js:30275
 msgid "Dashed"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:30158
+#: wp-includes/js/dist/components.js:30279
 msgid "Dotted"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:31283
-#: wp-includes/js/dist/components.js:33308
-#: wp-includes/js/dist/components.js:35128
-#: wp-includes/js/dist/components.js:38446
-#: wp-includes/js/dist/components.js:42341
-#: wp-includes/js/dist/components.js:48860
+#: wp-includes/js/dist/components.js:31381
+#: wp-includes/js/dist/components.js:33532
+#: wp-includes/js/dist/components.js:35249
+#: wp-includes/js/dist/components.js:38629
+#: wp-includes/js/dist/components.js:44233
+#: wp-includes/js/dist/components.js:49989
 msgid "Reset"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:31385
+#: wp-includes/js/dist/components.js:31483
 msgid "Copied!"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:31385
+#: wp-includes/js/dist/components.js:31483
 msgid "Copy"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:31639
+#: wp-includes/js/dist/components.js:31715
 msgid "Hex color"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:31989
+#: wp-includes/js/dist/components.js:32187
 msgid "Color format"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32324
-#: wp-includes/js/dist/components.js:32642
+#: wp-includes/js/dist/components.js:32524
+#: wp-includes/js/dist/components.js:32854
 msgid "Custom color picker"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32479
+#: wp-includes/js/dist/components.js:32686
 msgid "Custom"
 msgstr ""
 
 #. translators: %s: color hex code e.g: "#f00".
-#: wp-includes/js/dist/components.js:32523
+#: wp-includes/js/dist/components.js:32732
 #, js-format
 msgid "Color code: %s"
 msgstr ""
 
 #. translators: 1: The name of the color e.g: "vivid red". 2: The color's hex code e.g: "#f00".
-#: wp-includes/js/dist/components.js:32639
+#: wp-includes/js/dist/components.js:32851
 #, js-format
 msgid "Custom color picker. The currently selected color is called \"%1$s\" and has a value of \"%2$s\"."
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32652
-#: wp-includes/js/dist/components.js:37162
-#: wp-includes/js/dist/components.js:41343
+#: wp-includes/js/dist/components.js:32865
+#: wp-includes/js/dist/components.js:37394
+#: wp-includes/js/dist/components.js:43264
 msgid "Clear"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32687
+#: wp-includes/js/dist/components.js:32903
 msgid "No color selected"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32815
-#: wp-includes/js/dist/components.js:32816
+#: wp-includes/js/dist/components.js:33043
 msgid "Pixels (px)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32821
-msgid "Percentage (%)"
-msgstr ""
-
-#: wp-includes/js/dist/components.js:32822
+#: wp-includes/js/dist/components.js:33049
 msgid "Percent (%)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32827
-msgid "Relative to parent font size (em)"
-msgstr ""
-
-#: wp-includes/js/dist/components.js:32828
+#: wp-includes/js/dist/components.js:33055
 msgctxt "Relative to parent font size (em)"
 msgid "ems"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32833
-msgid "Relative to root font size (rem)"
-msgstr ""
-
-#: wp-includes/js/dist/components.js:32834
+#: wp-includes/js/dist/components.js:33061
 msgctxt "Relative to root font size (rem)"
 msgid "rems"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32839
-#: wp-includes/js/dist/components.js:32840
+#: wp-includes/js/dist/components.js:33067
 msgid "Viewport width (vw)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32845
-#: wp-includes/js/dist/components.js:32846
+#: wp-includes/js/dist/components.js:33073
 msgid "Viewport height (vh)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32851
-#: wp-includes/js/dist/components.js:32852
+#: wp-includes/js/dist/components.js:33079
 msgid "Viewport smallest dimension (vmin)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32857
-#: wp-includes/js/dist/components.js:32858
+#: wp-includes/js/dist/components.js:33085
 msgid "Viewport largest dimension (vmax)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32863
-#: wp-includes/js/dist/components.js:32864
+#: wp-includes/js/dist/components.js:33091
 msgid "Width of the zero (0) character (ch)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32869
-#: wp-includes/js/dist/components.js:32870
+#: wp-includes/js/dist/components.js:33097
 msgid "x-height of the font (ex)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32875
-#: wp-includes/js/dist/components.js:32876
+#: wp-includes/js/dist/components.js:33103
 msgid "Centimeters (cm)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32881
-#: wp-includes/js/dist/components.js:32882
+#: wp-includes/js/dist/components.js:33109
 msgid "Millimeters (mm)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32887
-#: wp-includes/js/dist/components.js:32888
+#: wp-includes/js/dist/components.js:33115
 msgid "Inches (in)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32893
-#: wp-includes/js/dist/components.js:32894
+#: wp-includes/js/dist/components.js:33121
 msgid "Picas (pc)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32899
-#: wp-includes/js/dist/components.js:32900
+#: wp-includes/js/dist/components.js:33127
 msgid "Points (pt)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32905
-#: wp-includes/js/dist/components.js:32906
+#: wp-includes/js/dist/components.js:33133
 msgid "Small viewport width (svw)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32911
-#: wp-includes/js/dist/components.js:32912
+#: wp-includes/js/dist/components.js:33139
 msgid "Small viewport height (svh)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32917
-msgid "Viewport smallest size in the inline direction (svi)"
-msgstr ""
-
-#: wp-includes/js/dist/components.js:32918
+#: wp-includes/js/dist/components.js:33145
 msgid "Small viewport width or height (svi)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32923
-msgid "Viewport smallest size in the block direction (svb)"
-msgstr ""
-
-#: wp-includes/js/dist/components.js:32924
+#: wp-includes/js/dist/components.js:33151
 msgid "Small viewport width or height (svb)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32929
-#: wp-includes/js/dist/components.js:32930
+#: wp-includes/js/dist/components.js:33157
 msgid "Small viewport smallest dimension (svmin)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32935
-#: wp-includes/js/dist/components.js:32936
+#: wp-includes/js/dist/components.js:33163
 msgid "Large viewport width (lvw)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32941
-#: wp-includes/js/dist/components.js:32942
+#: wp-includes/js/dist/components.js:33169
 msgid "Large viewport height (lvh)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32947
-#: wp-includes/js/dist/components.js:32948
+#: wp-includes/js/dist/components.js:33175
 msgid "Large viewport width or height (lvi)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32953
-#: wp-includes/js/dist/components.js:32954
+#: wp-includes/js/dist/components.js:33181
 msgid "Large viewport width or height (lvb)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32959
-#: wp-includes/js/dist/components.js:32960
+#: wp-includes/js/dist/components.js:33187
 msgid "Large viewport smallest dimension (lvmin)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32965
-#: wp-includes/js/dist/components.js:32966
+#: wp-includes/js/dist/components.js:33193
 msgid "Dynamic viewport width (dvw)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32971
-#: wp-includes/js/dist/components.js:32972
+#: wp-includes/js/dist/components.js:33199
 msgid "Dynamic viewport height (dvh)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32977
-#: wp-includes/js/dist/components.js:32978
+#: wp-includes/js/dist/components.js:33205
 msgid "Dynamic viewport width or height (dvi)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32983
-#: wp-includes/js/dist/components.js:32984
+#: wp-includes/js/dist/components.js:33211
 msgid "Dynamic viewport width or height (dvb)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32989
-#: wp-includes/js/dist/components.js:32990
+#: wp-includes/js/dist/components.js:33217
 msgid "Dynamic viewport smallest dimension (dvmin)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:32995
-#: wp-includes/js/dist/components.js:32996
+#: wp-includes/js/dist/components.js:33223
 msgid "Dynamic viewport largest dimension (dvmax)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:33001
-#: wp-includes/js/dist/components.js:33002
+#: wp-includes/js/dist/components.js:33229
 msgid "Small viewport largest dimension (svmax)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:33007
-#: wp-includes/js/dist/components.js:33008
+#: wp-includes/js/dist/components.js:33235
 msgid "Large viewport largest dimension (lvmax)"
 msgstr ""
 
 #. translators: 1: The name of the color e.g. "vivid red". 2: The color's hex code e.g.: "#f00:". 3: The current border style selection e.g. "solid".
-#: wp-includes/js/dist/components.js:33188
+#: wp-includes/js/dist/components.js:33413
 #, js-format
 msgid "Border color and style picker. The currently selected color is called \"%1$s\" and has a value of \"%2$s\". The currently selected style is \"%3$s\"."
 msgstr ""
 
 #. translators: 1: The name of the color e.g. "vivid red". 2: The color's hex code e.g.: "#f00:".
-#: wp-includes/js/dist/components.js:33194
+#: wp-includes/js/dist/components.js:33419
 #, js-format
 msgid "Border color and style picker. The currently selected color is called \"%1$s\" and has a value of \"%2$s\"."
 msgstr ""
 
 #. translators: 1: The color's hex code e.g.: "#f00:". 2: The current border style selection e.g. "solid".
-#: wp-includes/js/dist/components.js:33203
+#: wp-includes/js/dist/components.js:33428
 #, js-format
 msgid "Border color and style picker. The currently selected color has a value of \"%1$s\". The currently selected style is \"%2$s\"."
 msgstr ""
 
 #. translators: %s: The color's hex code e.g: "#f00".
-#: wp-includes/js/dist/components.js:33208
+#: wp-includes/js/dist/components.js:33433
 #, js-format
 msgid "Border color and style picker. The currently selected color has a value of \"%s\"."
 msgstr ""
 
-#: wp-includes/js/dist/components.js:33212
+#: wp-includes/js/dist/components.js:33437
 msgid "Border color and style picker."
 msgstr ""
 
 #. translators: 1: The name of the color e.g. "vivid red". 2: The color's hex code e.g: "#f00".
-#: wp-includes/js/dist/components.js:33217
+#: wp-includes/js/dist/components.js:33442
 #, js-format
 msgid "Border color picker. The currently selected color is called \"%1$s\" and has a value of \"%2$s\"."
 msgstr ""
 
 #. translators: %s: The color's hex code e.g: "#f00".
-#: wp-includes/js/dist/components.js:33225
+#: wp-includes/js/dist/components.js:33450
 #, js-format
 msgid "Border color picker. The currently selected color has a value of \"%s\"."
 msgstr ""
 
-#: wp-includes/js/dist/components.js:33229
+#: wp-includes/js/dist/components.js:33454
 msgid "Border color picker."
 msgstr ""
 
-#: wp-includes/js/dist/components.js:33267
+#: wp-includes/js/dist/components.js:33491
 msgid "Border color and style picker"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:33294
+#: wp-includes/js/dist/components.js:33518
 msgid "Style"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:33478
+#: wp-includes/js/dist/components.js:33695
 msgid "Select unit"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:33705
-#: wp-includes/js/dist/components.js:33715
+#: wp-includes/js/dist/components.js:33907
+#: wp-includes/js/dist/components.js:33916
 msgid "Border width"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:33927
+#: wp-includes/js/dist/components.js:34120
 msgid "Top border"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:33934
+#: wp-includes/js/dist/components.js:34127
 msgid "Left border"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:33942
+#: wp-includes/js/dist/components.js:34135
 msgid "Right border"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:33950
+#: wp-includes/js/dist/components.js:34143
 msgid "Bottom border"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:34266
-#: wp-includes/js/dist/components.js:34894
+#: wp-includes/js/dist/components.js:34452
+#: wp-includes/js/dist/components.js:35043
 msgid "Mixed"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:34426
+#: wp-includes/js/dist/components.js:34607
 msgid "All sides"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:34427
+#: wp-includes/js/dist/components.js:34608
 msgid "Top side"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:34428
+#: wp-includes/js/dist/components.js:34609
 msgid "Bottom side"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:34429
+#: wp-includes/js/dist/components.js:34610
 msgid "Left side"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:34430
+#: wp-includes/js/dist/components.js:34611
 msgid "Right side"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:34431
+#: wp-includes/js/dist/components.js:34612
 msgid "Top and bottom sides"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:34432
+#: wp-includes/js/dist/components.js:34613
 msgid "Left and right sides"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:34902
+#: wp-includes/js/dist/components.js:35051
 msgid "None"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:34967
-#: wp-includes/js/dist/components.js:42243
+#: wp-includes/js/dist/components.js:35111
+#: wp-includes/js/dist/components.js:44144
 msgid "Use size preset"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:34967
-#: wp-includes/js/dist/components.js:42243
+#: wp-includes/js/dist/components.js:35111
+#: wp-includes/js/dist/components.js:44144
 msgid "Set custom size"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:35013
+#: wp-includes/js/dist/components.js:35156
 msgid "Box Control"
 msgstr ""
 
 #. translators: 1: gradient position e.g: 70. 2: gradient color code e.g: rgb(52,121,151).
-#: wp-includes/js/dist/components.js:36316
+#: wp-includes/js/dist/components.js:36536
 #, js-format
 msgid "Gradient control point at position %1$d%% with color code %2$s."
 msgstr ""
 
-#: wp-includes/js/dist/components.js:36330
+#: wp-includes/js/dist/components.js:36550
 msgid "Use your left or right arrow keys or drag and drop with the mouse to change the gradient position. Press the button to change the color or remove the control point."
 msgstr ""
 
-#: wp-includes/js/dist/components.js:36463
+#: wp-includes/js/dist/components.js:36683
 msgid "Remove Control Point"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:36695
+#: wp-includes/js/dist/components.js:36915
 msgid "Linear"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:36698
+#: wp-includes/js/dist/components.js:36918
 msgid "Radial"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:36965
+#: wp-includes/js/dist/components.js:37192
 msgid "Type"
 msgstr ""
 
 #. translators: %s: gradient code e.g: "linear-gradient(90deg, rgba(98,16,153,1) 0%, rgba(172,110,22,1) 100%);".
-#: wp-includes/js/dist/components.js:37049
-#: wp-includes/js/dist/components.js:37060
+#: wp-includes/js/dist/components.js:37278
+#: wp-includes/js/dist/components.js:37289
 #, js-format
 msgid "Gradient code: %s"
 msgstr ""
 
 #. translators: %s: The name of the gradient e.g: "Angular red to blue".
-#: wp-includes/js/dist/components.js:37057
+#: wp-includes/js/dist/components.js:37286
 #, js-format
 msgid "Gradient: %s"
 msgstr ""
 
 #. translators: %d: is an id for a custom color
-#: wp-includes/js/dist/components.js:37646
+#: wp-includes/js/dist/components.js:37834
 #, js-format
 msgid "Color %d"
 msgstr ""
 
 #. translators: %s is a color or gradient name, e.g. "Red".
-#: wp-includes/js/dist/components.js:37727
+#: wp-includes/js/dist/components.js:37915
 #, js-format
 msgid "Edit: %s"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:37738
+#: wp-includes/js/dist/components.js:37926
 msgid "Gradient name"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:37738
+#: wp-includes/js/dist/components.js:37926
 msgid "Color name"
 msgstr ""
 
 #. translators: %s is a color or gradient name, e.g. "Red".
-#: wp-includes/js/dist/components.js:37757
+#: wp-includes/js/dist/components.js:37945
 #, js-format
 msgid "Remove color: %s"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:37863
+#: wp-includes/js/dist/components.js:38051
 msgid "Done"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:37869
+#: wp-includes/js/dist/components.js:38057
 msgid "Add gradient"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:37869
+#: wp-includes/js/dist/components.js:38057
 msgid "Add color"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:37893
+#: wp-includes/js/dist/components.js:38081
 msgid "Gradient options"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:37893
-#: wp-includes/js/dist/components.js:41167
+#: wp-includes/js/dist/components.js:38081
+#: wp-includes/js/dist/components.js:43088
 msgid "Color options"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:37910
+#: wp-includes/js/dist/components.js:38098
 msgid "Show details"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:37921
+#: wp-includes/js/dist/components.js:38109
 msgid "Remove all gradients"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:37921
+#: wp-includes/js/dist/components.js:38109
 msgid "Remove all colors"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:37931
+#: wp-includes/js/dist/components.js:38119
 msgid "Reset gradient"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:37931
+#: wp-includes/js/dist/components.js:38119
 msgid "Reset colors"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:38151
+#: wp-includes/js/dist/components.js:38337
 msgid "No items found"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:38273
+#: wp-includes/js/dist/components.js:38458
 msgid "Item selected."
 msgstr ""
 
-#: wp-includes/js/dist/components.js:38872
+#: wp-includes/js/dist/components.js:39047
 msgid "Scrollable section"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:38966
+#: wp-includes/js/dist/components.js:39141
 msgid "Cancel"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:38967
+#: wp-includes/js/dist/components.js:39142
 msgid "OK"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:39157
+#: wp-includes/js/dist/components.js:39332
 msgid "Select an item"
 msgstr ""
 
 #. translators: %d: number of items selected (it will always be 2 or more items)
-#: wp-includes/js/dist/components.js:39162
+#: wp-includes/js/dist/components.js:39337
 #, js-format
 msgid "%d item selected"
 msgid_plural "%d items selected"
@@ -621,508 +573,480 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: The selected option.
-#: wp-includes/js/dist/components.js:39297
+#: wp-includes/js/dist/components.js:39471
 #, js-format
 msgid "Currently selected: %s"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40151
+#: wp-includes/js/dist/components.js:41849
 msgid "Calendar"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40156
+#: wp-includes/js/dist/components.js:41854
 msgid "View previous month"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40172
+#: wp-includes/js/dist/components.js:41870
 msgid "View next month"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40294
+#: wp-includes/js/dist/components.js:41992
 msgid "Selected"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40297
+#: wp-includes/js/dist/components.js:41995
 msgid "Today"
 msgstr ""
 
 #. translators: %d: Number of events on the calendar date.
-#: wp-includes/js/dist/components.js:40302
+#: wp-includes/js/dist/components.js:42000
 #, js-format
 msgid "There is %d event"
 msgid_plural "There are %d events"
 msgstr[0] ""
 msgstr[1] ""
 
-#: wp-includes/js/dist/components.js:40419
+#: wp-includes/js/dist/components.js:42117
 msgid "Coordinated Universal Time"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40497
+#: wp-includes/js/dist/components.js:42195
 msgid "Hours"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40521
+#: wp-includes/js/dist/components.js:42218
 msgid "Minutes"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40543
+#: wp-includes/js/dist/components.js:42238
 msgid "Select AM or PM"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40551
+#: wp-includes/js/dist/components.js:42246
 msgid "AM"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40554
+#: wp-includes/js/dist/components.js:42249
 msgid "PM"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40580
+#: wp-includes/js/dist/components.js:42275
 msgid "January"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40583
+#: wp-includes/js/dist/components.js:42278
 msgid "February"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40586
+#: wp-includes/js/dist/components.js:42281
 msgid "March"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40589
+#: wp-includes/js/dist/components.js:42284
 msgid "April"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40592
+#: wp-includes/js/dist/components.js:42287
 msgid "May"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40595
+#: wp-includes/js/dist/components.js:42290
 msgid "June"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40598
+#: wp-includes/js/dist/components.js:42293
 msgid "July"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40601
+#: wp-includes/js/dist/components.js:42296
 msgid "August"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40604
+#: wp-includes/js/dist/components.js:42299
 msgid "September"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40607
+#: wp-includes/js/dist/components.js:42302
 msgid "October"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40610
+#: wp-includes/js/dist/components.js:42305
 msgid "November"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40613
+#: wp-includes/js/dist/components.js:42308
 msgid "December"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40657
+#: wp-includes/js/dist/components.js:42352
 msgid "Day"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40674
+#: wp-includes/js/dist/components.js:42368
 msgid "Month"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40690
+#: wp-includes/js/dist/components.js:42383
 msgid "Year"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40724
-#: wp-includes/js/dist/components.js:40728
+#: wp-includes/js/dist/components.js:42416
+#: wp-includes/js/dist/components.js:42420
 msgid "Time"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:40743
-#: wp-includes/js/dist/components.js:40747
+#: wp-includes/js/dist/components.js:42435
+#: wp-includes/js/dist/components.js:42439
 msgid "Date"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:41104
+#: wp-includes/js/dist/components.js:43025
 msgid "Drop files to upload"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:41287
+#: wp-includes/js/dist/components.js:43208
 msgid "Unset"
 msgstr ""
 
 #. translators: %s: duotone code e.g: "dark-grayscale" or "7f7f7f-ffffff".
-#: wp-includes/js/dist/components.js:41309
+#: wp-includes/js/dist/components.js:43230
 #, js-format
 msgid "Duotone code: %s"
 msgstr ""
 
 #. translators: %s: The name of the option e.g: "Dark grayscale".
-#: wp-includes/js/dist/components.js:41314
+#: wp-includes/js/dist/components.js:43235
 #, js-format
 msgid "Duotone: %s"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:41353
+#: wp-includes/js/dist/components.js:43274
 msgid "Shadows"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:41353
+#: wp-includes/js/dist/components.js:43274
 msgid "Highlights"
 msgstr ""
 
 #. translators: accessibility text
-#: wp-includes/js/dist/components.js:41432
+#: wp-includes/js/dist/components.js:43350
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:41619
+#: wp-includes/js/dist/components.js:43537
 msgid "Left"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:41620
+#: wp-includes/js/dist/components.js:43538
 msgid "Focal point left position"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:41625
+#: wp-includes/js/dist/components.js:43543
 msgid "Top"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:41626
+#: wp-includes/js/dist/components.js:43544
 msgid "Focal point top position"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:41929
+#: wp-includes/js/dist/components.js:43847
 msgid "Media preview"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:42050
+#: wp-includes/js/dist/components.js:43968
 msgid "Default"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:42087
-#: wp-includes/js/dist/components.js:42155
-#: wp-includes/js/dist/components.js:42241
-#: wp-includes/js/dist/components.js:42286
-#: wp-includes/js/dist/components.js:42311
+#: wp-includes/js/dist/components.js:44001
+#: wp-includes/js/dist/components.js:44064
+#: wp-includes/js/dist/components.js:44142
+#: wp-includes/js/dist/components.js:44181
+#: wp-includes/js/dist/components.js:44203
 msgid "Font size"
 msgstr ""
 
 #. translators: %s: Currently selected font size.
-#: wp-includes/js/dist/components.js:42091
+#: wp-includes/js/dist/components.js:44005
 #, js-format
 msgid "Currently selected font size: %s"
 msgstr ""
 
 #. translators: S stands for 'small' and is a size label.
-#: wp-includes/js/dist/components.js:42115
+#: wp-includes/js/dist/components.js:44028
 msgid "S"
 msgstr ""
 
 #. translators: M stands for 'medium' and is a size label.
-#: wp-includes/js/dist/components.js:42117
+#: wp-includes/js/dist/components.js:44030
 msgid "M"
 msgstr ""
 
 #. translators: L stands for 'large' and is a size label.
-#: wp-includes/js/dist/components.js:42119
+#: wp-includes/js/dist/components.js:44032
 msgid "L"
 msgstr ""
 
 #. translators: XL stands for 'extra large' and is a size label.
-#: wp-includes/js/dist/components.js:42121
+#: wp-includes/js/dist/components.js:44034
 msgid "XL"
 msgstr ""
 
 #. translators: XXL stands for 'extra extra large' and is a size label.
-#: wp-includes/js/dist/components.js:42123
+#: wp-includes/js/dist/components.js:44036
 msgid "XXL"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:42125
+#: wp-includes/js/dist/components.js:44038
 msgid "Small"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:42125
+#: wp-includes/js/dist/components.js:44038
 msgid "Medium"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:42125
+#: wp-includes/js/dist/components.js:44038
 msgid "Large"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:42125
+#: wp-includes/js/dist/components.js:44038
 msgid "Extra Large"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:42125
+#: wp-includes/js/dist/components.js:44038
 msgid "Extra Extra Large"
 msgstr ""
 
 #. translators: 1: term name, 2: term position in a set of terms, 3: total term set count.
-#: wp-includes/js/dist/components.js:42492
+#: wp-includes/js/dist/components.js:44375
 #, js-format
 msgid "%1$s (%2$d of %3$d)"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:42545
+#: wp-includes/js/dist/components.js:44424
 msgid "Add item"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:42561
+#: wp-includes/js/dist/components.js:44440
 msgid "Item added."
 msgstr ""
 
-#: wp-includes/js/dist/components.js:42562
+#: wp-includes/js/dist/components.js:44441
 msgid "Item removed."
 msgstr ""
 
-#: wp-includes/js/dist/components.js:42563
+#: wp-includes/js/dist/components.js:44442
 msgid "Remove item"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:42564
+#: wp-includes/js/dist/components.js:44443
 msgid "Invalid item"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:43038
+#: wp-includes/js/dist/components.js:44453
 msgid "Separate with commas, spaces, or the Enter key."
 msgstr ""
 
-#: wp-includes/js/dist/components.js:43038
+#: wp-includes/js/dist/components.js:44453
 msgid "Separate with commas or the Enter key."
 msgstr ""
 
-#: wp-includes/js/dist/components.js:43076
+#: wp-includes/js/dist/components.js:44996
 msgid "Guide controls"
 msgstr ""
 
 #. translators: 1: current page number 2: total number of pages
-#: wp-includes/js/dist/components.js:43087
+#: wp-includes/js/dist/components.js:45007
 #, js-format
 msgid "Page %1$d of %2$d"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:43103
+#: wp-includes/js/dist/components.js:45023
 msgid "Finish"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:43104
+#: wp-includes/js/dist/components.js:45024
 msgid "Next"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:43105
+#: wp-includes/js/dist/components.js:45025
 msgid "Previous"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:43766
-msgid "Back"
-msgstr ""
-
-#: wp-includes/js/dist/components.js:44106
-msgid "Close search"
-msgstr ""
-
-#: wp-includes/js/dist/components.js:44106
-msgid "Reset search"
-msgstr ""
-
-#: wp-includes/js/dist/components.js:44117
-#: wp-includes/js/dist/components.js:44118
-msgid "Search"
-msgstr ""
-
-#. translators: %d: number of results.
-#: wp-includes/js/dist/components.js:44196
-#, js-format
-msgid "%d result found."
-msgid_plural "%d results found."
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: placeholder for menu search box. %s: menu title
-#: wp-includes/js/dist/components.js:44214
-#, js-format
-msgid "Search %s"
-msgstr ""
-
-#. translators: %s: menu title, search button label for menu search box.
-#: wp-includes/js/dist/components.js:44258
-#, js-format
-msgid "Search in %s"
-msgstr ""
-
-#: wp-includes/js/dist/components.js:44314
-msgid "No results found."
-msgstr ""
-
-#: wp-includes/js/dist/components.js:45482
+#: wp-includes/js/dist/components.js:46437
 msgid "Warning notice"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:45484
+#: wp-includes/js/dist/components.js:46439
 msgid "Information notice"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:45486
+#: wp-includes/js/dist/components.js:46441
 msgid "Error notice"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:45489
+#: wp-includes/js/dist/components.js:46444
 msgid "Notice"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:45900
+#: wp-includes/js/dist/components.js:46853
 msgid "Loading …"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:46058
+#: wp-includes/js/dist/components.js:46998
 msgid "Newest to oldest"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:46061
+#: wp-includes/js/dist/components.js:47001
 msgid "Oldest to newest"
 msgstr ""
 
 #. translators: Label for ordering posts by title in ascending order.
-#: wp-includes/js/dist/components.js:46065
+#: wp-includes/js/dist/components.js:47005
 msgid "A → Z"
 msgstr ""
 
 #. translators: Label for ordering posts by title in descending order.
-#: wp-includes/js/dist/components.js:46069
+#: wp-includes/js/dist/components.js:47009
 msgid "Z → A"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:46094
+#: wp-includes/js/dist/components.js:47033
 msgid "Order by"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:46112
+#: wp-includes/js/dist/components.js:47050
 msgid "Category"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:46113
+#: wp-includes/js/dist/components.js:47051
 msgctxt "categories"
 msgid "All"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:46118
+#: wp-includes/js/dist/components.js:47055
 msgid "Categories"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:46133
+#: wp-includes/js/dist/components.js:47069
 msgid "Author"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:46134
+#: wp-includes/js/dist/components.js:47070
 msgctxt "authors"
 msgid "All"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:46139
+#: wp-includes/js/dist/components.js:47074
 msgid "Number of items"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:47929
-#: wp-includes/js/dist/components.js:47955
+#: wp-includes/js/dist/components.js:48842
+msgid "Close search"
+msgstr ""
+
+#: wp-includes/js/dist/components.js:48842
+msgid "Reset search"
+msgstr ""
+
+#: wp-includes/js/dist/components.js:48854
+#: wp-includes/js/dist/components.js:48855
+msgid "Search"
+msgstr ""
+
+#: wp-includes/js/dist/components.js:48981
+#: wp-includes/js/dist/components.js:49007
 msgid "Dismiss this notice"
 msgstr ""
 
 #. translators: %s: The name of the control being reset e.g. "Padding".
-#: wp-includes/js/dist/components.js:48870
+#: wp-includes/js/dist/components.js:49999
 #, js-format
 msgid "Reset %s"
 msgstr ""
 
 #. translators: %s: The name of the control being reset e.g. "Padding".
-#: wp-includes/js/dist/components.js:48877
+#: wp-includes/js/dist/components.js:50006
 #, js-format
 msgid "%s reset to default"
 msgstr ""
 
 #. translators: %s: The name of the control being hidden and reset e.g. "Padding".
-#: wp-includes/js/dist/components.js:48907
+#: wp-includes/js/dist/components.js:50036
 #, js-format
 msgid "Hide and reset %s"
 msgstr ""
 
 #. translators: %s: The name of the control to display e.g. "Padding".
-#: wp-includes/js/dist/components.js:48911
+#: wp-includes/js/dist/components.js:50040
 #, js-format
 msgctxt "input control"
 msgid "Show %s"
 msgstr ""
 
 #. translators: %s: The name of the control being reset e.g. "Padding".
-#: wp-includes/js/dist/components.js:48922
+#: wp-includes/js/dist/components.js:50051
 #, js-format
 msgid "%s hidden and reset to default"
 msgstr ""
 
 #. translators: %s: The name of the control being reset e.g. "Padding".
-#: wp-includes/js/dist/components.js:48928
+#: wp-includes/js/dist/components.js:50057
 #, js-format
 msgid "%s is now visible"
 msgstr ""
 
 #. translators: %s: The name of the tool e.g. "Color" or "Typography".
-#: wp-includes/js/dist/components.js:48963
+#: wp-includes/js/dist/components.js:50092
 #, js-format
 msgctxt "Button label to reveal tool panel options"
 msgid "%s options"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:48966
+#: wp-includes/js/dist/components.js:50095
 msgid "All options are currently hidden"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:49004
+#: wp-includes/js/dist/components.js:50133
 msgid "All options reset"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:49007
+#: wp-includes/js/dist/components.js:50136
 msgid "Reset all"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:55519
+#: wp-includes/js/dist/components.js:55089
 msgid "Date calendar"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:55519
+#: wp-includes/js/dist/components.js:55089
 msgid "Date range calendar"
 msgstr ""
 
 #. translators: %s is the full date (e.g. "Monday, April 29, 2025")
-#: wp-includes/js/dist/components.js:55537
-#: wp-includes/js/dist/components.js:55558
+#: wp-includes/js/dist/components.js:55107
+#: wp-includes/js/dist/components.js:55128
 #, js-format
 msgid "Today, %s"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:55544
+#: wp-includes/js/dist/components.js:55114
 msgid "Go to the Next Month"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:55546
+#: wp-includes/js/dist/components.js:55116
 msgid "Go to the Previous Month"
 msgstr ""
 
 #. translators: %s is the full date (e.g. "Monday, April 29, 2025")
-#: wp-includes/js/dist/components.js:55565
+#: wp-includes/js/dist/components.js:55135
 #, js-format
 msgid "%s, selected"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:55792
+#: wp-includes/js/dist/components.js:55362
 msgid "Required"
 msgstr ""
 
-#: wp-includes/js/dist/components.js:55797
+#: wp-includes/js/dist/components.js:55364
 msgid "Optional"
 msgstr ""

@@ -1,78 +1,78 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Retraceur 4.0.0\n"
+"Project-Id-Version: Retraceur 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/retraceur/coeur/issues\n"
 "Last-Translator: imath <contact@imathi.eu>\n"
 "Language-Team: Retraceur <retraceur@proton.me>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-16T08:40:55+00:00\n"
+"POT-Creation-Date: 2026-12-13T01:28:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
-#: wp-includes/js/dist/reusable-blocks.js:149
+#: wp-includes/js/dist/reusable-blocks.js:170
 msgid "Untitled pattern block"
 msgstr ""
 
 #. translators: %s: the name the user has given to the pattern.
-#: wp-includes/js/dist/reusable-blocks.js:304
+#: wp-includes/js/dist/reusable-blocks.js:345
 #, js-format
 msgid "Synced pattern created: %s"
 msgstr ""
 
 #. translators: %s: the name the user has given to the pattern.
-#: wp-includes/js/dist/reusable-blocks.js:308
+#: wp-includes/js/dist/reusable-blocks.js:349
 #, js-format
 msgid "Unsynced pattern created: %s"
 msgstr ""
 
-#: wp-includes/js/dist/reusable-blocks.js:335
-#: wp-includes/js/dist/reusable-blocks.js:339
+#: wp-includes/js/dist/reusable-blocks.js:376
+#: wp-includes/js/dist/reusable-blocks.js:380
 msgid "Create pattern"
 msgstr ""
 
-#: wp-includes/js/dist/reusable-blocks.js:360
+#: wp-includes/js/dist/reusable-blocks.js:400
 msgid "Name"
 msgstr ""
 
-#: wp-includes/js/dist/reusable-blocks.js:363
+#: wp-includes/js/dist/reusable-blocks.js:403
 msgid "My pattern"
 msgstr ""
 
-#: wp-includes/js/dist/reusable-blocks.js:369
+#: wp-includes/js/dist/reusable-blocks.js:409
 msgctxt "pattern (singular)"
 msgid "Synced"
 msgstr ""
 
-#: wp-includes/js/dist/reusable-blocks.js:370
+#: wp-includes/js/dist/reusable-blocks.js:410
 msgid "Sync this pattern across multiple locations."
 msgstr ""
 
-#: wp-includes/js/dist/reusable-blocks.js:391
+#: wp-includes/js/dist/reusable-blocks.js:431
 msgid "Cancel"
 msgstr ""
 
-#: wp-includes/js/dist/reusable-blocks.js:400
+#: wp-includes/js/dist/reusable-blocks.js:440
 msgid "Create"
 msgstr ""
 
-#: wp-includes/js/dist/reusable-blocks.js:460
+#: wp-includes/js/dist/reusable-blocks.js:500
 msgid "Manage patterns"
 msgstr ""
 
-#: wp-includes/js/dist/reusable-blocks.js:462
+#: wp-includes/js/dist/reusable-blocks.js:502
 msgid "Disconnect pattern"
 msgstr ""
 
-#: wp-includes/js/dist/reusable-blocks.js:469
+#: wp-includes/js/dist/reusable-blocks.js:509
 msgid "Disconnect"
 msgstr ""
 
-#: wp-includes/js/dist/reusable-blocks.js:471
+#: wp-includes/js/dist/reusable-blocks.js:511
 msgid "Disconnect pattern?"
 msgstr ""
 
-#: wp-includes/js/dist/reusable-blocks.js:473
+#: wp-includes/js/dist/reusable-blocks.js:513
 msgid "Blocks will be separated from the original pattern and will be fully editable. Future changes to the pattern will not apply here."
 msgstr ""

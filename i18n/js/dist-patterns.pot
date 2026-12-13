@@ -1,190 +1,190 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Retraceur 4.0.0\n"
+"Project-Id-Version: Retraceur 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/retraceur/coeur/issues\n"
 "Last-Translator: imath <contact@imathi.eu>\n"
 "Language-Team: Retraceur <retraceur@proton.me>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-16T08:40:53+00:00\n"
+"POT-Creation-Date: 2026-12-13T01:28:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
-#: wp-includes/js/dist/patterns.js:338
-#: wp-includes/js/dist/patterns.js:1391
+#: wp-includes/js/dist/patterns.js:346
+#: wp-includes/js/dist/patterns.js:2096
 msgid "Overrides"
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:394
+#: wp-includes/js/dist/patterns.js:1112
 msgid "Categories"
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:488
+#: wp-includes/js/dist/patterns.js:1205
 msgid "Add"
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:548
-#: wp-includes/js/dist/patterns.js:760
-#: wp-includes/js/dist/patterns.js:1163
-#: wp-includes/js/dist/patterns.js:1266
+#: wp-includes/js/dist/patterns.js:1265
+#: wp-includes/js/dist/patterns.js:1475
+#: wp-includes/js/dist/patterns.js:1869
+#: wp-includes/js/dist/patterns.js:1971
 msgid "Name"
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:551
+#: wp-includes/js/dist/patterns.js:1268
 msgid "My pattern"
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:567
+#: wp-includes/js/dist/patterns.js:1283
 msgctxt "pattern (singular)"
 msgid "Synced"
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:568
+#: wp-includes/js/dist/patterns.js:1284
 msgid "Sync this pattern across multiple locations."
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:589
-#: wp-includes/js/dist/patterns.js:773
-#: wp-includes/js/dist/patterns.js:1186
-#: wp-includes/js/dist/patterns.js:1281
-#: wp-includes/js/dist/patterns.js:1329
+#: wp-includes/js/dist/patterns.js:1305
+#: wp-includes/js/dist/patterns.js:1488
+#: wp-includes/js/dist/patterns.js:1892
+#: wp-includes/js/dist/patterns.js:1986
+#: wp-includes/js/dist/patterns.js:2034
 msgid "Cancel"
 msgstr ""
 
 #. translators: %s: Existing pattern title
-#: wp-includes/js/dist/patterns.js:643
+#: wp-includes/js/dist/patterns.js:1359
 #, js-format
 msgctxt "pattern"
 msgid "%s (Copy)"
 msgstr ""
 
 #. translators: %s: The new pattern's title e.g. 'Call to action (copy)'.
-#: wp-includes/js/dist/patterns.js:650
+#: wp-includes/js/dist/patterns.js:1366
 #, js-format
 msgctxt "pattern"
 msgid "\"%s\" duplicated."
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:674
+#: wp-includes/js/dist/patterns.js:1390
 msgid "Duplicate pattern"
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:675
+#: wp-includes/js/dist/patterns.js:1391
 msgid "Duplicate"
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:727
+#: wp-includes/js/dist/patterns.js:1443
 msgid "Pattern renamed"
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:733
+#: wp-includes/js/dist/patterns.js:1449
 msgid "An error occurred while renaming the pattern."
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:750
-#: wp-includes/js/dist/patterns.js:1153
+#: wp-includes/js/dist/patterns.js:1466
+#: wp-includes/js/dist/patterns.js:1860
 msgid "Rename"
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:782
-#: wp-includes/js/dist/patterns.js:1197
+#: wp-includes/js/dist/patterns.js:1497
+#: wp-includes/js/dist/patterns.js:1903
 msgid "Save"
 msgstr ""
 
 #. translators: %s: the name the user has given to the pattern.
-#: wp-includes/js/dist/patterns.js:893
+#: wp-includes/js/dist/patterns.js:1601
 #, js-format
 msgid "Unsynced pattern created: %s"
 msgstr ""
 
 #. translators: %s: the name the user has given to the pattern.
-#: wp-includes/js/dist/patterns.js:897
+#: wp-includes/js/dist/patterns.js:1605
 #, js-format
 msgid "Synced pattern created: %s"
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:916
+#: wp-includes/js/dist/patterns.js:1624
 msgid "Create pattern"
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:1016
-#: wp-includes/js/dist/patterns.js:1023
+#: wp-includes/js/dist/patterns.js:1723
+#: wp-includes/js/dist/patterns.js:1730
 msgid "Detach"
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:1025
+#: wp-includes/js/dist/patterns.js:1732
 msgid "Detach pattern?"
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:1027
+#: wp-includes/js/dist/patterns.js:1734
 msgid "The blocks will be separated from the original pattern and will be fully editable. Future changes to the pattern will not apply here."
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:1029
+#: wp-includes/js/dist/patterns.js:1736
 msgid "Blocks will no longer be associated with this pattern and will be fully editable."
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:1035
+#: wp-includes/js/dist/patterns.js:1742
 msgid "Manage patterns"
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:1100
+#: wp-includes/js/dist/patterns.js:1807
 msgid "Please enter a new name for this category."
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:1109
+#: wp-includes/js/dist/patterns.js:1816
 msgid "This category already exists. Please use a different name."
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:1131
+#: wp-includes/js/dist/patterns.js:1838
 msgid "Pattern category renamed."
 msgstr ""
 
 #. translators: %s: new name/label for the block
-#: wp-includes/js/dist/patterns.js:1231
+#: wp-includes/js/dist/patterns.js:1937
 #, js-format
 msgid "Block name changed to: \"%s\"."
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:1242
-#: wp-includes/js/dist/patterns.js:1409
+#: wp-includes/js/dist/patterns.js:1948
+#: wp-includes/js/dist/patterns.js:2114
 msgid "Enable overrides"
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:1258
+#: wp-includes/js/dist/patterns.js:1964
 msgid "Overrides are changes you make to a block within a synced pattern instance. Use overrides to customize a synced pattern instance to suit its new context. Name this block to specify an override."
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:1267
+#: wp-includes/js/dist/patterns.js:1972
 msgid "For example, if you are creating a recipe pattern, you use \"Recipe Title\", \"Recipe Description\", etc."
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:1291
+#: wp-includes/js/dist/patterns.js:1996
 msgid "Enable"
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:1306
-#: wp-includes/js/dist/patterns.js:1409
+#: wp-includes/js/dist/patterns.js:2011
+#: wp-includes/js/dist/patterns.js:2114
 msgid "Disable overrides"
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:1319
+#: wp-includes/js/dist/patterns.js:2024
 msgid "Are you sure you want to disable overrides? Disabling overrides will revert all applied overrides for this block throughout instances of this pattern."
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:1338
+#: wp-includes/js/dist/patterns.js:2043
 msgid "Disable"
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:1381
+#: wp-includes/js/dist/patterns.js:2086
 msgid "Overrides currently don't support image links. Remove the link first before enabling overrides."
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:1383
+#: wp-includes/js/dist/patterns.js:2088
 msgid "Allow changes to this block throughout instances of this pattern."
 msgstr ""
 
-#: wp-includes/js/dist/patterns.js:1492
+#: wp-includes/js/dist/patterns.js:2197
 msgid "Reset"
 msgstr ""
