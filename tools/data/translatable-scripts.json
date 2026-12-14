@@ -52,10 +52,6 @@
 		"jsName": "wp-admin/js/password-toggle.js"
 	},
 	{
-		"potName": "admin-plugin-install.pot",
-		"jsName": "wp-admin/js/plugin-install.js"
-	},
-	{
 		"potName": "admin-post.pot",
 		"jsName": "wp-admin/js/post.js"
 	},
