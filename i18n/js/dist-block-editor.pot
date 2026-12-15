@@ -1,795 +1,871 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Retraceur 4.0.0\n"
+"Project-Id-Version: Retraceur 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/retraceur/coeur/issues\n"
 "Last-Translator: imath <contact@imathi.eu>\n"
 "Language-Team: Retraceur <retraceur@proton.me>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-25T08:46:08+00:00\n"
+"POT-Creation-Date: 2026-12-13T01:27:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
-#: wp-includes/js/dist/block-editor.js:7536
+#: wp-includes/js/dist/block-editor.js:7733
 msgid "Black"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7541
+#: wp-includes/js/dist/block-editor.js:7738
 msgid "Cyan bluish gray"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7546
+#: wp-includes/js/dist/block-editor.js:7743
 msgid "White"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7551
+#: wp-includes/js/dist/block-editor.js:7748
 msgid "Pale pink"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7555
+#: wp-includes/js/dist/block-editor.js:7752
 msgid "Vivid red"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7557
+#: wp-includes/js/dist/block-editor.js:7754
 msgid "Luminous vivid orange"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7562
+#: wp-includes/js/dist/block-editor.js:7759
 msgid "Luminous vivid amber"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7567
+#: wp-includes/js/dist/block-editor.js:7764
 msgid "Light green cyan"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7572
+#: wp-includes/js/dist/block-editor.js:7769
 msgid "Vivid green cyan"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7577
+#: wp-includes/js/dist/block-editor.js:7774
 msgid "Pale cyan blue"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7582
+#: wp-includes/js/dist/block-editor.js:7779
 msgid "Vivid cyan blue"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7587
+#: wp-includes/js/dist/block-editor.js:7784
 msgid "Vivid purple"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7596
+#: wp-includes/js/dist/block-editor.js:7793
 msgctxt "font size name"
 msgid "Small"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7601
+#: wp-includes/js/dist/block-editor.js:7798
 msgctxt "font size name"
 msgid "Normal"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7606
+#: wp-includes/js/dist/block-editor.js:7803
 msgctxt "font size name"
 msgid "Medium"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7611
+#: wp-includes/js/dist/block-editor.js:7808
 msgctxt "font size name"
 msgid "Large"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7616
+#: wp-includes/js/dist/block-editor.js:7813
 msgctxt "font size name"
 msgid "Huge"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7624
+#: wp-includes/js/dist/block-editor.js:7821
 msgid "Thumbnail"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7625
+#: wp-includes/js/dist/block-editor.js:7822
 msgid "Medium"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7626
+#: wp-includes/js/dist/block-editor.js:7823
 msgid "Large"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7627
+#: wp-includes/js/dist/block-editor.js:7824
 msgid "Full Size"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7676
+#: wp-includes/js/dist/block-editor.js:7875
 msgid "Vivid cyan blue to vivid purple"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7681
+#: wp-includes/js/dist/block-editor.js:7880
 msgid "Light green cyan to vivid green cyan"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7686
+#: wp-includes/js/dist/block-editor.js:7885
 msgid "Luminous vivid amber to luminous vivid orange"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7691
+#: wp-includes/js/dist/block-editor.js:7890
 msgid "Luminous vivid orange to vivid red"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7696
+#: wp-includes/js/dist/block-editor.js:7895
 msgid "Very light gray to cyan bluish gray"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7701
+#: wp-includes/js/dist/block-editor.js:7900
 msgid "Cool to warm spectrum"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7706
+#: wp-includes/js/dist/block-editor.js:7905
 msgid "Blush light purple"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7711
+#: wp-includes/js/dist/block-editor.js:7910
 msgid "Blush bordeaux"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7716
+#: wp-includes/js/dist/block-editor.js:7915
 msgid "Luminous dusk"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7721
+#: wp-includes/js/dist/block-editor.js:7920
 msgid "Pale ocean"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7726
+#: wp-includes/js/dist/block-editor.js:7925
 msgid "Electric grass"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:7731
+#: wp-includes/js/dist/block-editor.js:7930
 msgid "Midnight"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:10608
+#: wp-includes/js/dist/block-editor.js:13234
 msgid "Desktop"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:10613
+#: wp-includes/js/dist/block-editor.js:13239
+#: wp-includes/js/dist/block-editor.js:81968
 msgid "Tablet"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:10618
+#: wp-includes/js/dist/block-editor.js:13244
+#: wp-includes/js/dist/block-editor.js:81969
 msgid "Mobile"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:11218
-#: wp-includes/js/dist/block-editor.js:28425
-#: wp-includes/js/dist/block-editor.js:28453
+#: wp-includes/js/dist/block-editor.js:14017
+#: wp-includes/js/dist/block-editor.js:48921
+#: wp-includes/js/dist/block-editor.js:48949
 msgctxt "patterns"
 msgid "All"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:11222
+#: wp-includes/js/dist/block-editor.js:14021
 msgid "My patterns"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:11226
+#: wp-includes/js/dist/block-editor.js:14025
 msgid "Starter content"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:13211
+#: wp-includes/js/dist/block-editor.js:16072
 msgid "You are currently in zoom-out mode."
 msgstr ""
 
 #. translators: %s: number of selected blocks
-#: wp-includes/js/dist/block-editor.js:13481
+#: wp-includes/js/dist/block-editor.js:16369
 #, js-format
 msgid "%s block selected."
 msgid_plural "%s blocks selected."
 msgstr[0] ""
 msgstr[1] ""
 
-#: wp-includes/js/dist/block-editor.js:13797
+#: wp-includes/js/dist/block-editor.js:16687
 msgid "Blocks can't be inserted into other blocks with bindings"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:14250
+#: wp-includes/js/dist/block-editor.js:17151
 msgid "You are currently in Write mode."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:14252
+#: wp-includes/js/dist/block-editor.js:17153
 msgid "You are currently in Design mode."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:14519
+#: wp-includes/js/dist/block-editor.js:17420
 msgid "More options"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:14561
+#: wp-includes/js/dist/block-editor.js:17462
 msgid "Find original"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:14571
-#: wp-includes/js/dist/block-editor.js:56711
-#: wp-includes/js/dist/block-editor.js:58264
+#: wp-includes/js/dist/block-editor.js:17472
+#: wp-includes/js/dist/block-editor.js:77333
+#: wp-includes/js/dist/block-editor.js:78400
 msgid "Remove"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:14581
+#: wp-includes/js/dist/block-editor.js:17482
 msgid "This block can only be used once."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:15242
-#: wp-includes/js/dist/block-editor.js:54641
-#: wp-includes/js/dist/block-editor.js:62928
+#: wp-includes/js/dist/block-editor.js:18142
+#: wp-includes/js/dist/block-editor.js:73934
+#: wp-includes/js/dist/block-editor.js:80718
 msgid "Align text left"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:15247
-#: wp-includes/js/dist/block-editor.js:54646
-#: wp-includes/js/dist/block-editor.js:62933
+#: wp-includes/js/dist/block-editor.js:18147
+#: wp-includes/js/dist/block-editor.js:73939
+#: wp-includes/js/dist/block-editor.js:80723
 msgid "Align text center"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:15252
-#: wp-includes/js/dist/block-editor.js:54651
-#: wp-includes/js/dist/block-editor.js:62938
+#: wp-includes/js/dist/block-editor.js:18152
+#: wp-includes/js/dist/block-editor.js:73944
+#: wp-includes/js/dist/block-editor.js:80728
 msgid "Align text right"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:15263
+#: wp-includes/js/dist/block-editor.js:18163
 msgid "Align text"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:15264
+#: wp-includes/js/dist/block-editor.js:18164
 msgid "Change text alignment"
 msgstr ""
 
 #. translators: %s: block pattern title.
-#: wp-includes/js/dist/block-editor.js:15545
+#: wp-includes/js/dist/block-editor.js:18452
 #, js-format
 msgid "Block \"%s\" can't be inserted."
 msgstr ""
 
 #. translators: %s: container size (i.e. 600px etc).
-#: wp-includes/js/dist/block-editor.js:16034
-#: wp-includes/js/dist/block-editor.js:16041
+#: wp-includes/js/dist/block-editor.js:18910
+#: wp-includes/js/dist/block-editor.js:18917
 #, js-format
 msgid "Max %s wide"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:16069
+#: wp-includes/js/dist/block-editor.js:18945
 msgid "Spacing control"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:16070
+#: wp-includes/js/dist/block-editor.js:18946
 msgid "Top"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:16071
+#: wp-includes/js/dist/block-editor.js:18947
 msgid "Bottom"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:16072
+#: wp-includes/js/dist/block-editor.js:18948
 msgid "Left"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:16073
+#: wp-includes/js/dist/block-editor.js:18949
 msgid "Right"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:16074
-#: wp-includes/js/dist/block-editor.js:44493
-#: wp-includes/js/dist/block-editor.js:44514
+#: wp-includes/js/dist/block-editor.js:18950
+#: wp-includes/js/dist/block-editor.js:63755
+#: wp-includes/js/dist/block-editor.js:63776
 msgid "Mixed"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:16075
-#: wp-includes/js/dist/block-editor.js:16518
-#: wp-includes/js/dist/block-editor.js:45927
+#: wp-includes/js/dist/block-editor.js:18951
+#: wp-includes/js/dist/block-editor.js:19580
+#: wp-includes/js/dist/block-editor.js:65179
 msgid "Vertical"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:16076
-#: wp-includes/js/dist/block-editor.js:16510
-#: wp-includes/js/dist/block-editor.js:45922
+#: wp-includes/js/dist/block-editor.js:18952
+#: wp-includes/js/dist/block-editor.js:19572
+#: wp-includes/js/dist/block-editor.js:65174
 msgid "Horizontal"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:16077
+#: wp-includes/js/dist/block-editor.js:18953
 msgid "Horizontal & vertical"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:16078
-#: wp-includes/js/dist/block-editor.js:45235
+#: wp-includes/js/dist/block-editor.js:18954
+#: wp-includes/js/dist/block-editor.js:64527
 msgid "Custom"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:16227
+#: wp-includes/js/dist/block-editor.js:19103
+#: wp-includes/js/dist/block-editor.js:63394
+msgctxt "Block vertical alignment setting"
+msgid "Align top"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:19107
+#: wp-includes/js/dist/block-editor.js:63398
+msgctxt "Block vertical alignment setting"
+msgid "Align middle"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:19111
+#: wp-includes/js/dist/block-editor.js:63402
+msgctxt "Block vertical alignment setting"
+msgid "Align bottom"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:19115
+#: wp-includes/js/dist/block-editor.js:63406
+msgctxt "Block vertical alignment setting"
+msgid "Stretch to fill"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:19119
+#: wp-includes/js/dist/block-editor.js:63410
+msgctxt "Block vertical alignment setting"
+msgid "Space between"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:19125
 msgid "Flex"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:16402
-#: wp-includes/js/dist/block-editor.js:16628
-#: wp-includes/js/dist/block-editor.js:48625
-msgid "Justify items left"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:16407
-#: wp-includes/js/dist/block-editor.js:16633
-#: wp-includes/js/dist/block-editor.js:48632
-msgid "Justify items center"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:16412
-#: wp-includes/js/dist/block-editor.js:16638
-#: wp-includes/js/dist/block-editor.js:48639
-msgid "Justify items right"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:16419
-#: wp-includes/js/dist/block-editor.js:48646
-msgid "Space between items"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:16425
-#: wp-includes/js/dist/block-editor.js:48653
-msgid "Stretch items"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:16432
-#: wp-includes/js/dist/block-editor.js:16696
+#: wp-includes/js/dist/block-editor.js:19193
+#: wp-includes/js/dist/block-editor.js:19495
+#: wp-includes/js/dist/block-editor.js:19796
+#: wp-includes/js/dist/block-editor.js:19803
 msgid "Justification"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:16455
-msgid "Allow to wrap to multiple lines"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:16477
-#: wp-includes/js/dist/block-editor.js:45938
-#: wp-includes/js/dist/block-editor.js:55430
+#: wp-includes/js/dist/block-editor.js:19210
+#: wp-includes/js/dist/block-editor.js:19539
+#: wp-includes/js/dist/block-editor.js:65189
+#: wp-includes/js/dist/block-editor.js:75756
 msgid "Orientation"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:16530
+#: wp-includes/js/dist/block-editor.js:19230
+#: wp-includes/js/dist/block-editor.js:19411
+msgid "Alignment"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:19246
+msgid "Wrapping"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:19466
+#: wp-includes/js/dist/block-editor.js:19694
+#: wp-includes/js/dist/block-editor.js:67888
+msgid "Justify items left"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:19471
+#: wp-includes/js/dist/block-editor.js:19699
+#: wp-includes/js/dist/block-editor.js:67895
+msgid "Justify items center"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:19476
+#: wp-includes/js/dist/block-editor.js:19704
+#: wp-includes/js/dist/block-editor.js:67902
+msgid "Justify items right"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:19483
+#: wp-includes/js/dist/block-editor.js:67909
+msgid "Space between items"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:19489
+#: wp-includes/js/dist/block-editor.js:67916
+msgid "Stretch items"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:19518
+msgid "Allow to wrap to multiple lines"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:19592
 msgid "Flow"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:16607
+#: wp-includes/js/dist/block-editor.js:19671
 msgid "Constrained"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:16656
-#: wp-includes/js/dist/block-editor.js:56302
-#: wp-includes/js/dist/block-editor.js:56311
+#: wp-includes/js/dist/block-editor.js:19738
+#: wp-includes/js/dist/block-editor.js:19745
+#: wp-includes/js/dist/block-editor.js:76799
+#: wp-includes/js/dist/block-editor.js:76807
 msgid "Content width"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:16674
-#: wp-includes/js/dist/block-editor.js:17341
-#: wp-includes/js/dist/block-editor.js:56326
-#: wp-includes/js/dist/block-editor.js:56335
+#: wp-includes/js/dist/block-editor.js:19764
+#: wp-includes/js/dist/block-editor.js:19772
+#: wp-includes/js/dist/block-editor.js:20587
+#: wp-includes/js/dist/block-editor.js:76829
+#: wp-includes/js/dist/block-editor.js:76837
 msgid "Wide width"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:16688
+#: wp-includes/js/dist/block-editor.js:19786
 msgid "Customize the width for all elements that are assigned to the center or wide columns."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:16909
+#: wp-includes/js/dist/block-editor.js:20052
 msgid "Grid"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:17057
-msgid "Min. column width"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:17073
-#: wp-includes/js/dist/block-editor.js:17086
-msgid "Minimum column width"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:17091
-msgid "Columns will wrap to fewer per row when they can no longer maintain the minimum width."
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:17108
-msgid "Max. columns"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:17124
-#: wp-includes/js/dist/block-editor.js:17155
-#: wp-includes/js/dist/block-editor.js:55386
-#: wp-includes/js/dist/block-editor.js:55394
-msgid "Columns"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:17141
-msgid "Rows"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:17187
-msgid "Grid items can be manually placed in any position on the grid."
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:17189
-msgid "Grid items are placed automatically depending on their order."
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:17196
+#: wp-includes/js/dist/block-editor.js:20101
+#: wp-includes/js/dist/block-editor.js:20442
 msgid "Grid item position"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:17206
-#: wp-includes/js/dist/block-editor.js:58424
-#: wp-includes/js/dist/block-editor.js:67295
-#: wp-includes/js/dist/block-editor.js:67319
+#: wp-includes/js/dist/block-editor.js:20118
+msgid "Columns and rows"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:20136
+#: wp-includes/js/dist/block-editor.js:20292
+msgid "Min. column width"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:20153
+#: wp-includes/js/dist/block-editor.js:20397
+msgid "Fill available space"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:20307
+#: wp-includes/js/dist/block-editor.js:20319
+msgid "Minimum column width"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:20324
+msgid "Columns will wrap to fewer per row when they can no longer maintain the minimum width."
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:20341
+msgid "Max. columns"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:20356
+#: wp-includes/js/dist/block-editor.js:20385
+#: wp-includes/js/dist/block-editor.js:75704
+#: wp-includes/js/dist/block-editor.js:75712
+msgid "Columns"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:20372
+msgid "Rows"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:20398
+msgid "Stretch columns to fill the available space, instead of leaving gaps when there are too few items to fill a row."
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:20434
+msgid "Grid items can be manually placed in any position on the grid."
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:20436
+msgid "Grid items are placed automatically depending on their order."
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:20452
+#: wp-includes/js/dist/block-editor.js:78566
+#: wp-includes/js/dist/block-editor.js:89615
+#: wp-includes/js/dist/block-editor.js:89638
 msgid "Auto"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:17214
+#: wp-includes/js/dist/block-editor.js:20460
 msgid "Manual"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:17325
+#: wp-includes/js/dist/block-editor.js:20571
 msgctxt "Alignment option"
 msgid "None"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:17329
+#: wp-includes/js/dist/block-editor.js:20575
 msgid "Align left"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:17333
+#: wp-includes/js/dist/block-editor.js:20579
 msgid "Align center"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:17337
+#: wp-includes/js/dist/block-editor.js:20583
 msgid "Align right"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:17345
+#: wp-includes/js/dist/block-editor.js:20591
 msgid "Full width"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:17372
+#: wp-includes/js/dist/block-editor.js:20618
 msgid "Align"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:17385
+#: wp-includes/js/dist/block-editor.js:20631
 msgid "Change alignment"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:17637
+#: wp-includes/js/dist/block-editor.js:20883
 msgid "No sources available"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:17639
+#: wp-includes/js/dist/block-editor.js:20885
 msgid "Not connected"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:17644
+#: wp-includes/js/dist/block-editor.js:20890
 msgid "Source not registered"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:17716
+#: wp-includes/js/dist/block-editor.js:20962
 msgid "Full height"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:17742
+#: wp-includes/js/dist/block-editor.js:20988
 msgid "Change matrix alignment"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:17914
+#: wp-includes/js/dist/block-editor.js:21173
 msgctxt "noun, breadcrumb"
 msgid "Document"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:17922
+#: wp-includes/js/dist/block-editor.js:21181
 msgid "Block breadcrumb"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:18110
+#: wp-includes/js/dist/block-editor.js:21578
 msgid "Current"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:18113
-#: wp-includes/js/dist/block-editor.js:18194
+#: wp-includes/js/dist/block-editor.js:21581
+#: wp-includes/js/dist/block-editor.js:21658
 msgid "Convert to HTML"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:18121
+#: wp-includes/js/dist/block-editor.js:21589
 msgid "After Conversion"
 msgstr ""
 
 #. translators: Button to fix block content
-#: wp-includes/js/dist/block-editor.js:18190
+#: wp-includes/js/dist/block-editor.js:21654
 msgctxt "imperative verb"
 msgid "Resolve"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:18198
-msgid "Convert to Classic Block"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:18215
+#: wp-includes/js/dist/block-editor.js:21675
 msgid "Attempt recovery"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:18221
+#: wp-includes/js/dist/block-editor.js:21681
 msgid "Block contains unexpected or invalid content."
 msgstr ""
 
 #. translators: Dialog title to fix block content
-#: wp-includes/js/dist/block-editor.js:18229
+#: wp-includes/js/dist/block-editor.js:21689
 msgid "Resolve Block"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:18240
-#: wp-includes/js/dist/block-editor.js:35215
+#: wp-includes/js/dist/block-editor.js:21700
+#: wp-includes/js/dist/block-editor.js:56048
 msgid "Convert to Blocks"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:18251
+#: wp-includes/js/dist/block-editor.js:21711
 msgid "This block has encountered an error and cannot be previewed."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:22005
-#: wp-includes/js/dist/block-editor.js:22466
+#: wp-includes/js/dist/block-editor.js:25698
+#: wp-includes/js/dist/block-editor.js:26190
 msgid "Block is hidden"
 msgstr ""
 
 #. translators: %s: comma-separated list of viewport names (Desktop, Tablet, Mobile)
-#: wp-includes/js/dist/block-editor.js:22014
-#: wp-includes/js/dist/block-editor.js:22471
+#: wp-includes/js/dist/block-editor.js:25709
+#: wp-includes/js/dist/block-editor.js:26195
 #, js-format
 msgid "Block is hidden on %s"
 msgstr ""
 
 #. translators: %s: The shortcut key to access the List View.
-#: wp-includes/js/dist/block-editor.js:22083
+#: wp-includes/js/dist/block-editor.js:25780
 #, js-format
 msgid "Block visibility settings updated. You can access them via the List View (%s)."
 msgstr ""
 
 #. translators: %s: The shortcut key to access the List View.
-#: wp-includes/js/dist/block-editor.js:22091
+#: wp-includes/js/dist/block-editor.js:25788
 #, js-format
 msgid "Blocks hidden. You can access them via the List View (%s)."
 msgstr ""
 
 #. translators: %s: The shortcut key to access the List View.
-#: wp-includes/js/dist/block-editor.js:22096
+#: wp-includes/js/dist/block-editor.js:25793
 #, js-format
 msgid "Block hidden. You can access it via the List View (%s)."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:22173
+#: wp-includes/js/dist/block-editor.js:25876
 msgid "Hide blocks"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:22173
+#: wp-includes/js/dist/block-editor.js:25876
 msgid "Hide block"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:22179
+#: wp-includes/js/dist/block-editor.js:25882
 msgid "Select the viewport sizes for which you want to hide the blocks. Changes will apply to all selected blocks."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:22181
+#: wp-includes/js/dist/block-editor.js:25884
 msgid "Select the viewport size for which you want to hide the block."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:22189
+#: wp-includes/js/dist/block-editor.js:25892
 msgid "Omit from published content"
 msgstr ""
 
 #. translators: %s: The viewport name.
-#: wp-includes/js/dist/block-editor.js:22211
+#: wp-includes/js/dist/block-editor.js:25914
 #, js-format
 msgid "Hide on %s"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:22237
+#: wp-includes/js/dist/block-editor.js:25940
 msgid "Selected blocks have different visibility settings. The checkboxes show an indeterminate state when settings differ."
 msgstr ""
 
 #. translators: %s: The shortcut key to access the List View.
-#: wp-includes/js/dist/block-editor.js:22242
+#: wp-includes/js/dist/block-editor.js:25945
 #, js-format
 msgid "Block will be hidden in the editor, and omitted from the published markup on the frontend. You can configure it again by selecting it in the List View (%s)."
 msgstr ""
 
 #. translators: %s: The shortcut key to access the List View
-#: wp-includes/js/dist/block-editor.js:22250
+#: wp-includes/js/dist/block-editor.js:25953
 #, js-format
 msgid "Block will be hidden according to the selected viewports. It will be <strong>included in the published markup on the frontend</strong>. You can configure it again by selecting it in the List View (%s)."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:22273
-#: wp-includes/js/dist/block-editor.js:28958
-#: wp-includes/js/dist/block-editor.js:35655
-#: wp-includes/js/dist/block-editor.js:35888
-#: wp-includes/js/dist/block-editor.js:48375
-#: wp-includes/js/dist/block-editor.js:50074
-#: wp-includes/js/dist/block-editor.js:51478
-#: wp-includes/js/dist/block-editor.js:51481
-#: wp-includes/js/dist/block-editor.js:61719
-#: wp-includes/js/dist/block-editor.js:67154
+#: wp-includes/js/dist/block-editor.js:25976
+#: wp-includes/js/dist/block-editor.js:49472
+#: wp-includes/js/dist/block-editor.js:50116
+#: wp-includes/js/dist/block-editor.js:56481
+#: wp-includes/js/dist/block-editor.js:56713
+#: wp-includes/js/dist/block-editor.js:67638
+#: wp-includes/js/dist/block-editor.js:69339
+#: wp-includes/js/dist/block-editor.js:70736
+#: wp-includes/js/dist/block-editor.js:70739
+#: wp-includes/js/dist/block-editor.js:83995
+#: wp-includes/js/dist/block-editor.js:89475
 msgid "Cancel"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:22284
-#: wp-includes/js/dist/block-editor.js:35666
-#: wp-includes/js/dist/block-editor.js:48374
-#: wp-includes/js/dist/block-editor.js:50085
-#: wp-includes/js/dist/block-editor.js:51066
-#: wp-includes/js/dist/block-editor.js:51182
-#: wp-includes/js/dist/block-editor.js:61728
+#: wp-includes/js/dist/block-editor.js:25987
+#: wp-includes/js/dist/block-editor.js:56492
+#: wp-includes/js/dist/block-editor.js:67637
+#: wp-includes/js/dist/block-editor.js:69350
+#: wp-includes/js/dist/block-editor.js:70325
+#: wp-includes/js/dist/block-editor.js:70440
+#: wp-includes/js/dist/block-editor.js:84004
 msgid "Apply"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:22364
+#: wp-includes/js/dist/block-editor.js:26079
 msgid "Hidden"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:22364
+#: wp-includes/js/dist/block-editor.js:26079
 msgid "Visible"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:22402
-#: wp-includes/js/dist/block-editor.js:40695
+#: wp-includes/js/dist/block-editor.js:26122
+#: wp-includes/js/dist/block-editor.js:59914
 msgid "Show"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:22402
-#: wp-includes/js/dist/block-editor.js:40695
+#: wp-includes/js/dist/block-editor.js:26122
+#: wp-includes/js/dist/block-editor.js:59914
 msgid "Hide"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:22477
+#: wp-includes/js/dist/block-editor.js:26201
 msgid "Parent block is hidden"
 msgstr ""
 
 #. translators: %s: viewport name (Desktop, Tablet, Mobile)
-#: wp-includes/js/dist/block-editor.js:22482
+#: wp-includes/js/dist/block-editor.js:26206
 #, js-format
 msgid "Parent block is hidden on %s"
 msgstr ""
 
 #. translators: %s: Type of block (i.e. Text, Image etc).
-#: wp-includes/js/dist/block-editor.js:22534
+#: wp-includes/js/dist/block-editor.js:26261
 #, js-format
 msgid "Block: %s"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23265
+#: wp-includes/js/dist/block-editor.js:42613
+msgid "More details follow the field."
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:43113
+msgid "Select"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:43247
 msgid "While writing, you can press <kbd>/</kbd> to quickly insert new blocks."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23271
+#: wp-includes/js/dist/block-editor.js:43253
 msgid "Indent a list by pressing <kbd>space</kbd> at the beginning of a line."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23277
+#: wp-includes/js/dist/block-editor.js:43259
 msgid "Outdent a list by pressing <kbd>backspace</kbd> at the beginning of a line."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23282
+#: wp-includes/js/dist/block-editor.js:43264
 msgid "Drag files into the editor to automatically insert media blocks."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23283
+#: wp-includes/js/dist/block-editor.js:43265
 msgid "Change a block's type by pressing the block icon on the toolbar."
 msgstr ""
 
 #. translators: %s: The name of the parent block.
-#: wp-includes/js/dist/block-editor.js:23379
+#: wp-includes/js/dist/block-editor.js:43362
 #, js-format
 msgid "Go to \"%s\" block"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23381
+#: wp-includes/js/dist/block-editor.js:43364
 msgid "Go to parent block"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23744
+#: wp-includes/js/dist/block-editor.js:43747
 msgid "Copy the selected block(s)."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23753
+#: wp-includes/js/dist/block-editor.js:43756
 msgid "Cut the selected block(s)."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23762
+#: wp-includes/js/dist/block-editor.js:43765
 msgid "Paste the selected block(s)."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23771
+#: wp-includes/js/dist/block-editor.js:43774
 msgid "Duplicate the selected block(s)."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23780
+#: wp-includes/js/dist/block-editor.js:43783
 msgid "Remove the selected block(s)."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23789
+#: wp-includes/js/dist/block-editor.js:43792
 msgid "Paste the copied style to the selected block(s)."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23800
+#: wp-includes/js/dist/block-editor.js:43803
 msgid "Insert a new block before the selected block(s)."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23811
+#: wp-includes/js/dist/block-editor.js:43814
 msgid "Insert a new block after the selected block(s)."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23822
+#: wp-includes/js/dist/block-editor.js:43825
 msgid "Delete selection."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23835
+#: wp-includes/js/dist/block-editor.js:43838
 msgid "Finish editing a design."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23843
+#: wp-includes/js/dist/block-editor.js:43846
 msgid "Select all text when typing. Press again to select all blocks."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23854
+#: wp-includes/js/dist/block-editor.js:43857
 msgid "Clear selection."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23862
+#: wp-includes/js/dist/block-editor.js:43865
 msgid "Select text across multiple blocks."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23872
+#: wp-includes/js/dist/block-editor.js:43875
 msgid "Navigate to the nearest toolbar."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23881
+#: wp-includes/js/dist/block-editor.js:43884
 msgid "Move the selected block(s) up."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23890
+#: wp-includes/js/dist/block-editor.js:43893
 msgid "Move the selected block(s) down."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23899
+#: wp-includes/js/dist/block-editor.js:43902
 msgid "Collapse all other items."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23908
+#: wp-includes/js/dist/block-editor.js:43911
 msgid "Create a group block from the selected multiple blocks."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23919
+#: wp-includes/js/dist/block-editor.js:43925
 msgid "Show or hide the selected block(s)."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:23928
+#: wp-includes/js/dist/block-editor.js:43935
 msgid "Rename the selected block."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:25104
+#: wp-includes/js/dist/block-editor.js:43978
+msgid "Only one file can be used here."
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:44368
+#: wp-includes/js/dist/block-editor.js:45926
+#: wp-includes/js/dist/block-editor.js:46398
+msgid "Editor canvas"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:45636
 msgid "Styles copied to clipboard."
 msgstr ""
 
 #. Translators: %s: Name of the block being copied, e.g. "Paragraph".
-#: wp-includes/js/dist/block-editor.js:25111
+#: wp-includes/js/dist/block-editor.js:45643
 #, js-format
 msgid "Copied \"%s\" to clipboard."
 msgstr ""
 
 #. Translators: %s: Name of the block being cut, e.g. "Paragraph".
-#: wp-includes/js/dist/block-editor.js:25117
+#: wp-includes/js/dist/block-editor.js:45649
 #, js-format
 msgid "Moved \"%s\" to clipboard."
 msgstr ""
 
 #. Translators: %d: Number of blocks being copied.
-#: wp-includes/js/dist/block-editor.js:25124
+#: wp-includes/js/dist/block-editor.js:45656
 #, js-format
 msgid "Copied %d block to clipboard."
 msgid_plural "Copied %d blocks to clipboard."
@@ -797,107 +873,107 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: %d: Number of blocks being moved.
-#: wp-includes/js/dist/block-editor.js:25134
+#: wp-includes/js/dist/block-editor.js:45666
 #, js-format
 msgid "Moved %d block to clipboard."
 msgid_plural "Moved %d blocks to clipboard."
 msgstr[0] ""
 msgstr[1] ""
 
-#: wp-includes/js/dist/block-editor.js:25473
+#: wp-includes/js/dist/block-editor.js:45919
 msgid "Multiple selected blocks"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:25941
-msgid "Editor canvas"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:26783
+#: wp-includes/js/dist/block-editor.js:47259
 msgid "No preview available."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:26825
+#: wp-includes/js/dist/block-editor.js:47301
 msgid "Use left and right arrow keys to move through blocks"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:26925
-#: wp-includes/js/dist/block-editor.js:33387
+#: wp-includes/js/dist/block-editor.js:47401
+#: wp-includes/js/dist/block-editor.js:54181
 msgid "Pattern"
 msgstr ""
 
 #. translators: %d: Number of blocks.
-#: wp-includes/js/dist/block-editor.js:26939
+#: wp-includes/js/dist/block-editor.js:47415
 #, js-format
 msgid "%d block"
 msgid_plural "%d blocks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: wp-includes/js/dist/block-editor.js:27191
+#: wp-includes/js/dist/block-editor.js:47672
+#: wp-includes/js/dist/block-editor.js:50040
 msgid "No results found."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:27242
-#: wp-includes/js/dist/block-editor.js:27248
+#: wp-includes/js/dist/block-editor.js:47724
+#: wp-includes/js/dist/block-editor.js:47730
 msgctxt "blocks"
 msgid "Most used"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:27280
-#: wp-includes/js/dist/block-editor.js:27287
-#: wp-includes/js/dist/block-editor.js:28266
-#: wp-includes/js/dist/block-editor.js:61641
+#: wp-includes/js/dist/block-editor.js:47762
+#: wp-includes/js/dist/block-editor.js:47769
+#: wp-includes/js/dist/block-editor.js:48757
+#: wp-includes/js/dist/block-editor.js:83917
 msgid "Uncategorized"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:27416
-#: wp-includes/js/dist/block-editor.js:27417
-#: wp-includes/js/dist/block-editor.js:29267
-#: wp-includes/js/dist/block-editor.js:29798
-#: wp-includes/js/dist/block-editor.js:29799
-#: wp-includes/js/dist/block-editor.js:30070
-#: wp-includes/js/dist/block-editor.js:30071
+#: wp-includes/js/dist/block-editor.js:47898
+#: wp-includes/js/dist/block-editor.js:47899
+#: wp-includes/js/dist/block-editor.js:50012
+#: wp-includes/js/dist/block-editor.js:50669
+#: wp-includes/js/dist/block-editor.js:50670
+#: wp-includes/js/dist/block-editor.js:50945
+#: wp-includes/js/dist/block-editor.js:50946
 msgid "Search"
 msgstr ""
 
 #. translators: %s: Total number of patterns.
-#: wp-includes/js/dist/block-editor.js:27476
+#: wp-includes/js/dist/block-editor.js:47958
 #, js-format
 msgid "%s item"
 msgid_plural "%s items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: wp-includes/js/dist/block-editor.js:27500
+#: wp-includes/js/dist/block-editor.js:47982
 msgid "First page"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:27513
+#: wp-includes/js/dist/block-editor.js:47995
 msgid "Previous page"
 msgstr ""
 
 #. translators: 1: Current page number. 2: Total number of pages.
-#: wp-includes/js/dist/block-editor.js:27525
+#: wp-includes/js/dist/block-editor.js:48007
 #, js-format
 msgctxt "paging"
 msgid "%1$s of %2$s"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:27542
+#: wp-includes/js/dist/block-editor.js:48024
 msgid "Next page"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:27555
+#: wp-includes/js/dist/block-editor.js:48037
 msgid "Last page"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:27718
-#: wp-includes/js/dist/block-editor.js:29538
-msgid "Block patterns"
+#: wp-includes/js/dist/block-editor.js:48212
+#: wp-includes/js/dist/block-editor.js:48827
+#: wp-includes/js/dist/block-editor.js:50385
+#: wp-includes/js/dist/block-editor.js:50825
+#: wp-includes/js/dist/block-editor.js:58356
+msgid "Patterns"
 msgstr ""
 
 #. translators: %d: the name of the block that has been added
-#: wp-includes/js/dist/block-editor.js:27882
+#: wp-includes/js/dist/block-editor.js:48375
 #, js-format
 msgid "%d block added."
 msgid_plural "%d blocks added."
@@ -905,13 +981,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: block pattern title.
-#: wp-includes/js/dist/block-editor.js:28029
+#: wp-includes/js/dist/block-editor.js:48520
 #, js-format
-msgid "Block pattern \"%s\" inserted."
+msgid "Pattern \"%s\" inserted."
 msgstr ""
 
 #. translators: %d: number of patterns.
-#: wp-includes/js/dist/block-editor.js:28111
+#: wp-includes/js/dist/block-editor.js:48602
 #, js-format
 msgid "%d pattern found"
 msgid_plural "%d patterns found"
@@ -919,9 +995,9 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of results.
-#: wp-includes/js/dist/block-editor.js:28181
-#: wp-includes/js/dist/block-editor.js:29505
-#: wp-includes/js/dist/block-editor.js:61585
+#: wp-includes/js/dist/block-editor.js:48672
+#: wp-includes/js/dist/block-editor.js:50352
+#: wp-includes/js/dist/block-editor.js:83861
 #, js-format
 msgid "%d result found."
 msgid_plural "%d results found."
@@ -929,2349 +1005,2485 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of categories .
-#: wp-includes/js/dist/block-editor.js:28288
+#: wp-includes/js/dist/block-editor.js:48779
 #, js-format
 msgid "%d category button displayed."
 msgid_plural "%d category buttons displayed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: wp-includes/js/dist/block-editor.js:28336
-#: wp-includes/js/dist/block-editor.js:29952
-#: wp-includes/js/dist/block-editor.js:39298
-msgid "Patterns"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:28361
-#: wp-includes/js/dist/block-editor.js:28397
+#: wp-includes/js/dist/block-editor.js:48852
+#: wp-includes/js/dist/block-editor.js:48893
 msgid "Back"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:28429
+#: wp-includes/js/dist/block-editor.js:48925
 msgid "Theme & Plugins"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:28433
+#: wp-includes/js/dist/block-editor.js:48929
 msgid "Contributor"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:28457
+#: wp-includes/js/dist/block-editor.js:48953
 msgctxt "patterns"
 msgid "Synced"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:28462
+#: wp-includes/js/dist/block-editor.js:48958
 msgctxt "patterns"
 msgid "Not synced"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:28480
+#: wp-includes/js/dist/block-editor.js:48976
 msgid "Filter patterns"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:28505
+#: wp-includes/js/dist/block-editor.js:49001
 msgid "Source"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:28519
+#: wp-includes/js/dist/block-editor.js:49015
 msgid "Type"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:28653
+#: wp-includes/js/dist/block-editor.js:49149
 msgid "No results found"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:28666
+#: wp-includes/js/dist/block-editor.js:49162
 msgid "Drag and drop patterns into the canvas."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:28809
+#: wp-includes/js/dist/block-editor.js:49305
 msgid "Explore all patterns"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:28911
-#: wp-includes/js/dist/block-editor.js:36239
-#: wp-includes/js/dist/block-editor.js:41966
-#: wp-includes/js/dist/block-editor.js:62026
+#: wp-includes/js/dist/block-editor.js:49411
+#: wp-includes/js/dist/block-editor.js:57075
+#: wp-includes/js/dist/block-editor.js:61237
+#: wp-includes/js/dist/block-editor.js:84300
 msgid "Options"
 msgstr ""
 
 #. translators: %s: The media type to report e.g: "image", "video", "audio"
-#: wp-includes/js/dist/block-editor.js:28921
+#: wp-includes/js/dist/block-editor.js:49422
 #, js-format
 msgid "Report %s"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:28933
+#. translators: %s: Name of the post type e.g: "Page".
+#: wp-includes/js/dist/block-editor.js:49434
+#, js-format
+msgid "Detach from %s"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:49436
+msgid "Detach from post"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:49447
 msgid "Insert external image"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:28938
+#: wp-includes/js/dist/block-editor.js:49452
 msgid "This image cannot be uploaded to your Media Library, but it can still be inserted as an external image."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:28941
+#: wp-includes/js/dist/block-editor.js:49455
 msgid "External images can be removed by the external provider without warning and could even have legal compliance issues related to privacy legislation."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:28967
+#: wp-includes/js/dist/block-editor.js:49481
 msgid "Insert"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:29027
+#: wp-includes/js/dist/block-editor.js:49541
 msgid "Image uploaded and inserted."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:29063
+#: wp-includes/js/dist/block-editor.js:49577
 msgid "no title"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:29121
+#: wp-includes/js/dist/block-editor.js:49644
 msgid "Image inserted."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:29138
+#: wp-includes/js/dist/block-editor.js:49662
 msgid "Media List"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:29371
-#: wp-includes/js/dist/block-editor.js:50432
+#: wp-includes/js/dist/block-editor.js:49862
+#: wp-includes/js/dist/block-editor.js:49874
+msgid "Attach images"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:49939
+msgid "No images were attached."
+msgstr ""
+
+#. translators: %1$d: Number of images attached. %2$s: Name of the post type e.g: "Page".
+#: wp-includes/js/dist/block-editor.js:49949
+#, js-format
+msgid "%1$d image attached to %2$s."
+msgid_plural "%1$d images attached to %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of images attached to the post.
+#: wp-includes/js/dist/block-editor.js:49958
+#, js-format
+msgid "%d image attached to post."
+msgid_plural "%d images attached to post."
+msgstr[0] ""
+msgstr[1] ""
+
+#: wp-includes/js/dist/block-editor.js:49968
+msgid "Could not attach images."
+msgstr ""
+
+#. translators: %s: Name of the post type e.g: "Page".
+#: wp-includes/js/dist/block-editor.js:49991
+#, js-format
+msgid "Image detached from %s."
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:49993
+msgid "Image detached from post."
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:49997
+msgid "Could not detach image."
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:50096
+msgid "Detach image"
+msgstr ""
+
+#. translators: %s: Name of the post type e.g: "Page".
+#: wp-includes/js/dist/block-editor.js:50102
+#, js-format
+msgid "Detach this image from the current %s? The image will remain in the Media Library."
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:50106
+msgid "Detach this image from the current post? The image will remain in the Media Library."
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:50125
+msgid "Detach"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:50212
+#: wp-includes/js/dist/block-editor.js:69691
 msgid "Open Media Library"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:29522
-#: wp-includes/js/dist/block-editor.js:29529
-#: wp-includes/js/dist/block-editor.js:29944
+#: wp-includes/js/dist/block-editor.js:50369
+#: wp-includes/js/dist/block-editor.js:50376
+#: wp-includes/js/dist/block-editor.js:50816
 msgid "Blocks"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:29846
+#: wp-includes/js/dist/block-editor.js:50718
 msgid "A tip for using the block editor"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:29940
+#: wp-includes/js/dist/block-editor.js:50812
 msgid "Close Block Inserter"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:29960
-#: wp-includes/js/dist/block-editor.js:51412
+#: wp-includes/js/dist/block-editor.js:50834
+#: wp-includes/js/dist/block-editor.js:70670
+#: wp-includes/js/dist/block-editor.js:84522
+#: wp-includes/js/dist/block-editor.js:84525
 msgid "Media"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:30095
+#: wp-includes/js/dist/block-editor.js:50970
 msgid "Browse all. This will open the main inserter panel in the editor toolbar."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:30098
+#: wp-includes/js/dist/block-editor.js:50973
 msgid "Browse all"
 msgstr ""
 
 #. translators: %s: the name of the block when there is only one
-#: wp-includes/js/dist/block-editor.js:30145
-#: wp-includes/js/dist/block-editor.js:30544
+#: wp-includes/js/dist/block-editor.js:51020
+#: wp-includes/js/dist/block-editor.js:51378
 #, js-format
 msgctxt "directly add the only allowed block"
 msgid "Add %s"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:30149
-#: wp-includes/js/dist/block-editor.js:30548
+#: wp-includes/js/dist/block-editor.js:51024
+#: wp-includes/js/dist/block-editor.js:51382
 msgctxt "Generic label for block inserter button"
 msgid "Add block"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:30293
-msgid "Add a block"
-msgstr ""
-
 #. translators: %s: the name of the block that has been added
-#: wp-includes/js/dist/block-editor.js:30422
+#: wp-includes/js/dist/block-editor.js:51193
 #, js-format
 msgid "%s block added"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:30463
+#: wp-includes/js/dist/block-editor.js:51260
+msgid "Add a block"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:51297
 msgid "Type / to choose a block"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:30481
+#: wp-includes/js/dist/block-editor.js:51315
 msgid "Add default block"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:32729
+#: wp-includes/js/dist/block-editor.js:53435
 msgid "Drop pattern."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:33356
+#: wp-includes/js/dist/block-editor.js:54147
 msgid "Sticky"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:33359
+#: wp-includes/js/dist/block-editor.js:54150
 msgid "Fixed"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:33389
+#: wp-includes/js/dist/block-editor.js:54183
 msgid "A block pattern."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:33435
-#: wp-includes/js/dist/block-editor.js:44712
-#: wp-includes/js/dist/block-editor.js:45608
-#: wp-includes/js/dist/block-editor.js:45729
-#: wp-includes/js/dist/block-editor.js:53618
-#: wp-includes/js/dist/block-editor.js:57509
+#: wp-includes/js/dist/block-editor.js:54234
+#: wp-includes/js/dist/block-editor.js:63975
+#: wp-includes/js/dist/block-editor.js:64897
+#: wp-includes/js/dist/block-editor.js:65009
+#: wp-includes/js/dist/block-editor.js:72900
+#: wp-includes/js/dist/block-editor.js:74675
+#: wp-includes/js/dist/block-editor.js:79070
+#: wp-includes/js/dist/block-editor.js:79077
+#: wp-includes/js/dist/block-editor.js:79109
 msgid "Default"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:33440
+#: wp-includes/js/dist/block-editor.js:54239
 msgctxt "Name for the value of the CSS position property"
 msgid "Sticky"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:33441
+#: wp-includes/js/dist/block-editor.js:54240
 msgid "The block will stick to the top of the window instead of scrolling."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:33448
+#: wp-includes/js/dist/block-editor.js:54247
 msgctxt "Name for the value of the CSS position property"
 msgid "Fixed"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:33449
+#: wp-includes/js/dist/block-editor.js:54248
 msgid "The block will not move when the page is scrolled."
 msgstr ""
 
 #. translators: %s: the name of the parent block.
-#: wp-includes/js/dist/block-editor.js:33516
+#: wp-includes/js/dist/block-editor.js:54315
 #, js-format
 msgid "The block will stick to the scrollable area of the parent %s block."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:33551
-#: wp-includes/js/dist/block-editor.js:54332
-#: wp-includes/js/dist/block-editor.js:54339
+#: wp-includes/js/dist/block-editor.js:54349
+#: wp-includes/js/dist/block-editor.js:73603
+#: wp-includes/js/dist/block-editor.js:73610
 msgid "Position"
 msgstr ""
 
-#. translators: %s: Currently selected position.
-#: wp-includes/js/dist/block-editor.js:33555
-#, js-format
-msgid "Currently selected position: %s"
-msgstr ""
-
 #. translators: %s: Type of block (i.e. Text, Image etc)
-#: wp-includes/js/dist/block-editor.js:34114
+#: wp-includes/js/dist/block-editor.js:54937
 #, js-format
 msgid "Block %s is the only block, and cannot be moved"
 msgstr ""
 
 #. translators: 1: Type of block (i.e. Text, Image etc), 2: Position of selected block, 3: New position
-#: wp-includes/js/dist/block-editor.js:34123
+#: wp-includes/js/dist/block-editor.js:54946
 #, js-format
 msgid "Move %1$s block from position %2$d down to position %3$d"
 msgstr ""
 
 #. translators: 1: Type of block (i.e. Text, Image etc), 2: Position of selected block, 3: New position
-#: wp-includes/js/dist/block-editor.js:34134
-#: wp-includes/js/dist/block-editor.js:34198
+#: wp-includes/js/dist/block-editor.js:54957
+#: wp-includes/js/dist/block-editor.js:55021
 #, js-format
 msgid "Move %1$s block from position %2$d left to position %3$d"
 msgstr ""
 
 #. translators: 1: Type of block (i.e. Text, Image etc), 2: Position of selected block, 3: New position
-#: wp-includes/js/dist/block-editor.js:34145
-#: wp-includes/js/dist/block-editor.js:34209
+#: wp-includes/js/dist/block-editor.js:54968
+#: wp-includes/js/dist/block-editor.js:55032
 #, js-format
 msgid "Move %1$s block from position %2$d right to position %3$d"
 msgstr ""
 
 #. translators: 1: Type of block (i.e. Text, Image etc)
-#: wp-includes/js/dist/block-editor.js:34159
+#: wp-includes/js/dist/block-editor.js:54982
 #, js-format
 msgid "Block %1$s is at the end of the content and can’t be moved down"
 msgstr ""
 
 #. translators: 1: Type of block (i.e. Text, Image etc)
-#: wp-includes/js/dist/block-editor.js:34168
+#: wp-includes/js/dist/block-editor.js:54991
 #, js-format
 msgid "Block %1$s is at the end of the content and can’t be moved left"
 msgstr ""
 
 #. translators: 1: Type of block (i.e. Text, Image etc)
-#: wp-includes/js/dist/block-editor.js:34177
+#: wp-includes/js/dist/block-editor.js:55000
 #, js-format
 msgid "Block %1$s is at the end of the content and can’t be moved right"
 msgstr ""
 
 #. translators: 1: Type of block (i.e. Text, Image etc), 2: Position of selected block, 3: New position
-#: wp-includes/js/dist/block-editor.js:34189
+#: wp-includes/js/dist/block-editor.js:55012
 #, js-format
 msgid "Move %1$s block from position %2$d up to position %3$d"
 msgstr ""
 
 #. translators: 1: Type of block (i.e. Text, Image etc)
-#: wp-includes/js/dist/block-editor.js:34223
+#: wp-includes/js/dist/block-editor.js:55046
 #, js-format
 msgid "Block %1$s is at the beginning of the content and can’t be moved up"
 msgstr ""
 
 #. translators: 1: Type of block (i.e. Text, Image etc)
-#: wp-includes/js/dist/block-editor.js:34232
+#: wp-includes/js/dist/block-editor.js:55055
 #, js-format
 msgid "Block %1$s is at the beginning of the content and can’t be moved left"
 msgstr ""
 
 #. translators: 1: Type of block (i.e. Text, Image etc)
-#: wp-includes/js/dist/block-editor.js:34241
+#: wp-includes/js/dist/block-editor.js:55064
 #, js-format
 msgid "Block %1$s is at the beginning of the content and can’t be moved right"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:34252
+#: wp-includes/js/dist/block-editor.js:55075
 msgid "All blocks are selected, and cannot be moved"
 msgstr ""
 
 #. translators: 1: Number of selected blocks, 2: Position of selected blocks
-#: wp-includes/js/dist/block-editor.js:34259
+#: wp-includes/js/dist/block-editor.js:55082
 #, js-format
 msgid "Move %1$d blocks from position %2$d down by one place"
 msgstr ""
 
 #. translators: 1: Number of selected blocks, 2: Position of selected blocks
-#: wp-includes/js/dist/block-editor.js:34267
-#: wp-includes/js/dist/block-editor.js:34312
+#: wp-includes/js/dist/block-editor.js:55090
+#: wp-includes/js/dist/block-editor.js:55135
 #, js-format
 msgid "Move %1$d blocks from position %2$d left by one place"
 msgstr ""
 
 #. translators: 1: Number of selected blocks, 2: Position of selected blocks
-#: wp-includes/js/dist/block-editor.js:34275
-#: wp-includes/js/dist/block-editor.js:34320
+#: wp-includes/js/dist/block-editor.js:55098
+#: wp-includes/js/dist/block-editor.js:55143
 #, js-format
 msgid "Move %1$d blocks from position %2$d right by one place"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:34284
+#: wp-includes/js/dist/block-editor.js:55107
 msgid "Blocks cannot be moved down as they are already at the bottom"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:34289
-#: wp-includes/js/dist/block-editor.js:34334
+#: wp-includes/js/dist/block-editor.js:55112
+#: wp-includes/js/dist/block-editor.js:55157
 msgid "Blocks cannot be moved left as they are already are at the leftmost position"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:34294
-#: wp-includes/js/dist/block-editor.js:34339
+#: wp-includes/js/dist/block-editor.js:55117
+#: wp-includes/js/dist/block-editor.js:55162
 msgid "Blocks cannot be moved right as they are already are at the rightmost position"
 msgstr ""
 
 #. translators: 1: Number of selected blocks, 2: Position of selected blocks
-#: wp-includes/js/dist/block-editor.js:34304
+#: wp-includes/js/dist/block-editor.js:55127
 #, js-format
 msgid "Move %1$d blocks from position %2$d up by one place"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:34329
+#: wp-includes/js/dist/block-editor.js:55152
 msgid "Blocks cannot be moved up as they are already at the top"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:34365
-#: wp-includes/js/dist/block-editor.js:34370
-#: wp-includes/js/dist/block-editor.js:65614
-#: wp-includes/js/dist/block-editor.js:65615
+#: wp-includes/js/dist/block-editor.js:55188
+#: wp-includes/js/dist/block-editor.js:55193
+#: wp-includes/js/dist/block-editor.js:87783
+#: wp-includes/js/dist/block-editor.js:87784
 msgid "Move right"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:34365
-#: wp-includes/js/dist/block-editor.js:34370
-#: wp-includes/js/dist/block-editor.js:65538
-#: wp-includes/js/dist/block-editor.js:65539
+#: wp-includes/js/dist/block-editor.js:55188
+#: wp-includes/js/dist/block-editor.js:55193
+#: wp-includes/js/dist/block-editor.js:87707
+#: wp-includes/js/dist/block-editor.js:87708
 msgid "Move left"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:34367
-#: wp-includes/js/dist/block-editor.js:65564
-#: wp-includes/js/dist/block-editor.js:65565
+#: wp-includes/js/dist/block-editor.js:55190
+#: wp-includes/js/dist/block-editor.js:57108
+#: wp-includes/js/dist/block-editor.js:87733
+#: wp-includes/js/dist/block-editor.js:87734
 msgid "Move up"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:34372
-#: wp-includes/js/dist/block-editor.js:65589
-#: wp-includes/js/dist/block-editor.js:65590
+#: wp-includes/js/dist/block-editor.js:55195
+#: wp-includes/js/dist/block-editor.js:57123
+#: wp-includes/js/dist/block-editor.js:87758
+#: wp-includes/js/dist/block-editor.js:87759
 msgid "Move down"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:34533
+#: wp-includes/js/dist/block-editor.js:55356
 msgid "Drag"
 msgstr ""
 
 #. translators: %s: Name of the block's parent.
-#: wp-includes/js/dist/block-editor.js:34728
+#: wp-includes/js/dist/block-editor.js:55549
 #, js-format
 msgid "Select parent block: %s"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35013
+#: wp-includes/js/dist/block-editor.js:55832
 msgid "Unable to paste styles. This feature is only available on secure (https) sites in supporting browsers."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35023
+#: wp-includes/js/dist/block-editor.js:55842
 msgid "Unable to paste styles. Please allow browser clipboard permissions before continuing."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35034
+#: wp-includes/js/dist/block-editor.js:55853
 msgid "Unable to paste styles. Block styles couldn't be found within the copied content."
 msgstr ""
 
 #. Translators: %s: Name of the block being pasted, e.g. "Paragraph".
-#: wp-includes/js/dist/block-editor.js:35066
+#: wp-includes/js/dist/block-editor.js:55885
 #, js-format
 msgid "Pasted styles to %s."
 msgstr ""
 
 #. Translators: %d: The number of the blocks.
-#: wp-includes/js/dist/block-editor.js:35075
+#: wp-includes/js/dist/block-editor.js:55894
 #, js-format
 msgid "Pasted styles to %d blocks."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35333
+#: wp-includes/js/dist/block-editor.js:56162
 msgctxt "action: convert blocks to group"
 msgid "Group"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35341
+#: wp-includes/js/dist/block-editor.js:56170
 msgctxt "action: convert blocks to row"
 msgid "Row"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35349
+#: wp-includes/js/dist/block-editor.js:56178
 msgctxt "action: convert blocks to stack"
 msgid "Stack"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35357
+#: wp-includes/js/dist/block-editor.js:56186
 msgctxt "action: convert blocks to grid"
 msgid "Grid"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35414
+#: wp-includes/js/dist/block-editor.js:56240
 msgctxt "verb"
 msgid "Group"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35424
+#: wp-includes/js/dist/block-editor.js:56250
 msgctxt "Ungrouping blocks from within a grouping block back into individual blocks within the Editor"
 msgid "Ungroup"
 msgstr ""
 
 #. translators: %s: Name of the block.
-#: wp-includes/js/dist/block-editor.js:35516
+#: wp-includes/js/dist/block-editor.js:56342
 #, js-format
 msgid "Lock %s"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35538
+#: wp-includes/js/dist/block-editor.js:56364
 msgid "Select the features you want to lock"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35549
+#: wp-includes/js/dist/block-editor.js:56375
 msgid "Lock all"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35569
+#: wp-includes/js/dist/block-editor.js:56395
 msgid "Lock editing"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35589
+#: wp-includes/js/dist/block-editor.js:56415
 msgid "Lock movement"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35609
+#: wp-includes/js/dist/block-editor.js:56435
 msgid "Lock removal"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35635
+#: wp-includes/js/dist/block-editor.js:56461
 msgid "Apply to all blocks inside"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35690
-#: wp-includes/js/dist/block-editor.js:35726
+#: wp-includes/js/dist/block-editor.js:56516
+#: wp-includes/js/dist/block-editor.js:56552
 msgid "Unlock"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35690
-#: wp-includes/js/dist/block-editor.js:35726
+#: wp-includes/js/dist/block-editor.js:56516
+#: wp-includes/js/dist/block-editor.js:56552
 msgid "Lock"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35728
+#: wp-includes/js/dist/block-editor.js:56554
 msgid "Locked"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35771
+#: wp-includes/js/dist/block-editor.js:56597
 msgid "Edit as HTML"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35771
-#: wp-includes/js/dist/block-editor.js:36402
+#: wp-includes/js/dist/block-editor.js:56597
+#: wp-includes/js/dist/block-editor.js:57270
 msgid "Edit visually"
 msgstr ""
 
 #. translators: %s: new name/label for the block
-#: wp-includes/js/dist/block-editor.js:35832
+#: wp-includes/js/dist/block-editor.js:56658
 #, js-format
 msgid "Block name reset to: \"%s\"."
 msgstr ""
 
 #. translators: %s: new name/label for the block
-#: wp-includes/js/dist/block-editor.js:35836
+#: wp-includes/js/dist/block-editor.js:56662
 #, js-format
 msgid "Block name changed to: \"%s\"."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35851
-#: wp-includes/js/dist/block-editor.js:35930
+#: wp-includes/js/dist/block-editor.js:56677
+#: wp-includes/js/dist/block-editor.js:56755
 msgid "Rename"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35872
+#: wp-includes/js/dist/block-editor.js:56697
 msgid "Name"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35873
+#: wp-includes/js/dist/block-editor.js:56698
 msgid "This block allows overrides. Changing the name can cause problems with content entered into instances of this pattern."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:35899
+#: wp-includes/js/dist/block-editor.js:56724
 msgid "Save"
 msgstr ""
 
 #. translators: %s: Name of the block's parent.
-#: wp-includes/js/dist/block-editor.js:36081
+#: wp-includes/js/dist/block-editor.js:56906
 #, js-format
 msgid "Select parent block (%s)"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:36123
+#: wp-includes/js/dist/block-editor.js:56948
 msgid "Copy"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:36277
+#: wp-includes/js/dist/block-editor.js:57145
 msgid "Cut"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:36292
-#: wp-includes/js/dist/block-editor.js:40632
+#: wp-includes/js/dist/block-editor.js:57160
+#: wp-includes/js/dist/block-editor.js:59851
 msgid "Duplicate"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:36304
-#: wp-includes/js/dist/block-editor.js:40641
+#: wp-includes/js/dist/block-editor.js:57172
+#: wp-includes/js/dist/block-editor.js:59860
 msgid "Add before"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:36315
-#: wp-includes/js/dist/block-editor.js:40650
+#: wp-includes/js/dist/block-editor.js:57183
+#: wp-includes/js/dist/block-editor.js:59869
 msgid "Add after"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:36326
+#: wp-includes/js/dist/block-editor.js:57194
 msgid "Copy styles"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:36330
+#: wp-includes/js/dist/block-editor.js:57198
 msgid "Paste styles"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:36355
-#: wp-includes/js/dist/block-editor.js:40678
-#: wp-includes/js/dist/block-editor.js:67165
+#: wp-includes/js/dist/block-editor.js:57223
+#: wp-includes/js/dist/block-editor.js:59897
+#: wp-includes/js/dist/block-editor.js:89486
 msgid "Delete"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:36672
+#: wp-includes/js/dist/block-editor.js:57540
 msgid "Change design"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:36738
+#: wp-includes/js/dist/block-editor.js:57606
 msgctxt "block style"
 msgid "Default"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:38748
+#: wp-includes/js/dist/block-editor.js:57747
 msgid "Shuffle styles"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:38841
-#: wp-includes/js/dist/block-editor.js:54110
+#. translators: Button label to leave pattern editing mode.
+#: wp-includes/js/dist/block-editor.js:57842
+#: wp-includes/js/dist/block-editor.js:73350
 msgid "Exit pattern"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:38841
-#: wp-includes/js/dist/block-editor.js:54110
+#. translators: Button label to enter pattern editing mode.
+#: wp-includes/js/dist/block-editor.js:57845
+#: wp-includes/js/dist/block-editor.js:73353
 msgid "Edit pattern"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:38881
-msgid "Preview"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:39039
+#: wp-includes/js/dist/block-editor.js:58046
 msgid "Transform to"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:39161
-#: wp-includes/js/dist/block-editor.js:43462
-#: wp-includes/js/dist/block-editor.js:54233
+#: wp-includes/js/dist/block-editor.js:58208
+#: wp-includes/js/dist/block-editor.js:62726
+#: wp-includes/js/dist/block-editor.js:73485
 msgid "Styles"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:39327
-#: wp-includes/js/dist/block-editor.js:43824
+#: wp-includes/js/dist/block-editor.js:58385
+#: wp-includes/js/dist/block-editor.js:63080
 msgid "Patterns list"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:39459
+#: wp-includes/js/dist/block-editor.js:58517
 msgid "No transforms."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:39461
+#: wp-includes/js/dist/block-editor.js:58519
 msgctxt "block toolbar button label and description"
 msgid "This block is connected."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:39464
+#: wp-includes/js/dist/block-editor.js:58522
 msgctxt "block toolbar button label and description"
 msgid "These blocks are connected."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:39509
+#: wp-includes/js/dist/block-editor.js:58567
 msgid "Change block type or style"
 msgstr ""
 
 #. translators: %d: number of blocks.
-#: wp-includes/js/dist/block-editor.js:39511
+#: wp-includes/js/dist/block-editor.js:58569
 #, js-format
 msgid "Change type of %d block"
 msgid_plural "Change type of %d blocks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: wp-includes/js/dist/block-editor.js:39568
+#: wp-includes/js/dist/block-editor.js:58626
 msgid "Change block style"
 msgstr ""
 
 #. translators: 1: The block type's name. 2: The block's user-provided name (the same as the override name).
-#: wp-includes/js/dist/block-editor.js:39604
+#: wp-includes/js/dist/block-editor.js:58662
 #, js-format
 msgid "This %1$s is editable using the \"%2$s\" override."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:39609
+#: wp-includes/js/dist/block-editor.js:58667
 msgid "These blocks are editable using overrides."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:39744
+#: wp-includes/js/dist/block-editor.js:58806
 msgid "Multiple blocks selected"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:39922
+#: wp-includes/js/dist/block-editor.js:58991
 msgid "Block tools"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:40087
+#: wp-includes/js/dist/block-editor.js:59167
 msgctxt "Generic label for pattern inserter button"
 msgid "Add pattern"
 msgstr ""
 
 #. translators: %d: the name of the block that has been moved
-#: wp-includes/js/dist/block-editor.js:40288
+#: wp-includes/js/dist/block-editor.js:59370
 #, js-format
 msgid "%d block moved."
 msgid_plural "%d blocks moved."
 msgstr[0] ""
 msgstr[1] ""
 
-#: wp-includes/js/dist/block-editor.js:40356
-#: wp-includes/js/dist/block-editor.js:41712
+#: wp-includes/js/dist/block-editor.js:59435
+#: wp-includes/js/dist/block-editor.js:60966
 msgid "Selected blocks are grouped."
 msgstr ""
 
 #. translators: %s: Block or block variation name.
-#: wp-includes/js/dist/block-editor.js:40547
-#: wp-includes/js/dist/block-editor.js:43983
-#: wp-includes/js/dist/block-editor.js:44051
+#: wp-includes/js/dist/block-editor.js:59762
+#: wp-includes/js/dist/block-editor.js:63239
+#: wp-includes/js/dist/block-editor.js:63306
 #, js-format
 msgid "Transform to %s"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:40662
+#: wp-includes/js/dist/block-editor.js:59881
 msgid "Group"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:40670
+#: wp-includes/js/dist/block-editor.js:59889
 msgid "Ungroup"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:40864
+#: wp-includes/js/dist/block-editor.js:60088
 msgid "Open Colors Selector"
 msgstr ""
 
 #. translators: %s: name of block being inserted (i.e. Paragraph, Image, Group etc)
-#: wp-includes/js/dist/block-editor.js:40970
+#: wp-includes/js/dist/block-editor.js:60194
 #, js-format
 msgid "%s block inserted"
 msgstr ""
 
 #. translators: 1: The name of the block. 2: The numerical position of the block. 3: The level of nesting for the block.
-#: wp-includes/js/dist/block-editor.js:40982
+#: wp-includes/js/dist/block-editor.js:60206
 #, js-format
 msgid "Append to %1$s block at position %2$d, Level %3$d"
 msgstr ""
 
 #. translators: 1: The numerical position of the block. 2: The total number of blocks. 3. The level of nesting for the block.
-#: wp-includes/js/dist/block-editor.js:41390
+#: wp-includes/js/dist/block-editor.js:60622
 #, js-format
 msgid "Block %1$d of %2$d, Level %3$d."
 msgstr ""
 
 #. translators: %s: Position of selected block, e.g. "Sticky" or "Fixed".
-#: wp-includes/js/dist/block-editor.js:41398
+#: wp-includes/js/dist/block-editor.js:60630
 #, js-format
 msgid "Position: %s"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:41401
+#: wp-includes/js/dist/block-editor.js:60633
 msgid "This block is locked."
 msgstr ""
 
 #. translators: %s: block name
-#: wp-includes/js/dist/block-editor.js:42477
+#: wp-includes/js/dist/block-editor.js:61749
 #, js-format
 msgid "%s deselected."
 msgstr ""
 
 #. translators: %s: number of deselected blocks
-#: wp-includes/js/dist/block-editor.js:42484
+#: wp-includes/js/dist/block-editor.js:61756
 #, js-format
 msgid "%s blocks deselected."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:43278
-#: wp-includes/js/dist/block-editor.js:43283
+#: wp-includes/js/dist/block-editor.js:62550
+#: wp-includes/js/dist/block-editor.js:62555
 msgid "Block navigation structure"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:43340
-#: wp-includes/js/dist/block-editor.js:43372
+#: wp-includes/js/dist/block-editor.js:62612
+#: wp-includes/js/dist/block-editor.js:62644
 msgid "List view"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:43471
+#: wp-includes/js/dist/block-editor.js:62735
 msgid "Variation"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:43582
+#: wp-includes/js/dist/block-editor.js:62838
 msgid "Change level"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:43587
+#: wp-includes/js/dist/block-editor.js:62843
 msgid "Paragraph"
 msgstr ""
 
 #. translators: %d: heading level e.g: "1", "2", "3"
-#: wp-includes/js/dist/block-editor.js:43589
+#: wp-includes/js/dist/block-editor.js:62845
 #, js-format
 msgid "Heading %d"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:43609
+#: wp-includes/js/dist/block-editor.js:62865
 msgid "Choose variation"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:43610
+#: wp-includes/js/dist/block-editor.js:62866
 msgid "Select a variation to start with:"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:43631
+#: wp-includes/js/dist/block-editor.js:62887
 msgid "Block variations"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:43655
+#: wp-includes/js/dist/block-editor.js:62911
 msgid "Skip"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:43690
+#: wp-includes/js/dist/block-editor.js:62946
 msgid "Choose"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:43704
+#: wp-includes/js/dist/block-editor.js:62960
 msgid "Previous pattern"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:43715
+#: wp-includes/js/dist/block-editor.js:62971
 msgid "Next pattern"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:43738
+#: wp-includes/js/dist/block-editor.js:62994
 msgid "Carousel view"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:43748
+#: wp-includes/js/dist/block-editor.js:63004
 msgid "Grid view"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:43973
-#: wp-includes/js/dist/block-editor.js:44010
-#: wp-includes/js/dist/block-editor.js:44039
+#: wp-includes/js/dist/block-editor.js:63229
+#: wp-includes/js/dist/block-editor.js:63266
+#: wp-includes/js/dist/block-editor.js:63295
 msgid "Transform to variation"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:44139
-msgctxt "Block vertical alignment setting"
-msgid "Align top"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:44143
-msgctxt "Block vertical alignment setting"
-msgid "Align middle"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:44147
-msgctxt "Block vertical alignment setting"
-msgid "Align bottom"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:44151
-msgctxt "Block vertical alignment setting"
-msgid "Stretch to fill"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:44155
-msgctxt "Block vertical alignment setting"
-msgid "Space between"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:44178
+#: wp-includes/js/dist/block-editor.js:63433
 msgctxt "Block vertical alignment setting label"
 msgid "Change vertical alignment"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:44215
+#: wp-includes/js/dist/block-editor.js:63470
 msgid "Unlink radii"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:44215
+#: wp-includes/js/dist/block-editor.js:63470
 msgid "Link radii"
 msgstr ""
 
 #. translators: %s: A custom measurement, e.g. a number followed by a unit like 12px.
-#: wp-includes/js/dist/block-editor.js:44513
+#: wp-includes/js/dist/block-editor.js:63775
 #, js-format
 msgid "Custom (%s)"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:44665
+#: wp-includes/js/dist/block-editor.js:63928
 msgid "Use preset"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:44665
+#: wp-includes/js/dist/block-editor.js:63928
 msgid "Set custom value"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:44682
+#: wp-includes/js/dist/block-editor.js:63945
 msgid "Border radius"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:44683
+#: wp-includes/js/dist/block-editor.js:63946
 msgid "Top left"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:44684
+#: wp-includes/js/dist/block-editor.js:63947
 msgid "Top right"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:44685
+#: wp-includes/js/dist/block-editor.js:63948
 msgid "Bottom left"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:44686
+#: wp-includes/js/dist/block-editor.js:63949
 msgid "Bottom right"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:44705
-#: wp-includes/js/dist/block-editor.js:45811
-#: wp-includes/js/dist/block-editor.js:45866
-#: wp-includes/js/dist/block-editor.js:46365
-#: wp-includes/js/dist/block-editor.js:53608
+#: wp-includes/js/dist/block-editor.js:63968
+#: wp-includes/js/dist/block-editor.js:65065
+#: wp-includes/js/dist/block-editor.js:65119
+#: wp-includes/js/dist/block-editor.js:65619
+#: wp-includes/js/dist/block-editor.js:72890
 msgid "None"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:44794
-#: wp-includes/js/dist/block-editor.js:56988
+#: wp-includes/js/dist/block-editor.js:64057
+#: wp-includes/js/dist/block-editor.js:77681
 msgid "Radius"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:44984
-#: wp-includes/js/dist/block-editor.js:57484
-#: wp-includes/js/dist/block-editor.js:59460
-#: wp-includes/js/dist/block-editor.js:59493
-#: wp-includes/js/dist/block-editor.js:59916
+#: wp-includes/js/dist/block-editor.js:64263
+#: wp-includes/js/dist/block-editor.js:75496
+#: wp-includes/js/dist/block-editor.js:75508
+#: wp-includes/js/dist/block-editor.js:78933
+#: wp-includes/js/dist/block-editor.js:78945
+#: wp-includes/js/dist/block-editor.js:81524
+#: wp-includes/js/dist/block-editor.js:82059
+#: wp-includes/js/dist/block-editor.js:82125
 msgid "Color"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:44985
-#: wp-includes/js/dist/block-editor.js:57491
-#: wp-includes/js/dist/block-editor.js:57615
+#: wp-includes/js/dist/block-editor.js:64264
+#: wp-includes/js/dist/block-editor.js:74829
+#: wp-includes/js/dist/block-editor.js:78974
+#: wp-includes/js/dist/block-editor.js:78985
+#: wp-includes/js/dist/block-editor.js:79011
+#: wp-includes/js/dist/block-editor.js:79024
 msgid "Gradient"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45089
+#: wp-includes/js/dist/block-editor.js:64369
 msgid "text color"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45093
+#: wp-includes/js/dist/block-editor.js:64373
 msgid "link color"
 msgstr ""
 
 #. translators: %s is a type of text color, e.g., "text color" or "link color".
-#: wp-includes/js/dist/block-editor.js:45121
+#: wp-includes/js/dist/block-editor.js:64406
 #, js-format
 msgid "This color combination may be hard for people to read. Try using a darker background color and/or a brighter %s."
 msgstr ""
 
 #. translators: %s is a type of text color, e.g., "text color" or "link color".
-#: wp-includes/js/dist/block-editor.js:45127
+#: wp-includes/js/dist/block-editor.js:64412
 #, js-format
 msgid "This color combination may be hard for people to read. Try using a brighter background color and/or a darker %s."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45132
+#: wp-includes/js/dist/block-editor.js:64417
 msgid "This color combination may be hard for people to read."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45138
-#: wp-includes/js/dist/block-editor.js:45139
+#: wp-includes/js/dist/block-editor.js:64423
+#: wp-includes/js/dist/block-editor.js:64424
 msgid "Transparent text may be hard for people to read."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45184
+#: wp-includes/js/dist/block-editor.js:64476
 msgid "Date format"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45188
+#: wp-includes/js/dist/block-editor.js:64480
 msgid "Default format"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45189
+#: wp-includes/js/dist/block-editor.js:64481
 msgid "Example:"
 msgstr ""
 
 #. translators: See https://www.php.net/manual/datetime.format.php
-#: wp-includes/js/dist/block-editor.js:45208
+#: wp-includes/js/dist/block-editor.js:64500
 msgctxt "short date format"
 msgid "n/j/Y"
 msgstr ""
 
 #. translators: See https://www.php.net/manual/datetime.format.php
-#: wp-includes/js/dist/block-editor.js:45210
+#: wp-includes/js/dist/block-editor.js:64502
 msgctxt "short date format with time"
 msgid "n/j/Y g:i A"
 msgstr ""
 
 #. translators: See https://www.php.net/manual/datetime.format.php
-#: wp-includes/js/dist/block-editor.js:45212
+#: wp-includes/js/dist/block-editor.js:64504
 msgctxt "medium date format"
 msgid "M j, Y"
 msgstr ""
 
 #. translators: See https://www.php.net/manual/datetime.format.php
-#: wp-includes/js/dist/block-editor.js:45214
+#: wp-includes/js/dist/block-editor.js:64506
 msgctxt "medium date format with time"
 msgid "M j, Y g:i A"
 msgstr ""
 
 #. translators: See https://www.php.net/manual/datetime.format.php
-#: wp-includes/js/dist/block-editor.js:45216
+#: wp-includes/js/dist/block-editor.js:64508
 msgctxt "long date format"
 msgid "F j, Y"
 msgstr ""
 
 #. translators: See https://www.php.net/manual/datetime.format.php
-#: wp-includes/js/dist/block-editor.js:45218
+#: wp-includes/js/dist/block-editor.js:64510
 msgctxt "short date format without the year"
 msgid "M j"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45237
+#: wp-includes/js/dist/block-editor.js:64529
 msgid "Enter your own date format"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45247
+#: wp-includes/js/dist/block-editor.js:64538
 msgid "Choose a format"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45266
+#: wp-includes/js/dist/block-editor.js:64556
 msgid "Custom format"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45268
+#: wp-includes/js/dist/block-editor.js:64558
 msgid "Enter a date or time format string."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45299
+#: wp-includes/js/dist/block-editor.js:64589
 msgid "Apply duotone filter"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45307
-#: wp-includes/js/dist/block-editor.js:45329
-#: wp-includes/js/dist/block-editor.js:57713
-#: wp-includes/js/dist/block-editor.js:57746
-#: wp-includes/js/dist/block-editor.js:57809
-#: wp-includes/js/dist/block-editor.js:57820
+#: wp-includes/js/dist/block-editor.js:64597
+#: wp-includes/js/dist/block-editor.js:64619
+#: wp-includes/js/dist/block-editor.js:77789
+#: wp-includes/js/dist/block-editor.js:77826
+#: wp-includes/js/dist/block-editor.js:77918
+#: wp-includes/js/dist/block-editor.js:77934
 msgid "Duotone"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45330
-#: wp-includes/js/dist/block-editor.js:57821
+#: wp-includes/js/dist/block-editor.js:64620
+#: wp-includes/js/dist/block-editor.js:77935
 msgid "Create a two-tone color effect without losing your original image."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45373
-#: wp-includes/js/dist/block-editor.js:45441
+#: wp-includes/js/dist/block-editor.js:64662
+#: wp-includes/js/dist/block-editor.js:64730
 msgctxt "font style"
 msgid "Regular"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45376
-#: wp-includes/js/dist/block-editor.js:45445
-#: wp-includes/js/dist/block-editor.js:45545
+#: wp-includes/js/dist/block-editor.js:64665
+#: wp-includes/js/dist/block-editor.js:64734
+#: wp-includes/js/dist/block-editor.js:64830
 msgctxt "font style"
 msgid "Italic"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45379
+#: wp-includes/js/dist/block-editor.js:64668
 msgctxt "font style"
 msgid "Oblique"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45401
-#: wp-includes/js/dist/block-editor.js:45463
+#: wp-includes/js/dist/block-editor.js:64690
+#: wp-includes/js/dist/block-editor.js:64752
 msgctxt "font weight"
 msgid "Regular"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45405
-#: wp-includes/js/dist/block-editor.js:45475
-#: wp-includes/js/dist/block-editor.js:45539
+#: wp-includes/js/dist/block-editor.js:64694
+#: wp-includes/js/dist/block-editor.js:64764
+#: wp-includes/js/dist/block-editor.js:64824
 msgctxt "font weight"
 msgid "Bold"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45408
-#: wp-includes/js/dist/block-editor.js:45451
+#: wp-includes/js/dist/block-editor.js:64697
+#: wp-includes/js/dist/block-editor.js:64740
 msgctxt "font weight"
 msgid "Thin"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45411
-#: wp-includes/js/dist/block-editor.js:45455
+#: wp-includes/js/dist/block-editor.js:64700
+#: wp-includes/js/dist/block-editor.js:64744
 msgctxt "font weight"
 msgid "Extra Light"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45414
-#: wp-includes/js/dist/block-editor.js:45459
+#: wp-includes/js/dist/block-editor.js:64703
+#: wp-includes/js/dist/block-editor.js:64748
 msgctxt "font weight"
 msgid "Light"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45417
-#: wp-includes/js/dist/block-editor.js:45467
+#: wp-includes/js/dist/block-editor.js:64706
+#: wp-includes/js/dist/block-editor.js:64756
 msgctxt "font weight"
 msgid "Medium"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45420
-#: wp-includes/js/dist/block-editor.js:45471
+#: wp-includes/js/dist/block-editor.js:64709
+#: wp-includes/js/dist/block-editor.js:64760
 msgctxt "font weight"
 msgid "Semi Bold"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45423
-#: wp-includes/js/dist/block-editor.js:45479
+#: wp-includes/js/dist/block-editor.js:64712
+#: wp-includes/js/dist/block-editor.js:64768
 msgctxt "font weight"
 msgid "Extra Bold"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45426
-#: wp-includes/js/dist/block-editor.js:45483
+#: wp-includes/js/dist/block-editor.js:64715
+#: wp-includes/js/dist/block-editor.js:64772
 msgctxt "font weight"
 msgid "Black"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45429
-#: wp-includes/js/dist/block-editor.js:45487
+#: wp-includes/js/dist/block-editor.js:64718
+#: wp-includes/js/dist/block-editor.js:64776
 msgctxt "font weight"
 msgid "Extra Black"
 msgstr ""
 
 #. translators: 1: Font weight name. 2: Font style name.
-#: wp-includes/js/dist/block-editor.js:45559
+#: wp-includes/js/dist/block-editor.js:64844
 #, js-format
 msgctxt "font"
 msgid "%1$s %2$s"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45586
-#: wp-includes/js/dist/block-editor.js:54910
+#: wp-includes/js/dist/block-editor.js:64871
+#: wp-includes/js/dist/block-editor.js:74997
 msgid "Font weight"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45589
-#: wp-includes/js/dist/block-editor.js:54913
+#: wp-includes/js/dist/block-editor.js:64874
+#: wp-includes/js/dist/block-editor.js:75000
 msgid "Font style"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45591
-#: wp-includes/js/dist/block-editor.js:54915
+#: wp-includes/js/dist/block-editor.js:64876
+#: wp-includes/js/dist/block-editor.js:75002
 msgid "Appearance"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45657
+#: wp-includes/js/dist/block-editor.js:64946
 msgid "No selected font appearance"
 msgstr ""
 
 #. translators: %s: Currently selected font weight.
-#: wp-includes/js/dist/block-editor.js:45662
+#: wp-includes/js/dist/block-editor.js:64951
 #, js-format
 msgid "Currently selected font weight: %s"
 msgstr ""
 
 #. translators: %s: Currently selected font style.
-#: wp-includes/js/dist/block-editor.js:45669
+#: wp-includes/js/dist/block-editor.js:64958
 #, js-format
 msgid "Currently selected font style: %s"
 msgstr ""
 
 #. translators: %s: Currently selected font appearance.
-#: wp-includes/js/dist/block-editor.js:45675
+#: wp-includes/js/dist/block-editor.js:64964
 #, js-format
 msgid "Currently selected font appearance: %s"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45753
-#: wp-includes/js/dist/block-editor.js:55247
+#: wp-includes/js/dist/block-editor.js:65021
+#: wp-includes/js/dist/block-editor.js:75537
 msgid "Font"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45796
-#: wp-includes/js/dist/block-editor.js:55334
+#: wp-includes/js/dist/block-editor.js:65050
+#: wp-includes/js/dist/block-editor.js:75642
 msgid "Letter spacing"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45816
+#: wp-includes/js/dist/block-editor.js:65070
 msgid "Underline"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45821
+#: wp-includes/js/dist/block-editor.js:65075
 msgid "Strikethrough"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45836
-#: wp-includes/js/dist/block-editor.js:55410
+#: wp-includes/js/dist/block-editor.js:65089
+#: wp-includes/js/dist/block-editor.js:75732
 msgid "Decoration"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45871
+#: wp-includes/js/dist/block-editor.js:65124
 msgid "Uppercase"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45876
+#: wp-includes/js/dist/block-editor.js:65129
 msgid "Lowercase"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45881
+#: wp-includes/js/dist/block-editor.js:65134
 msgid "Capitalize"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:45892
-#: wp-includes/js/dist/block-editor.js:55448
+#: wp-includes/js/dist/block-editor.js:65144
+#: wp-includes/js/dist/block-editor.js:75778
 msgid "Letter case"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:46045
-#: wp-includes/js/dist/block-editor.js:50477
-#: wp-includes/js/dist/block-editor.js:57190
-#: wp-includes/js/dist/block-editor.js:57739
-#: wp-includes/js/dist/block-editor.js:58110
+#: wp-includes/js/dist/block-editor.js:65299
+#: wp-includes/js/dist/block-editor.js:69736
+#: wp-includes/js/dist/block-editor.js:74364
+#: wp-includes/js/dist/block-editor.js:77840
+#: wp-includes/js/dist/block-editor.js:78246
+#: wp-includes/js/dist/block-editor.js:84634
 msgid "Reset"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:46170
-#: wp-includes/js/dist/block-editor.js:46209
-#: wp-includes/js/dist/block-editor.js:54553
-#: wp-includes/js/dist/block-editor.js:54595
+#: wp-includes/js/dist/block-editor.js:65424
+#: wp-includes/js/dist/block-editor.js:65463
+#: wp-includes/js/dist/block-editor.js:73812
+#: wp-includes/js/dist/block-editor.js:73854
 msgctxt "Indicates this palette comes from the theme."
 msgid "Theme"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:46180
-#: wp-includes/js/dist/block-editor.js:46219
-#: wp-includes/js/dist/block-editor.js:54562
-#: wp-includes/js/dist/block-editor.js:54604
+#: wp-includes/js/dist/block-editor.js:65434
+#: wp-includes/js/dist/block-editor.js:65473
+#: wp-includes/js/dist/block-editor.js:73821
+#: wp-includes/js/dist/block-editor.js:73863
 msgctxt "Indicates this palette comes from Retraceur."
 msgid "Default"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:46190
-#: wp-includes/js/dist/block-editor.js:46229
-#: wp-includes/js/dist/block-editor.js:54571
-#: wp-includes/js/dist/block-editor.js:54613
+#: wp-includes/js/dist/block-editor.js:65444
+#: wp-includes/js/dist/block-editor.js:65483
+#: wp-includes/js/dist/block-editor.js:73830
+#: wp-includes/js/dist/block-editor.js:73872
 msgctxt "Indicates this palette is created by the contributor."
 msgid "Custom"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:46374
+#: wp-includes/js/dist/block-editor.js:65628
 msgid "Dimension"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:46493
-#: wp-includes/js/dist/block-editor.js:48557
-#: wp-includes/js/dist/block-editor.js:55585
-#: wp-includes/js/dist/block-editor.js:55697
-#: wp-includes/js/dist/block-editor.js:56532
-#: wp-includes/js/dist/block-editor.js:56539
-#: wp-includes/js/dist/block-editor.js:67310
-#: wp-includes/js/dist/block-editor.js:67318
+#: wp-includes/js/dist/block-editor.js:65758
+#: wp-includes/js/dist/block-editor.js:67822
+#: wp-includes/js/dist/block-editor.js:75945
+#: wp-includes/js/dist/block-editor.js:76063
+#: wp-includes/js/dist/block-editor.js:77096
+#: wp-includes/js/dist/block-editor.js:77103
+#: wp-includes/js/dist/block-editor.js:89629
+#: wp-includes/js/dist/block-editor.js:89637
 msgid "Height"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:47855
+#: wp-includes/js/dist/block-editor.js:67119
 msgid "Image cropped."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:47856
+#: wp-includes/js/dist/block-editor.js:67120
 msgid "Image rotated."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:47857
+#: wp-includes/js/dist/block-editor.js:67121
 msgid "Image cropped and rotated."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:47883
+#: wp-includes/js/dist/block-editor.js:67147
 msgid "Sorry, you are not allowed to edit images on this site."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:47936
+#: wp-includes/js/dist/block-editor.js:67200
 msgid "Undo"
 msgstr ""
 
 #. translators: %s: Error message.
-#: wp-includes/js/dist/block-editor.js:47951
+#: wp-includes/js/dist/block-editor.js:67215
 #, js-format
 msgid "Could not edit image. %s"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48201
+#: wp-includes/js/dist/block-editor.js:67465
 msgid "Aspect Ratio"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48218
+#: wp-includes/js/dist/block-editor.js:67482
 msgid "Original"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48228
+#: wp-includes/js/dist/block-editor.js:67492
 msgid "Theme"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48241
+#: wp-includes/js/dist/block-editor.js:67505
 msgid "Landscape"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48254
+#: wp-includes/js/dist/block-editor.js:67518
 msgid "Portrait"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48329
-#: wp-includes/js/dist/block-editor.js:48339
+#: wp-includes/js/dist/block-editor.js:67593
+#: wp-includes/js/dist/block-editor.js:67602
 msgid "Zoom"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48360
+#: wp-includes/js/dist/block-editor.js:67623
 msgid "Rotate"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48534
-#: wp-includes/js/dist/block-editor.js:67490
-#: wp-includes/js/dist/block-editor.js:67498
+#: wp-includes/js/dist/block-editor.js:67801
+#: wp-includes/js/dist/block-editor.js:89807
+#: wp-includes/js/dist/block-editor.js:89815
 msgid "Resolution"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48547
-#: wp-includes/js/dist/block-editor.js:55585
-#: wp-includes/js/dist/block-editor.js:55697
-#: wp-includes/js/dist/block-editor.js:56550
-#: wp-includes/js/dist/block-editor.js:56557
-#: wp-includes/js/dist/block-editor.js:67286
-#: wp-includes/js/dist/block-editor.js:67294
+#: wp-includes/js/dist/block-editor.js:67813
+#: wp-includes/js/dist/block-editor.js:75945
+#: wp-includes/js/dist/block-editor.js:76063
+#: wp-includes/js/dist/block-editor.js:77120
+#: wp-includes/js/dist/block-editor.js:77127
+#: wp-includes/js/dist/block-editor.js:89606
+#: wp-includes/js/dist/block-editor.js:89614
 msgid "Width"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48568
+#: wp-includes/js/dist/block-editor.js:67832
 msgid "Image size presets"
 msgstr ""
 
 #. translators: %d: Percentage value.
-#: wp-includes/js/dist/block-editor.js:48581
+#: wp-includes/js/dist/block-editor.js:67844
 #, js-format
 msgid "%d%%"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48665
+#: wp-includes/js/dist/block-editor.js:67928
 msgid "Change items justification"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48719
+#: wp-includes/js/dist/block-editor.js:67982
 msgctxt "Additional link settings"
 msgid "Advanced"
 msgstr ""
 
 #. translators: %s: search term.
-#: wp-includes/js/dist/block-editor.js:48776
+#: wp-includes/js/dist/block-editor.js:68039
 #, js-format
 msgid "Create: <mark>%s</mark>"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48807
+#: wp-includes/js/dist/block-editor.js:68070
 msgid "Post"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48811
+#: wp-includes/js/dist/block-editor.js:68074
 msgid "Page"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48815
+#: wp-includes/js/dist/block-editor.js:68078
 msgid "Tag"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48819
+#: wp-includes/js/dist/block-editor.js:68082
 msgid "Category"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48823
+#: wp-includes/js/dist/block-editor.js:68086
 msgid "Attachment"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48891
+#: wp-includes/js/dist/block-editor.js:68154
 msgid "Press ENTER to add this link"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48914
+#: wp-includes/js/dist/block-editor.js:68177
 msgid "Front page"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48917
+#: wp-includes/js/dist/block-editor.js:68180
 msgid "Blog home"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48948
-#: wp-includes/js/dist/block-editor.js:53420
+#: wp-includes/js/dist/block-editor.js:68211
+#: wp-includes/js/dist/block-editor.js:72704
 msgid "Open in new tab"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:48976
+#: wp-includes/js/dist/block-editor.js:68239
 msgid "Suggestions"
 msgstr ""
 
 #. translators: %s: search term.
-#: wp-includes/js/dist/block-editor.js:48978
+#: wp-includes/js/dist/block-editor.js:68241
 #, js-format
 msgid "Search results for \"%s\""
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:49219
+#: wp-includes/js/dist/block-editor.js:68482
 msgid "Search or type URL"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:49220
-#: wp-includes/js/dist/block-editor.js:53521
-#: wp-includes/js/dist/block-editor.js:57501
-#: wp-includes/js/dist/block-editor.js:62422
+#: wp-includes/js/dist/block-editor.js:68483
+#: wp-includes/js/dist/block-editor.js:72803
+#: wp-includes/js/dist/block-editor.js:74661
+#: wp-includes/js/dist/block-editor.js:84735
 msgid "Link"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:49378
+#: wp-includes/js/dist/block-editor.js:68643
 msgid "Link copied to clipboard."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:49387
+#: wp-includes/js/dist/block-editor.js:68652
 msgid "Manage link"
 msgstr ""
 
 #. translators: Accessibility text for the link preview when editing a link.
-#: wp-includes/js/dist/block-editor.js:49404
+#: wp-includes/js/dist/block-editor.js:68669
 msgid "Link information"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:49463
+#: wp-includes/js/dist/block-editor.js:68728
 msgid "Link is empty"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:49473
-#: wp-includes/js/dist/block-editor.js:53214
+#: wp-includes/js/dist/block-editor.js:68738
+#: wp-includes/js/dist/block-editor.js:72498
 msgid "Edit link"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:49483
-#: wp-includes/js/dist/block-editor.js:53504
+#: wp-includes/js/dist/block-editor.js:68748
+#: wp-includes/js/dist/block-editor.js:72786
 msgid "Remove link"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:49493
+#: wp-includes/js/dist/block-editor.js:68758
 msgid "Copy link"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:49555
+#: wp-includes/js/dist/block-editor.js:68820
 msgid "Currently selected link settings"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:49583
+#: wp-includes/js/dist/block-editor.js:68848
 msgid "An unknown error occurred during creation. Please try again."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:49787
+#: wp-includes/js/dist/block-editor.js:69053
 msgid "Please enter a valid URL."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:49947
+#: wp-includes/js/dist/block-editor.js:69213
 msgid "Creating"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:49965
-#: wp-includes/js/dist/block-editor.js:57459
-#: wp-includes/js/dist/block-editor.js:57467
-#: wp-includes/js/dist/block-editor.js:57601
+#: wp-includes/js/dist/block-editor.js:69231
+#: wp-includes/js/dist/block-editor.js:74797
 msgid "Text"
 msgstr ""
 
 #. translators: %s: entity type (e.g., page, post)
-#: wp-includes/js/dist/block-editor.js:50013
+#: wp-includes/js/dist/block-editor.js:69278
 #, js-format
 msgid "Synced with the selected %s."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:50112
+#: wp-includes/js/dist/block-editor.js:69377
 msgid "Unsync and edit"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:50124
-#: wp-includes/js/dist/block-editor.js:53246
+#: wp-includes/js/dist/block-editor.js:69389
+#: wp-includes/js/dist/block-editor.js:72530
 msgid "Submit"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:50225
-#: wp-includes/js/dist/block-editor.js:55314
+#: wp-includes/js/dist/block-editor.js:69485
+#: wp-includes/js/dist/block-editor.js:75614
 msgid "Line height"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:50298
+#: wp-includes/js/dist/block-editor.js:69557
 msgid "Replace"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:50347
+#: wp-includes/js/dist/block-editor.js:69606
 msgid "The media file has been replaced"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:50453
-#: wp-includes/js/dist/block-editor.js:51556
-#: wp-includes/js/dist/block-editor.js:51586
+#: wp-includes/js/dist/block-editor.js:69712
+#: wp-includes/js/dist/block-editor.js:70814
+#: wp-includes/js/dist/block-editor.js:70844
 msgctxt "verb"
 msgid "Upload"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:50466
-#: wp-includes/js/dist/block-editor.js:51503
+#: wp-includes/js/dist/block-editor.js:69725
+#: wp-includes/js/dist/block-editor.js:70761
 msgid "Use featured image"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:50482
+#: wp-includes/js/dist/block-editor.js:69741
 msgid "Current media URL:"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:50492
-#: wp-includes/js/dist/block-editor.js:51174
+#: wp-includes/js/dist/block-editor.js:69751
+#: wp-includes/js/dist/block-editor.js:70432
 msgid "Paste or type URL"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:50576
+#: wp-includes/js/dist/block-editor.js:69835
 msgid "Edit"
 msgstr ""
 
 #. translators: %d: number of results.
-#: wp-includes/js/dist/block-editor.js:50710
+#: wp-includes/js/dist/block-editor.js:69969
 #, js-format
 msgid "%d result found, use up and down arrow keys to navigate."
 msgid_plural "%d results found, use up and down arrow keys to navigate."
 msgstr[0] ""
 msgstr[1] ""
 
-#: wp-includes/js/dist/block-editor.js:50721
+#: wp-includes/js/dist/block-editor.js:69980
 msgid "No results."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:50807
+#: wp-includes/js/dist/block-editor.js:70066
 msgid "Link selected."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:50868
+#: wp-includes/js/dist/block-editor.js:70127
 msgid "Paste URL or type to search"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:50912
-#: wp-includes/js/dist/block-editor.js:51171
+#: wp-includes/js/dist/block-editor.js:70171
+#: wp-includes/js/dist/block-editor.js:70429
 msgid "URL"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:51119
+#: wp-includes/js/dist/block-editor.js:70378
 msgid "Edit URL"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:51134
+#: wp-includes/js/dist/block-editor.js:70393
 msgid "Link settings"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:51218
+#: wp-includes/js/dist/block-editor.js:70476
 msgid "Insert from URL"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:51382
+#: wp-includes/js/dist/block-editor.js:70640
 msgid "To edit this block, you need permission to upload media."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:51394
+#: wp-includes/js/dist/block-editor.js:70652
 msgid "Drag and drop an image or video, upload, or choose from your library."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:51398
+#: wp-includes/js/dist/block-editor.js:70656
 msgid "Drag and drop an audio file, upload, or choose from your library."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:51402
+#: wp-includes/js/dist/block-editor.js:70660
 msgid "Drag and drop an image, upload, or choose from your library."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:51406
+#: wp-includes/js/dist/block-editor.js:70664
 msgid "Drag and drop a video, upload, or choose from your library."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:51414
+#: wp-includes/js/dist/block-editor.js:70672
 msgid "Audio"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:51416
-#: wp-includes/js/dist/block-editor.js:58079
-#: wp-includes/js/dist/block-editor.js:58226
-#: wp-includes/js/dist/block-editor.js:58618
+#: wp-includes/js/dist/block-editor.js:70674
+#: wp-includes/js/dist/block-editor.js:78203
+#: wp-includes/js/dist/block-editor.js:78362
+#: wp-includes/js/dist/block-editor.js:78912
+#: wp-includes/js/dist/block-editor.js:84516
 msgid "Image"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:51418
+#: wp-includes/js/dist/block-editor.js:70676
+#: wp-includes/js/dist/block-editor.js:84518
 msgid "Video"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:51517
+#: wp-includes/js/dist/block-editor.js:70775
 msgid "Media Library"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:51692
+#: wp-includes/js/dist/block-editor.js:70950
 msgid "More"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:51699
+#: wp-includes/js/dist/block-editor.js:70957
 msgid "Displays more block tools"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:51730
+#: wp-includes/js/dist/block-editor.js:70988
 msgid "Format tools"
 msgstr ""
 
 #. translators: %s: connected field label or source label
-#: wp-includes/js/dist/block-editor.js:52773
+#: wp-includes/js/dist/block-editor.js:71989
 #, js-format
 msgid "Add %s"
 msgstr ""
 
 #. translators: %s: source label or key
-#: wp-includes/js/dist/block-editor.js:52778
+#: wp-includes/js/dist/block-editor.js:71994
 #, js-format
 msgid "Empty %s; start writing to edit its value"
 msgstr ""
 
 #. translators: 1: property name. 2: viewport name.
-#: wp-includes/js/dist/block-editor.js:53073
+#: wp-includes/js/dist/block-editor.js:72350
 #, js-format
 msgctxt "Text labelling a interface as controlling a given layout property (eg: margin) for a given screen size."
 msgid "Controls the %1$s property for %2$s viewports."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:53099
+#: wp-includes/js/dist/block-editor.js:72383
 msgctxt "screen sizes"
 msgid "All"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:53104
+#: wp-includes/js/dist/block-editor.js:72388
 msgid "Small screens"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:53108
+#: wp-includes/js/dist/block-editor.js:72392
 msgid "Medium screens"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:53112
+#: wp-includes/js/dist/block-editor.js:72396
 msgid "Large screens"
 msgstr ""
 
 #. translators: %s: Property value for the control (eg: margin, padding, etc.).
-#: wp-includes/js/dist/block-editor.js:53121
+#: wp-includes/js/dist/block-editor.js:72405
 #, js-format
 msgid "Use the same %s on all screen sizes."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:53124
+#: wp-includes/js/dist/block-editor.js:72408
 msgid "Choose whether to use the same value for all screen sizes or a unique value for each screen size."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:53214
+#: wp-includes/js/dist/block-editor.js:72498
 msgid "Insert link"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:53232
-#: wp-includes/js/dist/block-editor.js:60524
+#: wp-includes/js/dist/block-editor.js:72516
+#: wp-includes/js/dist/block-editor.js:82825
 msgid "Close"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:53376
+#: wp-includes/js/dist/block-editor.js:72660
 msgid "Link to image file"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:53384
+#: wp-includes/js/dist/block-editor.js:72668
 msgid "Link to attachment page"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:53429
+#: wp-includes/js/dist/block-editor.js:72712
 msgid "Link relation"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:53433
+#: wp-includes/js/dist/block-editor.js:72716
 msgid "The <a>Link Relation</a> attribute defines the relationship between a linked resource and the current document."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:53446
+#: wp-includes/js/dist/block-editor.js:72728
 msgid "Link CSS class"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:53463
-#: wp-includes/js/dist/block-editor.js:53569
-#: wp-includes/js/dist/block-editor.js:57881
-#: wp-includes/js/dist/block-editor.js:57888
+#: wp-includes/js/dist/block-editor.js:72745
+#: wp-includes/js/dist/block-editor.js:72851
+#: wp-includes/js/dist/block-editor.js:77995
+#: wp-includes/js/dist/block-editor.js:78002
 msgid "Enlarge on click"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:53464
+#: wp-includes/js/dist/block-editor.js:72746
 msgid "Scales the image with a lightbox effect"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:53470
+#: wp-includes/js/dist/block-editor.js:72752
 msgid "Disable enlarge on click"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:53556
+#: wp-includes/js/dist/block-editor.js:72838
 msgid "Scale the image with a lightbox effect."
 msgstr ""
 
 #. translators: 1: The side of the block being modified (top, bottom, left etc.). 2. Type of spacing being modified (padding, margin, etc).
-#: wp-includes/js/dist/block-editor.js:53696
-#: wp-includes/js/dist/block-editor.js:53950
+#: wp-includes/js/dist/block-editor.js:72978
+#: wp-includes/js/dist/block-editor.js:73232
 #, js-format
 msgctxt "spacing"
 msgid "%1$s %2$s"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:53880
+#: wp-includes/js/dist/block-editor.js:73162
 msgid "Unlink sides"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:53880
+#: wp-includes/js/dist/block-editor.js:73162
 msgid "Link sides"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:54086
+#: wp-includes/js/dist/block-editor.js:73321
 msgid "Edit original"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:54184
+#: wp-includes/js/dist/block-editor.js:73428
 msgid "Skip to the selected block"
 msgstr ""
 
 #. translators: %d: number of blocks
-#: wp-includes/js/dist/block-editor.js:54209
+#: wp-includes/js/dist/block-editor.js:73453
 #, js-format
 msgid "%d Block"
 msgid_plural "%d Blocks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: wp-includes/js/dist/block-editor.js:54227
-#: wp-includes/js/dist/block-editor.js:66732
+#: wp-includes/js/dist/block-editor.js:73479
+#: wp-includes/js/dist/block-editor.js:89053
 msgid "Settings"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:54239
-#: wp-includes/js/dist/block-editor.js:59630
-#: wp-includes/js/dist/block-editor.js:62582
+#: wp-includes/js/dist/block-editor.js:73491
+#: wp-includes/js/dist/block-editor.js:81676
+#: wp-includes/js/dist/block-editor.js:84923
 msgid "Content"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:54245
+#: wp-includes/js/dist/block-editor.js:73497
 msgid "List View"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:54271
+#: wp-includes/js/dist/block-editor.js:73523
 msgid "Advanced"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:54656
+#: wp-includes/js/dist/block-editor.js:73949
 msgid "Justify text"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:54682
-#: wp-includes/js/dist/block-editor.js:55468
+#: wp-includes/js/dist/block-editor.js:73974
+#: wp-includes/js/dist/block-editor.js:75802
 msgid "Text alignment"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:54745
-#: wp-includes/js/dist/block-editor.js:54755
-#: wp-includes/js/dist/block-editor.js:54762
-#: wp-includes/js/dist/block-editor.js:54778
-#: wp-includes/js/dist/block-editor.js:55353
+#: wp-includes/js/dist/block-editor.js:74036
+#: wp-includes/js/dist/block-editor.js:74048
+#: wp-includes/js/dist/block-editor.js:74053
+#: wp-includes/js/dist/block-editor.js:74068
+#: wp-includes/js/dist/block-editor.js:75667
 msgid "Line indent"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:54962
-#: wp-includes/js/dist/block-editor.js:59509
-#: wp-includes/js/dist/block-editor.js:59931
+#: wp-includes/js/dist/block-editor.js:74123
+msgid "Reset to inherited value"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:74388
+msgid "Low contrast"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:74491
+#: wp-includes/js/dist/block-editor.js:81485
+#: wp-includes/js/dist/block-editor.js:81562
+#: wp-includes/js/dist/block-editor.js:82084
+#: wp-includes/js/dist/block-editor.js:82162
+msgid "Elements"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:74585
+msgid "Captions"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:74590
+msgid "Button"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:74595
+msgid "Heading"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:74600
+msgid "H1"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:74605
+msgid "H2"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:74610
+msgid "H3"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:74615
+msgid "H4"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:74620
+msgid "H5"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:74625
+msgid "H6"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:74691
+msgid "Hover"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:74813
+#: wp-includes/js/dist/block-editor.js:78766
+#: wp-includes/js/dist/block-editor.js:81532
+#: wp-includes/js/dist/block-editor.js:82067
+#: wp-includes/js/dist/block-editor.js:82133
+msgid "Background"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:75049
+#: wp-includes/js/dist/block-editor.js:81517
+#: wp-includes/js/dist/block-editor.js:82052
+#: wp-includes/js/dist/block-editor.js:82118
 msgid "Typography"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55160
+#: wp-includes/js/dist/block-editor.js:75352
 msgid "Indents the first line of all paragraphs."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55160
+#: wp-includes/js/dist/block-editor.js:75352
 msgid "Indents the first line of each paragraph after the first one."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55266
-#: wp-includes/js/dist/block-editor.js:58370
+#: wp-includes/js/dist/block-editor.js:75559
+#: wp-includes/js/dist/block-editor.js:78513
 msgid "Size"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55373
+#: wp-includes/js/dist/block-editor.js:75687
 msgid "Indent all paragraphs"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55483
+#: wp-includes/js/dist/block-editor.js:75817
 msgid "Justified text can reduce readability. For better accessibility, use left-aligned text instead."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55529
+#: wp-includes/js/dist/block-editor.js:75875
+msgctxt "Block with maximum width in flex layout"
+msgid "Max"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:75875
+msgctxt "Block with maximum height in flex layout"
+msgid "Max"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:75880
 msgid "Stretch to fill available space."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55532
+#: wp-includes/js/dist/block-editor.js:75883
+msgid "Specify a maximum width."
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:75885
+msgid "Specify a maximum height."
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:75888
 msgid "Specify a fixed width."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55534
+#: wp-includes/js/dist/block-editor.js:75890
 msgid "Specify a fixed height."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55536
+#: wp-includes/js/dist/block-editor.js:75892
 msgid "Fit contents."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55642
+#: wp-includes/js/dist/block-editor.js:76001
 msgctxt "Intrinsic block width in flex layout"
 msgid "Fit"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55653
+#: wp-includes/js/dist/block-editor.js:76012
 msgctxt "Block with expanding width in flex layout"
 msgid "Grow"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55664
+#: wp-includes/js/dist/block-editor.js:76031
 msgctxt "Block with fixed width in flex layout"
 msgid "Fixed"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55738
+#: wp-includes/js/dist/block-editor.js:76107
 msgid "Grid span"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55747
+#: wp-includes/js/dist/block-editor.js:76115
 msgid "Column span"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55768
+#: wp-includes/js/dist/block-editor.js:76135
 msgid "Row span"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55796
+#: wp-includes/js/dist/block-editor.js:76163
 msgid "Grid placement"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55805
+#: wp-includes/js/dist/block-editor.js:76171
 msgid "Column"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55835
+#: wp-includes/js/dist/block-editor.js:76200
 msgid "Row"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55897
+#: wp-includes/js/dist/block-editor.js:76265
 msgctxt "Aspect ratio option for dimensions control"
 msgid "Original"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55906
+#: wp-includes/js/dist/block-editor.js:76274
 msgctxt "Aspect ratio option for dimensions control"
 msgid "Custom"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:55916
-#: wp-includes/js/dist/block-editor.js:55923
+#: wp-includes/js/dist/block-editor.js:76287
+#: wp-includes/js/dist/block-editor.js:76294
 msgid "Aspect ratio"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:56047
-#: wp-includes/js/dist/block-editor.js:59516
-#: wp-includes/js/dist/block-editor.js:59938
+#: wp-includes/js/dist/block-editor.js:76467
+#: wp-includes/js/dist/block-editor.js:81548
+#: wp-includes/js/dist/block-editor.js:82076
+#: wp-includes/js/dist/block-editor.js:82148
 msgid "Dimensions"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:56298
+#: wp-includes/js/dist/block-editor.js:76791
 msgid "Set the width of the main content area."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:56351
-#: wp-includes/js/dist/block-editor.js:56365
-#: wp-includes/js/dist/block-editor.js:56381
+#: wp-includes/js/dist/block-editor.js:76856
+#: wp-includes/js/dist/block-editor.js:76877
+#: wp-includes/js/dist/block-editor.js:76894
 msgid "Padding"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:56396
-#: wp-includes/js/dist/block-editor.js:56421
-#: wp-includes/js/dist/block-editor.js:56434
+#: wp-includes/js/dist/block-editor.js:76909
+#: wp-includes/js/dist/block-editor.js:76942
+#: wp-includes/js/dist/block-editor.js:76955
 msgid "Margin"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:56449
-#: wp-includes/js/dist/block-editor.js:56465
-#: wp-includes/js/dist/block-editor.js:56478
-#: wp-includes/js/dist/block-editor.js:56488
+#: wp-includes/js/dist/block-editor.js:76970
+#: wp-includes/js/dist/block-editor.js:76990
+#: wp-includes/js/dist/block-editor.js:77002
+#: wp-includes/js/dist/block-editor.js:77013
 msgid "Block spacing"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:56514
-#: wp-includes/js/dist/block-editor.js:56521
+#: wp-includes/js/dist/block-editor.js:77044
+#: wp-includes/js/dist/block-editor.js:77051
 msgid "Minimum height"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:56593
-#: wp-includes/js/dist/block-editor.js:56723
+#: wp-includes/js/dist/block-editor.js:77070
+#: wp-includes/js/dist/block-editor.js:77077
+msgid "Minimum width"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:77169
+#: wp-includes/js/dist/block-editor.js:77319
 msgid "Drop shadow"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:56610
+#: wp-includes/js/dist/block-editor.js:77186
 msgid "Clear"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:56621
+#: wp-includes/js/dist/block-editor.js:77197
 msgid "Drop shadows"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:56749
+#: wp-includes/js/dist/block-editor.js:77353
 msgid "Unset"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:56962
-#: wp-includes/js/dist/block-editor.js:56979
-#: wp-includes/js/dist/block-editor.js:58802
+#: wp-includes/js/dist/block-editor.js:77634
+#: wp-includes/js/dist/block-editor.js:77655
+#: wp-includes/js/dist/block-editor.js:79774
 msgid "Border"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:57007
-#: wp-includes/js/dist/block-editor.js:57013
-#: wp-includes/js/dist/block-editor.js:58800
+#: wp-includes/js/dist/block-editor.js:77705
+#: wp-includes/js/dist/block-editor.js:77712
+#: wp-includes/js/dist/block-editor.js:79772
 msgid "Shadow"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:57087
-msgid "Elements"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:57384
-msgid "Captions"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:57389
-msgid "Button"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:57394
-msgid "Heading"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:57399
-msgid "H1"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:57404
-msgid "H2"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:57409
-msgid "H3"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:57414
-msgid "H4"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:57419
-msgid "H5"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:57424
-msgid "H6"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:57476
-#: wp-includes/js/dist/block-editor.js:57608
-#: wp-includes/js/dist/block-editor.js:58596
-msgid "Background"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:57516
-msgid "Hover"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:57697
+#: wp-includes/js/dist/block-editor.js:77773
 msgctxt "Name for applying graphical effects"
 msgid "Filters"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:57873
+#: wp-includes/js/dist/block-editor.js:77987
 msgctxt "Image settings"
 msgid "Settings"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:57925
+#: wp-includes/js/dist/block-editor.js:78025
 msgid "The custom CSS is invalid. Do not use <> markup."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:57943
+#: wp-includes/js/dist/block-editor.js:78039
 msgid "There is an error with your CSS structure."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:57951
+#: wp-includes/js/dist/block-editor.js:78072
 msgid "Additional CSS"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:57998
+#: wp-includes/js/dist/block-editor.js:78121
 msgid "Image covers the space evenly."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:58001
+#: wp-includes/js/dist/block-editor.js:78124
 msgid "Image is contained without distortion."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:58003
+#: wp-includes/js/dist/block-editor.js:78126
 msgid "Image has a fixed width."
 msgstr ""
 
 #. translators: %s: file name
-#: wp-includes/js/dist/block-editor.js:58058
+#: wp-includes/js/dist/block-editor.js:78181
 #, js-format
 msgid "Background image: %s"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:58060
+#: wp-includes/js/dist/block-editor.js:78183
 msgid "No background image selected"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:58089
+#: wp-includes/js/dist/block-editor.js:78213
 msgid "Background size, position and repeat options."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:58178
+#: wp-includes/js/dist/block-editor.js:78314
 msgid "Only images can be used as a background image."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:58273
+#: wp-includes/js/dist/block-editor.js:78409
 msgid "Drop to upload"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:58352
+#: wp-includes/js/dist/block-editor.js:78496
 msgid "Focal point"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:58361
+#: wp-includes/js/dist/block-editor.js:78505
 msgid "Fixed background"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:58382
+#: wp-includes/js/dist/block-editor.js:78525
 msgctxt "Size option for background image control"
 msgid "Cover"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:58393
+#: wp-includes/js/dist/block-editor.js:78536
 msgctxt "Size option for background image control"
 msgid "Contain"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:58404
+#: wp-includes/js/dist/block-editor.js:78547
 msgctxt "Size option for background image control"
 msgid "Tile"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:58418
+#: wp-includes/js/dist/block-editor.js:78561
 msgid "Background image width"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:58431
+#: wp-includes/js/dist/block-editor.js:78573
 msgid "Repeat"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:58797
+#: wp-includes/js/dist/block-editor.js:79085
+msgid "States"
+msgstr ""
+
+#. translators: %s: Current state (e.g. "Hover", "Focus")
+#: wp-includes/js/dist/block-editor.js:79125
+#, js-format
+msgid "State: %s"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:79135
+msgid "Viewport"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:79149
+msgid "Pseudo state"
+msgstr ""
+
+#. translators: %s: viewport name, e.g. "Tablet".
+#: wp-includes/js/dist/block-editor.js:79197
+#, js-format
+msgid "Style changes apply to the %s viewport."
+msgstr ""
+
+#. translators: %s: pseudo state name, e.g. "Hover".
+#: wp-includes/js/dist/block-editor.js:79208
+#, js-format
+msgid "Style changes apply to the %s state."
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:79769
 msgid "Border & Shadow"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:59501
-#: wp-includes/js/dist/block-editor.js:59924
-msgid "Background image"
+#: wp-includes/js/dist/block-editor.js:80118
+msgid "This color combination has poor contrast. Consider increasing contrast between background and foreground."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:60052
+#: wp-includes/js/dist/block-editor.js:80462
+msgid "This link color has poor contrast against the background. Consider increasing contrast."
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:80921
+msgid "The text may be too small to read. Consider using a larger container or less text."
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:81099
+#: wp-includes/js/dist/block-editor.js:81106
+msgid "Fit text"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:81127
+msgid "Text will resize to fit its container."
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:81127
+msgid "The text will resize to fit its container, resetting other font size settings."
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:81382
+msgid "This color has poor contrast against the background. Consider increasing contrast."
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:81541
+#: wp-includes/js/dist/block-editor.js:82071
+#: wp-includes/js/dist/block-editor.js:82141
+msgid "Layout"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:81959
+msgctxt "Name for the CSS pseudo-class selector"
+msgid "Hover"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:81960
+msgctxt "Name for the CSS pseudo-class selector"
+msgid "Focus"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:81961
+msgctxt "Name for the CSS pseudo-class selector"
+msgid "Focus-visible"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:81965
+msgctxt "Name for the CSS pseudo-class selector"
+msgid "Active"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:82294
 msgid "No block selected."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:60557
+#: wp-includes/js/dist/block-editor.js:82427
+msgid "Show state on canvas"
+msgstr ""
+
+#: wp-includes/js/dist/block-editor.js:82858
 msgid "Publish"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:60560
+#: wp-includes/js/dist/block-editor.js:82861
 msgid "Now"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:61594
-#: wp-includes/js/dist/block-editor.js:61595
+#: wp-includes/js/dist/block-editor.js:83870
+#: wp-includes/js/dist/block-editor.js:83871
 msgid "Search for a block"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:61605
+#: wp-includes/js/dist/block-editor.js:83881
 msgid "Select all"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:61622
+#: wp-includes/js/dist/block-editor.js:83898
 msgid "Available block types"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:61625
+#: wp-includes/js/dist/block-editor.js:83901
 msgid "No blocks found."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:61678
+#: wp-includes/js/dist/block-editor.js:83954
 msgctxt "modal title"
 msgid "Manage allowed blocks"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:61693
+#: wp-includes/js/dist/block-editor.js:83969
 msgid "Select which blocks can be added inside this container."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:61768
+#: wp-includes/js/dist/block-editor.js:84044
 msgid "Specify which blocks are allowed inside this container."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:61772
+#: wp-includes/js/dist/block-editor.js:84048
 msgid "Allowed Blocks"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:61782
+#: wp-includes/js/dist/block-editor.js:84058
 msgid "Manage allowed blocks"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:61917
+#: wp-includes/js/dist/block-editor.js:84190
 msgid "HTML anchor"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:61918
+#: wp-includes/js/dist/block-editor.js:84191
 msgid "Enter a word or two — without spaces — to make a unique web address just for this block, called an “anchor”. Then, you’ll be able to link directly to this section of your page."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:61922
-msgid "Add an anchor"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:62029
+#: wp-includes/js/dist/block-editor.js:84303
 msgid "Show / Hide"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:62231
-msgid "Choose an image…"
+#: wp-includes/js/dist/block-editor.js:84520
+msgid "File"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:62233
-msgid "Choose a video…"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:62235
-msgid "Choose a file…"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:62237
-#: wp-includes/js/dist/block-editor.js:62240
-msgid "Choose a media item…"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:62643
+#: wp-includes/js/dist/block-editor.js:84985
 msgid "Additional CSS class(es)"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:62650
+#: wp-includes/js/dist/block-editor.js:84992
 msgid "Separate multiple classes with spaces."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:63107
-msgid "The text may be too small to read. Consider using a larger container or less text."
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:63276
-#: wp-includes/js/dist/block-editor.js:63284
-msgid "Fit text"
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:63305
-msgid "Text will resize to fit its container."
-msgstr ""
-
-#: wp-includes/js/dist/block-editor.js:63305
-msgid "The text will resize to fit its container, resetting other font size settings."
-msgstr ""
-
 #. translators: %s: is the name of a block e.g., 'Image' or 'Quote'.
-#: wp-includes/js/dist/block-editor.js:64377
+#: wp-includes/js/dist/block-editor.js:86320
 #, js-format
 msgid "Add your own CSS to customize the appearance of the %s block. You do not need to include a CSS selector, just add the property and value, e.g. color: red;."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:64428
+#: wp-includes/js/dist/block-editor.js:86371
 msgid "This post contains blocks with custom CSS. You do not have permission to edit CSS. If you save this post, the custom CSS will be removed."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:64602
-msgid "Layout"
+#: wp-includes/js/dist/block-editor.js:86733
+msgid "Use content width"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:64606
+#: wp-includes/js/dist/block-editor.js:86741
 msgid "Inner blocks use content width"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:64613
+#: wp-includes/js/dist/block-editor.js:86746
 msgid "Nested blocks use content width with options for full and wide widths."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:64615
+#: wp-includes/js/dist/block-editor.js:86748
 msgid "Nested blocks will fill the width of this container."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:64674
+#: wp-includes/js/dist/block-editor.js:86758
+#: wp-includes/js/dist/block-editor.js:86825
 msgid "Layout type"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:66297
+#: wp-includes/js/dist/block-editor.js:88604
 msgid "Plugins"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:66300
+#: wp-includes/js/dist/block-editor.js:88607
 msgid "Manage the inclusion of blocks added automatically by plugins."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:66395
+#: wp-includes/js/dist/block-editor.js:88702
 msgid "Attributes"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:66411
+#: wp-includes/js/dist/block-editor.js:88718
 msgid "Attributes connected to custom fields or other dynamic data."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:66504
+#: wp-includes/js/dist/block-editor.js:88814
 msgid "No items yet."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67127
+#: wp-includes/js/dist/block-editor.js:89448
 msgid "Confirm deletion"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67142
+#: wp-includes/js/dist/block-editor.js:89463
 msgid "I understand the consequences"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67185
+#: wp-includes/js/dist/block-editor.js:89506
 msgctxt "Scale option for dimensions control"
 msgid "Fill"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67186
+#: wp-includes/js/dist/block-editor.js:89507
 msgid "Fill the space by stretching the content."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67190
+#: wp-includes/js/dist/block-editor.js:89511
 msgctxt "Scale option for dimensions control"
 msgid "Contain"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67191
+#: wp-includes/js/dist/block-editor.js:89512
 msgid "Fit the content to the space without clipping."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67195
+#: wp-includes/js/dist/block-editor.js:89516
 msgctxt "Scale option for dimensions control"
 msgid "Cover"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67196
+#: wp-includes/js/dist/block-editor.js:89517
 msgid "Fill the space by clipping what doesn't fit."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67200
+#: wp-includes/js/dist/block-editor.js:89521
 msgctxt "Scale option for dimensions control"
 msgid "None"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67201
+#: wp-includes/js/dist/block-editor.js:89522
 msgid "Do not adjust the sizing of the content. Content that is too large will be clipped, and content that is too small will have additional padding."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67207
+#: wp-includes/js/dist/block-editor.js:89528
 msgctxt "Scale option for dimensions control"
 msgid "Scale down"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67208
+#: wp-includes/js/dist/block-editor.js:89529
 msgid "Scale down the content to fit the space if it is too big. Content that is too small will have additional padding."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67231
-#: wp-includes/js/dist/block-editor.js:67239
+#: wp-includes/js/dist/block-editor.js:89552
+#: wp-includes/js/dist/block-editor.js:89560
 msgctxt "Image scaling options"
 msgid "Scale"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67460
+#: wp-includes/js/dist/block-editor.js:89777
 msgctxt "Image size option for resolution control"
 msgid "Thumbnail"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67464
+#: wp-includes/js/dist/block-editor.js:89781
 msgctxt "Image size option for resolution control"
 msgid "Medium"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67468
+#: wp-includes/js/dist/block-editor.js:89785
 msgctxt "Image size option for resolution control"
 msgid "Large"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67472
+#: wp-includes/js/dist/block-editor.js:89789
 msgctxt "Image size option for resolution control"
 msgid "Full Size"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67502
+#: wp-includes/js/dist/block-editor.js:89819
 msgid "Select the size of the source image."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67518
+#: wp-includes/js/dist/block-editor.js:89834
 msgid "The <a> element should be used for links that navigate to a different page or to a different section within the same page."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67521
+#: wp-includes/js/dist/block-editor.js:89837
 msgid "The <article> element should represent a self-contained, syndicatable portion of the document."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67524
+#: wp-includes/js/dist/block-editor.js:89840
 msgid "The <aside> element should represent a portion of a document whose content is only indirectly related to the document's main content."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67527
+#: wp-includes/js/dist/block-editor.js:89843
 msgid "The <button> element should be used for interactive controls that perform an action on the current page, such as opening a modal or toggling content visibility."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67530
+#: wp-includes/js/dist/block-editor.js:89846
 msgid "The <div> element should only be used if the block is a design element with no semantic meaning."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67533
+#: wp-includes/js/dist/block-editor.js:89849
 msgid "The <footer> element should represent a footer for its nearest sectioning element (e.g.: <section>, <article>, <main> etc.)."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67536
+#: wp-includes/js/dist/block-editor.js:89852
 msgid "The <header> element should represent introductory content, typically a group of introductory or navigational aids."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67539
+#: wp-includes/js/dist/block-editor.js:89855
 msgid "The <main> element should be used for the primary content of your document only."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67542
+#: wp-includes/js/dist/block-editor.js:89858
 msgid "The <nav> element should be used to identify groups of links that are intended to be used for website or page content navigation."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67545
+#: wp-includes/js/dist/block-editor.js:89861
 msgid "The <section> element should represent a standalone portion of the document that can't be better represented by another element."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67557
+#: wp-includes/js/dist/block-editor.js:89873
 msgid "Default (<div>)"
 msgstr ""
 
 #. translators: %s: HTML element name
-#: wp-includes/js/dist/block-editor.js:67589
+#: wp-includes/js/dist/block-editor.js:89905
 #, js-format
 msgid "%s (Already in use)"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67601
+#: wp-includes/js/dist/block-editor.js:89916
 msgid "HTML element"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67608
+#: wp-includes/js/dist/block-editor.js:89923
 msgid "Multiple <main> elements detected. The duplicate may be in your content or template. This is not valid HTML and may cause accessibility issues. Please change this HTML element."
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67731
+#: wp-includes/js/dist/block-editor.js:90046
 msgid "Add link"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67756
+#: wp-includes/js/dist/block-editor.js:90071
 msgid "Select a link"
 msgstr ""
 
-#: wp-includes/js/dist/block-editor.js:67757
+#: wp-includes/js/dist/block-editor.js:90072
 msgid "Search for and add a link to the navigation item."
 msgstr ""

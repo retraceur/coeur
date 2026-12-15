@@ -1,13 +1,13 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Retraceur 4.0.0\n"
+"Project-Id-Version: Retraceur 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/retraceur/coeur/issues\n"
 "Last-Translator: imath <contact@imathi.eu>\n"
 "Language-Team: Retraceur <retraceur@proton.me>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-16T08:39:45+00:00\n"
+"POT-Creation-Date: 2026-12-13T01:27:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
@@ -33,16 +33,16 @@ msgstr ""
 msgid "All selected items have been removed. Select new items to use Bulk Actions."
 msgstr ""
 
-#: wp-admin/js/inline-edit-post.js:408
+#: wp-admin/js/inline-edit-post.js:413
 msgctxt "tag delimiter"
 msgid ","
 msgstr ""
 
-#: wp-admin/js/inline-edit-post.js:521
+#: wp-admin/js/inline-edit-post.js:526
 msgid "Changes saved."
 msgstr ""
 
-#: wp-admin/js/inline-edit-post.js:531
-#: wp-admin/js/inline-edit-post.js:532
+#: wp-admin/js/inline-edit-post.js:536
+#: wp-admin/js/inline-edit-post.js:537
 msgid "Error while saving the changes."
 msgstr ""

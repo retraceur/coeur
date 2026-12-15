@@ -1,36 +1,229 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Retraceur 4.0.0\n"
+"Project-Id-Version: Retraceur 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/retraceur/coeur/issues\n"
 "Last-Translator: imath <contact@imathi.eu>\n"
 "Language-Team: Retraceur <retraceur@proton.me>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-16T08:40:58+00:00\n"
+"POT-Creation-Date: 2026-12-13T01:28:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
 #. translators: %s: file name.
-#: wp-includes/js/dist/upload-media.js:704
+#: wp-includes/js/dist/upload-media.js:991
 #, js-format
 msgid "%s: Sorry, this file type is not supported here."
 msgstr ""
 
 #. translators: %s: file name.
-#: wp-includes/js/dist/upload-media.js:748
+#: wp-includes/js/dist/upload-media.js:1035
 #, js-format
 msgid "%s: Sorry, you are not allowed to upload this file type."
 msgstr ""
 
 #. translators: %s: file name.
-#: wp-includes/js/dist/upload-media.js:766
+#: wp-includes/js/dist/upload-media.js:1053
 #, js-format
 msgid "%s: This file is empty."
 msgstr ""
 
 #. translators: %s: file name.
-#: wp-includes/js/dist/upload-media.js:777
+#: wp-includes/js/dist/upload-media.js:1064
 #, js-format
 msgid "%s: This file exceeds the maximum upload size for this site."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:1202
+msgid "The image could not be uploaded."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:2016
+msgid "Safari usually can, or you can upload a JPEG instead."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:2021
+msgid "Safari or Chrome usually can, or you can upload a JPEG instead."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:2027
+msgid "Chrome or Edge might, or you can upload a JPEG instead."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:2029
+msgid "You can upload a JPEG instead."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:2037
+msgid "HEIC photos can't be decoded on Linux, so unfortunately we couldn't convert this one."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:2041
+msgid "Firefox can't read HEIC photos, so we couldn't convert this one."
+msgstr ""
+
+#. translators: %s: browser name, e.g. "Chrome".
+#: wp-includes/js/dist/upload-media.js:2047
+#, js-format
+msgid "%s couldn't decode HEIC on this PC, so we couldn't convert this one."
+msgstr ""
+
+#. translators: %s: browser name, e.g. "Safari".
+#: wp-includes/js/dist/upload-media.js:2055
+#, js-format
+msgid "%s couldn't decode HEIC on this Mac, so we couldn't convert this one."
+msgstr ""
+
+#. translators: %s: browser name, e.g. "Chrome".
+#: wp-includes/js/dist/upload-media.js:2063
+#, js-format
+msgid "%s couldn't decode HEIC on this device, so we couldn't convert this one."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:2069
+msgid "This browser can't read HEIC photos, so we couldn't convert this one."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:2870
+msgid "This HEIC image could not be converted. Try converting it to JPEG before uploading."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:3089
+#: wp-includes/js/dist/upload-media.js:3145
+msgid "The web server cannot generate responsive image sizes for this image. Convert it to JPEG or PNG before uploading."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:3537
+msgid "Could not finalize the upload."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:3655
+msgid "Empty file"
+msgstr ""
+
+#. translators: %s: file name
+#: wp-includes/js/dist/upload-media.js:3658
+#, js-format
+msgid "\"%s\" is empty."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:3661
+msgid "Please choose a different file."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:3664
+msgid "File too large"
+msgstr ""
+
+#. translators: %s: file name
+#: wp-includes/js/dist/upload-media.js:3667
+#, js-format
+msgid "\"%s\" exceeds the maximum upload size."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:3670
+msgid "Please reduce the file size and try again."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:3673
+msgid "Unsupported file type"
+msgstr ""
+
+#. translators: %s: file name
+#: wp-includes/js/dist/upload-media.js:3676
+#, js-format
+msgid "\"%s\" is not a supported file type."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:3679
+msgid "Please upload a different file format."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:3682
+msgid "File type not allowed"
+msgstr ""
+
+#. translators: %s: file name
+#: wp-includes/js/dist/upload-media.js:3685
+#, js-format
+msgid "You are not allowed to upload \"%s\"."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:3688
+msgid "Please contact your site administrator."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:3691
+msgid "HEIC decode failed"
+msgstr ""
+
+#. translators: %s: file name
+#: wp-includes/js/dist/upload-media.js:3694
+#, js-format
+msgid "Failed to decode HEIC file \"%s\"."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:3700
+msgid "Image processing failed"
+msgstr ""
+
+#. translators: %s: file name
+#: wp-includes/js/dist/upload-media.js:3703
+#, js-format
+msgid "Failed to process \"%s\"."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:3706
+#: wp-includes/js/dist/upload-media.js:3715
+msgid "The image may be corrupted. Try a different file."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:3709
+msgid "Image rotation failed"
+msgstr ""
+
+#. translators: %s: file name
+#: wp-includes/js/dist/upload-media.js:3712
+#, js-format
+msgid "Failed to rotate \"%s\"."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:3718
+msgid "Media processing failed"
+msgstr ""
+
+#. translators: %s: file name
+#: wp-includes/js/dist/upload-media.js:3721
+#, js-format
+msgid "Failed to convert \"%s\" to the target format."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:3724
+msgid "The file may be corrupted. Try a different file."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:3727
+#: wp-includes/js/dist/upload-media.js:3736
+#: wp-includes/js/dist/upload-media.js:3746
+msgid "Upload failed"
+msgstr ""
+
+#. translators: %s: file name
+#: wp-includes/js/dist/upload-media.js:3730
+#, js-format
+msgid "Could not finalize the upload of \"%s\"."
+msgstr ""
+
+#: wp-includes/js/dist/upload-media.js:3733
+#: wp-includes/js/dist/upload-media.js:3742
+#: wp-includes/js/dist/upload-media.js:3752
+msgid "Please try again."
+msgstr ""
+
+#. translators: %s: file name
+#: wp-includes/js/dist/upload-media.js:3739
+#: wp-includes/js/dist/upload-media.js:3749
+#, js-format
+msgid "Failed to upload \"%s\"."
 msgstr ""

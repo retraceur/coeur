@@ -1,36 +1,36 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Retraceur 4.0.0\n"
+"Project-Id-Version: Retraceur 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/retraceur/coeur/issues\n"
 "Last-Translator: imath <contact@imathi.eu>\n"
 "Language-Team: Retraceur <retraceur@proton.me>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-16T08:41:01+00:00\n"
+"POT-Creation-Date: 2026-12-13T01:28:56+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
-#: wp-includes/js/dist/script-modules/workflow/index.js:3330
+#: wp-includes/js/dist/script-modules/workflow/index.js:2573
 msgid "Run abilities and workflows"
 msgstr ""
 
-#: wp-includes/js/dist/script-modules/workflow/index.js:3383
+#: wp-includes/js/dist/script-modules/workflow/index.js:2626
 msgid "Open the workflow palette."
 msgstr ""
 
-#: wp-includes/js/dist/script-modules/workflow/index.js:3455
+#: wp-includes/js/dist/script-modules/workflow/index.js:2703
 msgid "Workflow palette"
 msgstr ""
 
-#: wp-includes/js/dist/script-modules/workflow/index.js:3493
+#: wp-includes/js/dist/script-modules/workflow/index.js:2741
 msgid "Workflow suggestions"
 msgstr ""
 
-#: wp-includes/js/dist/script-modules/workflow/index.js:3499
+#: wp-includes/js/dist/script-modules/workflow/index.js:2747
 msgid "Executing ability…"
 msgstr ""
 
-#: wp-includes/js/dist/script-modules/workflow/index.js:3502
+#: wp-includes/js/dist/script-modules/workflow/index.js:2750
 msgid "No results found."
 msgstr ""

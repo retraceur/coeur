@@ -52,10 +52,6 @@
 		"jsName": "wp-admin/js/password-toggle.js"
 	},
 	{
-		"potName": "admin-plugin-install.pot",
-		"jsName": "wp-admin/js/plugin-install.js"
-	},
-	{
 		"potName": "admin-post.pot",
 		"jsName": "wp-admin/js/post.js"
 	},
@@ -192,20 +188,12 @@
 		"jsName": "wp-includes/js/dist/media-utils.js"
 	},
 	{
-		"potName": "dist-nux.pot",
-		"jsName": "wp-includes/js/dist/nux.js"
-	},
-	{
 		"potName": "dist-patterns.pot",
 		"jsName": "wp-includes/js/dist/patterns.js"
 	},
 	{
 		"potName": "dist-preferences.pot",
 		"jsName": "wp-includes/js/dist/preferences.js"
-	},
-	{
-		"potName": "dist-react-i18n.pot",
-		"jsName": "wp-includes/js/dist/react-i18n.js"
 	},
 	{
 		"potName": "dist-reusable-blocks.pot",
@@ -222,10 +210,6 @@
 	{
 		"potName": "dist-upload-media.pot",
 		"jsName": "wp-includes/js/dist/upload-media.js"
-	},
-	{
-		"potName": "dist-script-module-abilities.pot",
-		"jsName": "wp-includes/js/dist/script-modules/abilities/index.js"
 	},
 	{
 		"potName": "dist-script-module-lazy-editor.pot",
