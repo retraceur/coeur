@@ -212,10 +212,6 @@
 		"jsName": "wp-includes/js/dist/upload-media.js"
 	},
 	{
-		"potName": "dist-script-module-abilities.pot",
-		"jsName": "wp-includes/js/dist/script-modules/abilities/index.js"
-	},
-	{
 		"potName": "dist-script-module-lazy-editor.pot",
 		"jsName": "wp-includes/js/dist/script-modules/lazy-editor/index.js"
 	},
