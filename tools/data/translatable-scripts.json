@@ -196,10 +196,6 @@
 		"jsName": "wp-includes/js/dist/preferences.js"
 	},
 	{
-		"potName": "dist-react-i18n.pot",
-		"jsName": "wp-includes/js/dist/react-i18n.js"
-	},
-	{
 		"potName": "dist-reusable-blocks.pot",
 		"jsName": "wp-includes/js/dist/reusable-blocks.js"
 	},
