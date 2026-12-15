@@ -188,10 +188,6 @@
 		"jsName": "wp-includes/js/dist/media-utils.js"
 	},
 	{
-		"potName": "dist-nux.pot",
-		"jsName": "wp-includes/js/dist/nux.js"
-	},
-	{
 		"potName": "dist-patterns.pot",
 		"jsName": "wp-includes/js/dist/patterns.js"
 	},
