@@ -111,6 +111,40 @@ function retraceur_get_requirement( $html, $type = 'PHP' ) {
 }
 
 /**
+ * Looks for a header (eg: `Tested up to Retraceur`) in the content of a release note.
+ *
+ * Release notes are provided as HTML by the `releases.atom` feed of GitHub. The header must be
+ * on its own line, followed by a version number, eg: `Tested up to Retraceur: 5.0.0`. The first
+ * occurrence wins. Anything that is not a version number is ignored.
+ *
+ * @since 5.0.0 Retraceur fork.
+ *
+ * @param string|null $html   HTML content of the release note.
+ * @param string      $header The name of the header to look for (case insensitive).
+ * @return string The version number, or an empty string when it was not found.
+ */
+function retraceur_get_release_header( $html, $header ) {
+	$html = (string) $html;
+
+	if ( '' === $html || '' === $header ) {
+		return '';
+	}
+
+	$text = str_replace( array( '<br>', '<br/>', '<br />', '</p>', '</li>', '</div>' ), "\n", $html );
+	$text = html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES, get_bloginfo( 'charset' ) );
+	$text = str_replace( "\xC2\xA0", ' ', $text );
+	$text = str_replace( "\r", '', $text );
+
+	$pattern = '/^[ \t]*' . preg_quote( $header, '/' ) . '[ \t]*:[ \t]*(\d+(?:\.\d+){0,2}(?:-[0-9A-Za-z.]+)?)[ \t]*$/mi';
+
+	if ( preg_match( $pattern, $text, $matches ) ) {
+		return $matches[1];
+	}
+
+	return '';
+}
+
+/**
  * Checks if a Retraceur update is available.
  *
  * @since 2.0.0 Retraceur fork.
@@ -226,9 +260,10 @@ function retraceur_version_check( $force_check = false ) {
  * @return array|false {
  *     The latest stable release, or false when none was found or the feed could not be read.
  *
- *     @type string $tag     The release tag, as published (can have a leading `v`).
- *     @type string $version The release version (tag without a leading `v`).
- *     @type string $url     URL of the release page on GitHub.
+ *     @type string $tag         The release tag, as published (can have a leading `v`).
+ *     @type string $version     The release version (tag without a leading `v`).
+ *     @type string $url         URL of the release page on GitHub.
+ *     @type string $description HTML content of the release note.
  * }
  */
 function retraceur_get_latest_stable_release( $owner_repo ) {
@@ -248,9 +283,10 @@ function retraceur_get_latest_stable_release( $owner_repo ) {
 		}
 
 		return array(
-			'tag'     => $tag,
-			'version' => $version,
-			'url'     => $release->get_link(),
+			'tag'         => $tag,
+			'version'     => $version,
+			'url'         => $release->get_link(),
+			'description' => (string) $release->get_description(),
 		);
 	}
 
@@ -290,6 +326,8 @@ function retraceur_get_latest_stable_release( $owner_repo ) {
  *     @type string $requires_php Minimum PHP version required.
  *     @type string $requires_r   Minimum Retraceur version required.
  *     @type string $requires     Minimum WP version required.
+ *     @type string $tested       Retraceur version the release was tested with, as declared by its
+ *                                author in the release note (`Tested up to Retraceur: 5.0.0`). Empty if not declared.
  * }
  */
 function retraceur_get_repository_update( $owner_repo, $repo_type, $item_file, $headers = array() ) {
@@ -313,6 +351,7 @@ function retraceur_get_repository_update( $owner_repo, $repo_type, $item_file, $
 		'requires_php' => $headers['RequiresPHP'] ?? '',
 		'requires_r'   => $headers['RequiresR'] ?? '',
 		'requires'     => $headers['RequiresWP'] ?? '',
+		'tested'       => retraceur_get_release_header( $release['description'], 'Tested up to Retraceur' ),
 	);
 }
 

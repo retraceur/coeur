@@ -296,10 +296,8 @@ function core_upgrade_preamble() {
  * @since 4.0.0 Retraceur fork brought back the Plugin updates.
  */
 function list_plugin_updates() {
-	$retraceur_version = retraceur_get_version();
-	$cur_r_version     = preg_replace( '/-.*$/', '', $retraceur_version );
-
 	$plugins = get_plugin_updates();
+
 	if ( empty( $plugins ) ) {
 		echo '<h2>' . esc_html__( 'Plugins & Blocks' ) . '</h2>';
 		wp_admin_notice(
@@ -311,16 +309,10 @@ function list_plugin_updates() {
 		);
 		return;
 	}
-	$form_action = 'update-core.php?action=do-plugin-upgrade';
 
-	$core_updates = retraceur_get_updates();
-	if ( ! isset( $core_updates[0]['stable'] ) || false === $core_updates[0]['stable'] || version_compare( $core_updates[0]['version'], $cur_r_version, '=' ) ) {
-		$core_update_version = false;
-	} else {
-		$core_update_version = $core_updates[0]['version'];
-	}
-
-	$plugins_count = count( $plugins );
+	$form_action         = 'update-core.php?action=do-plugin-upgrade';
+	$versions_to_compare = retraceur_get_versions_to_compare();
+	$plugins_count       = count( $plugins );
 	?>
 <h2>
 	<?php
@@ -361,24 +353,8 @@ function list_plugin_updates() {
 			}
 		}
 
-		// Get plugin compat for running version of Retraceur.
-		if ( isset( $plugin_data->update->tested ) && version_compare( $plugin_data->update->tested, $cur_r_version, '>=' ) ) {
-			/* translators: %s: Retraceur version. */
-			$compat = '<br />' . sprintf( __( 'Compatibility with Retraceur %s: Yes (according to its author)' ), $cur_r_version );
-		} else {
-			/* translators: %s: Retraceur version. */
-			$compat = '<br />' . sprintf( __( 'Compatibility with Retraceur %s: Not tested' ), $cur_r_version );
-		}
-		// Get plugin compat for updated version of Retraceur.
-		if ( $core_update_version ) {
-			if ( isset( $plugin_data->update->tested ) && version_compare( $plugin_data->update->tested, $core_update_version, '>=' ) ) {
-				/* translators: %s: Retraceur version. */
-				$compat .= '<br />' . sprintf( __( 'Compatibility with Retraceur %s: Yes (according to its author)' ), $core_update_version );
-			} else {
-				/* translators: %s: Retraceur version. */
-				$compat .= '<br />' . sprintf( __( 'Compatibility with Retraceur %s: Not tested' ), $core_update_version );
-			}
-		}
+		// Get plugin compat for the running version of Retraceur and the available one.
+		$compat = retraceur_get_tested_messages( $plugin_data->update, $versions_to_compare );
 
 		$compat_data = retraceur_get_update_compatibility( $plugin_data->update );
 		$compat     .= $compat_data['message'];
@@ -478,9 +454,9 @@ function list_theme_updates() {
 		return;
 	}
 
-	$form_action = 'update-core.php?action=do-theme-upgrade';
-
-	$themes_count = count( $themes );
+	$form_action         = 'update-core.php?action=do-theme-upgrade';
+	$versions_to_compare = retraceur_get_versions_to_compare();
+	$themes_count        = count( $themes );
 	?>
 <h2>
 	<?php
@@ -509,7 +485,7 @@ function list_theme_updates() {
 	$icon = '<span class="dashicons dashicons-admin-appearance repo-icon"></span>';
 	foreach ( $themes as $stylesheet => $theme ) {
 		$compat_data = retraceur_get_update_compatibility( $theme->update );
-		$compat      = $compat_data['message'];
+		$compat      = retraceur_get_tested_messages( $theme->update, $versions_to_compare ) . $compat_data['message'];
 
 		/*
 		 * The release URL provided by the Update API is the exact GitHub release page
