@@ -227,6 +227,62 @@ function retraceur_get_update_compatibility( $update ) {
 }
 
 /**
+ * Gets the Retraceur versions a repository update has to be compared with.
+ *
+ * The returned array contains the running version (without its pre-release suffix)
+ * and, when there is one, the next version: the stable core update available.
+ *
+ * @since 5.0.0 Retraceur fork.
+ *
+ * @return string[] The running version, followed by the next one if any.
+ */
+function retraceur_get_versions_to_compare() {
+	$current_version = preg_replace( '/-.*$/', '', retraceur_get_version() );
+	$versions        = array( $current_version );
+	$core_updates    = retraceur_get_updates();
+
+	if ( isset( $core_updates[0]['stable'], $core_updates[0]['version'] ) && false !== $core_updates[0]['stable'] && ! version_compare( $core_updates[0]['version'], $current_version, '=' ) ) {
+		$versions[] = $core_updates[0]['version'];
+	}
+
+	return $versions;
+}
+
+/**
+ * Tells if an available update of a plugin, a block or a theme was tested with Retraceur versions.
+ *
+ * Shared by the plugins, blocks and themes lists of the `wp-admin/update-core.php` screen.
+ * The `tested` property is declared by the author in the release note (`Tested up to Retraceur: 5.0.0`).
+ *
+ * @since 5.0.0 Retraceur fork.
+ *
+ * @param array|object $update   The update data, as stored in the `update_plugins` or `update_themes` site transient.
+ * @param string[]     $versions The Retraceur versions to compare with the tested one.
+ * @return string Markup, one line (preceded by a line break) for each version.
+ */
+function retraceur_get_tested_messages( $update, $versions ) {
+	$tested   = ( (array) $update )['tested'] ?? '';
+	$messages = '';
+
+	foreach ( (array) $versions as $version ) {
+		if ( ! $tested ) {
+			/* translators: %s: Retraceur version. */
+			$message = sprintf( __( 'Compatibility with Retraceur %s: No information provided' ), $version );
+		} elseif ( version_compare( $tested, $version, '>=' ) ) {
+			/* translators: %s: Retraceur version. */
+			$message = sprintf( __( 'Compatibility with Retraceur %s: Yes (according to its author)' ), $version );
+		} else {
+			/* translators: %s: Retraceur version. */
+			$message = sprintf( __( 'Compatibility with Retraceur %s: Not tested' ), $version );
+		}
+
+		$messages .= '<br />' . esc_html( $message );
+	}
+
+	return $messages;
+}
+
+/**
  * Returns core update footer message.
  *
  * @since WP 2.3.0
