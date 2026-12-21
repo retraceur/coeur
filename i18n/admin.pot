@@ -1,15 +1,15 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Retraceur <retraceur@proton.me>\n"
+"Last-Translator: imath <contact@imathi.eu>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-21T07:17:21+00:00\n"
 "Project-Id-Version: Retraceur 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/retraceur/coeur/issues\n"
-"Last-Translator: imath <contact@imathi.eu>\n"
-"Language-Team: Retraceur <retraceur@proton.me>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T01:31:41+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. translators: Page title of the About Retraceur page in the admin.
 #: wp-admin/about.php:16
@@ -408,7 +408,7 @@ msgstr ""
 #: wp-admin/includes/media.php:1729
 #: wp-admin/includes/schema.php:309
 #: wp-admin/options-general.php:314
-#: wp-admin/update-core.php:878
+#: wp-admin/update-core.php:854
 msgid "F j, Y"
 msgstr ""
 
@@ -899,7 +899,7 @@ msgstr ""
 #: wp-admin/revision.php:154
 #: wp-admin/site-health.php:82
 #: wp-admin/themes.php:126
-#: wp-admin/update-core.php:793
+#: wp-admin/update-core.php:769
 #: wp-admin/upload.php:181
 #: wp-admin/upload.php:365
 #: wp-admin/user-edit.php:73
@@ -2879,8 +2879,8 @@ msgid "Return to the Theme Installer"
 msgstr ""
 
 #: wp-admin/includes/class-language-pack-upgrader-skin.php:39
-#: wp-admin/update-core.php:601
-#: wp-admin/update-core.php:1054
+#: wp-admin/update-core.php:577
+#: wp-admin/update-core.php:1030
 msgid "Update Translations"
 msgstr ""
 
@@ -2907,7 +2907,7 @@ msgid "Some of your translations need updating. Sit tight for a few more seconds
 msgstr ""
 
 #: wp-admin/includes/class-language-pack-upgrader.php:83
-#: wp-admin/update-core.php:590
+#: wp-admin/update-core.php:566
 msgid "Your translations are all up to date."
 msgstr ""
 
@@ -3118,8 +3118,8 @@ msgid "Update Plugin"
 msgstr ""
 
 #: wp-admin/includes/class-plugin-upgrader-skin.php:87
-#: wp-admin/update-core.php:986
-#: wp-admin/update-core.php:1026
+#: wp-admin/update-core.php:962
+#: wp-admin/update-core.php:1002
 msgid "Update progress"
 msgstr ""
 
@@ -3491,7 +3491,7 @@ msgstr ""
 #: wp-admin/includes/class-wp-application-passwords-list-table.php:260
 #: wp-admin/includes/class-wp-list-table.php:697
 #: wp-admin/includes/class-wp-list-table.php:1763
-#: wp-admin/includes/update.php:469
+#: wp-admin/includes/update.php:525
 msgid "Show more details"
 msgstr ""
 
@@ -3942,8 +3942,8 @@ msgstr ""
 #: wp-admin/includes/class-wp-debug-data.php:1032
 #: wp-admin/includes/class-wp-debug-data.php:1268
 #: wp-admin/includes/class-wp-plugins-list-table.php:1259
-#: wp-admin/includes/update.php:240
-#: wp-admin/includes/update.php:283
+#: wp-admin/includes/update.php:296
+#: wp-admin/includes/update.php:339
 #: wp-admin/index.php:94
 #, php-format
 msgid "Version %s"
@@ -4415,10 +4415,10 @@ msgstr ""
 
 #. translators: Hidden accessibility text.
 #: wp-admin/includes/class-wp-list-table.php:1322
-#: wp-admin/update-core.php:342
-#: wp-admin/update-core.php:451
-#: wp-admin/update-core.php:503
-#: wp-admin/update-core.php:567
+#: wp-admin/update-core.php:334
+#: wp-admin/update-core.php:427
+#: wp-admin/update-core.php:479
+#: wp-admin/update-core.php:543
 msgid "Select All"
 msgstr ""
 
@@ -4947,7 +4947,7 @@ msgstr ""
 
 #. translators: %s: Plugin name.
 #: wp-admin/includes/class-wp-plugins-list-table.php:1196
-#: wp-admin/update-core.php:420
+#: wp-admin/update-core.php:396
 #, php-format
 msgctxt "plugin"
 msgid "Select %s"
@@ -7728,7 +7728,6 @@ msgctxt "plugin"
 msgid "Install %s"
 msgstr ""
 
-#. translators: %s: Plugin name.
 #: wp-admin/includes/deprecated.php:1439
 msgid "Install"
 msgstr ""
@@ -10396,67 +10395,84 @@ msgstr ""
 msgid "This update does not work with your version of PHP."
 msgstr ""
 
+#. translators: %s: Retraceur version.
+#: wp-admin/includes/update.php:270
+#, php-format
+msgid "Compatibility with Retraceur %s: No information provided"
+msgstr ""
+
+#. translators: %s: Retraceur version.
+#: wp-admin/includes/update.php:273
+#, php-format
+msgid "Compatibility with Retraceur %s: Yes (according to its author)"
+msgstr ""
+
+#. translators: %s: Retraceur version.
+#: wp-admin/includes/update.php:276
+#, php-format
+msgid "Compatibility with Retraceur %s: Not tested"
+msgstr ""
+
 #. translators: 1: Retraceur version number, 2: URL to Retraceur Updates screen. 3: Link target attribute.
-#: wp-admin/includes/update.php:264
+#: wp-admin/includes/update.php:320
 #, php-format
 msgid "You are using a development version (%1$s). Cool! Please <a href=\"%2$s\"%3$s>stay updated</a>."
 msgstr ""
 
 #. translators: %s: Retraceur version.
-#: wp-admin/includes/update.php:277
+#: wp-admin/includes/update.php:333
 #, php-format
 msgid "Get Version %s"
 msgstr ""
 
 #. translators: 1: New version, 2: URL to network admin, 3: Accessibility text.
-#: wp-admin/includes/update.php:319
+#: wp-admin/includes/update.php:375
 #, php-format
 msgid "Retraceur %1$s is available! <a href=\"%2$s\" aria-label=\"%3$s\">Please update now</a>."
 msgstr ""
 
-#: wp-admin/includes/update.php:322
+#: wp-admin/includes/update.php:378
 msgid "Please update Retraceur now"
 msgstr ""
 
 #. translators: %s: New version.
-#: wp-admin/includes/update.php:327
+#: wp-admin/includes/update.php:383
 #, php-format
 msgid "Retraceur %s is available! Please notify the site administrator."
 msgstr ""
 
 #. translators: 1: Version number, 2: Theme name.
-#: wp-admin/includes/update.php:355
+#: wp-admin/includes/update.php:411
 #, php-format
 msgid "Retraceur %1$s running %2$s theme."
 msgstr ""
 
 #. translators: %s: Retraceur version number, or 'Latest' string.
-#: wp-admin/includes/update.php:378
+#: wp-admin/includes/update.php:434
 #, php-format
 msgid "Update to %s"
 msgstr ""
 
-#. translators: %s: Retraceur version number, or 'Latest' string.
-#: wp-admin/includes/update.php:378
+#: wp-admin/includes/update.php:434
 msgid "Latest"
 msgstr ""
 
 #. translators: %s: Plugin name.
-#: wp-admin/includes/update.php:531
+#: wp-admin/includes/update.php:587
 #, php-format
 msgctxt "plugin"
 msgid "%s was successfully deleted."
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/includes/update.php:539
+#: wp-admin/includes/update.php:595
 #, php-format
 msgctxt "theme"
 msgid "%s was successfully deleted."
 msgstr ""
 
 #. translators: %s: Recovery Mode exit link.
-#: wp-admin/includes/update.php:566
+#: wp-admin/includes/update.php:622
 #, php-format
 msgid "You are in recovery mode. This means there may be an error with a theme or plugin. To exit recovery mode, log out or use the Exit button. <a href=\"%s\">Exit Recovery Mode</a>"
 msgstr ""
@@ -11145,8 +11161,8 @@ msgstr ""
 #: wp-admin/menu.php:175
 #: wp-admin/themes.php:108
 #: wp-admin/themes.php:173
-#: wp-admin/update-core.php:470
-#: wp-admin/update-core.php:489
+#: wp-admin/update-core.php:446
+#: wp-admin/update-core.php:465
 msgid "Themes"
 msgstr ""
 
@@ -13766,10 +13782,10 @@ msgid "Use the Erase Personal Data tool to delete a member’s personal data upo
 msgstr ""
 
 #: wp-admin/update-core.php:22
-#: wp-admin/update-core.php:927
-#: wp-admin/update-core.php:962
-#: wp-admin/update-core.php:1002
-#: wp-admin/update-core.php:1044
+#: wp-admin/update-core.php:903
+#: wp-admin/update-core.php:938
+#: wp-admin/update-core.php:978
+#: wp-admin/update-core.php:1020
 msgid "Sorry, you are not allowed to update this site."
 msgstr ""
 
@@ -13865,220 +13881,206 @@ msgstr ""
 msgid "<a href=\"%1$s\">Learn more about Retraceur %2$s</a>."
 msgstr ""
 
-#: wp-admin/update-core.php:304
-#: wp-admin/update-core.php:329
+#: wp-admin/update-core.php:302
+#: wp-admin/update-core.php:321
 msgid "Plugins & Blocks"
 msgstr ""
 
-#: wp-admin/update-core.php:306
+#: wp-admin/update-core.php:304
 msgid "Your plugins & blocks are all up to date."
 msgstr ""
 
-#: wp-admin/update-core.php:334
+#: wp-admin/update-core.php:326
 msgid "The following plugins/blocks have new versions available. Check the ones you want to update and then click &#8220;Update Plugins/Blocks&#8221;."
 msgstr ""
 
-#: wp-admin/update-core.php:337
-#: wp-admin/update-core.php:455
-#: wp-admin/update-core.php:985
+#: wp-admin/update-core.php:329
+#: wp-admin/update-core.php:431
+#: wp-admin/update-core.php:961
 msgid "Update Plugins/Blocks"
 msgstr ""
 
-#. translators: %s: Retraceur version.
-#: wp-admin/update-core.php:367
-#: wp-admin/update-core.php:376
-#, php-format
-msgid "Compatibility with Retraceur %s: Yes (according to its author)"
-msgstr ""
-
-#. translators: %s: Retraceur version.
-#: wp-admin/update-core.php:370
-#: wp-admin/update-core.php:379
-#, php-format
-msgid "Compatibility with Retraceur %s: Not tested"
-msgstr ""
-
 #. translators: 1: Plugin name, 2: Version number.
-#: wp-admin/update-core.php:405
+#: wp-admin/update-core.php:381
 #, php-format
 msgctxt "plugin view release page"
 msgid "View %1$s version %2$s details"
 msgstr ""
 
 #. translators: %s: Plugin version.
-#: wp-admin/update-core.php:407
+#: wp-admin/update-core.php:383
 #, php-format
 msgctxt "plugin view release version"
 msgid "View version %s details."
 msgstr ""
 
 #. translators: 1: Plugin version, 2: New version.
-#: wp-admin/update-core.php:432
+#: wp-admin/update-core.php:408
 #, php-format
 msgctxt "plugin"
 msgid "You have version %1$s installed. Update to %2$s."
 msgstr ""
 
-#: wp-admin/update-core.php:472
+#: wp-admin/update-core.php:448
 msgid "Your themes are all up to date."
 msgstr ""
 
-#: wp-admin/update-core.php:494
+#: wp-admin/update-core.php:470
 msgid "The following themes have new versions available. Check the ones you want to update and then click &#8220;Update Themes&#8221;."
 msgstr ""
 
-#: wp-admin/update-core.php:495
+#: wp-admin/update-core.php:471
 msgid "Please Note: Any customizations you have made to theme files will be lost. Please consider using child themes for modifications."
 msgstr ""
 
-#: wp-admin/update-core.php:498
-#: wp-admin/update-core.php:571
-#: wp-admin/update-core.php:1020
-#: wp-admin/update-core.php:1025
+#: wp-admin/update-core.php:474
+#: wp-admin/update-core.php:547
+#: wp-admin/update-core.php:996
+#: wp-admin/update-core.php:1001
 msgid "Update Themes"
 msgstr ""
 
 #. translators: 1: Theme name, 2: Version number.
-#: wp-admin/update-core.php:523
+#: wp-admin/update-core.php:499
 #, php-format
 msgctxt "theme view release page"
 msgid "View %1$s version %2$s details"
 msgstr ""
 
 #. translators: %s: Theme version.
-#: wp-admin/update-core.php:525
+#: wp-admin/update-core.php:501
 #, php-format
 msgctxt "theme view release version"
 msgid "View version %s details."
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/update-core.php:538
+#: wp-admin/update-core.php:514
 #, php-format
 msgctxt "theme"
 msgid "Select %s"
 msgstr ""
 
 #. translators: 1: Theme version, 2: New version.
-#: wp-admin/update-core.php:550
+#: wp-admin/update-core.php:526
 #, php-format
 msgctxt "theme"
 msgid "You have version %1$s installed. Update to %2$s."
 msgstr ""
 
-#: wp-admin/update-core.php:589
-#: wp-admin/update-core.php:597
+#: wp-admin/update-core.php:565
+#: wp-admin/update-core.php:573
 msgid "Translations"
 msgstr ""
 
-#: wp-admin/update-core.php:599
+#: wp-admin/update-core.php:575
 msgid "New translations are available."
 msgstr ""
 
-#: wp-admin/update-core.php:648
+#: wp-admin/update-core.php:624
 msgid "Update Retraceur"
 msgstr ""
 
-#: wp-admin/update-core.php:689
+#: wp-admin/update-core.php:665
 msgid "Installation failed."
 msgstr ""
 
-#: wp-admin/update-core.php:695
+#: wp-admin/update-core.php:671
 msgid "Retraceur updated successfully."
 msgstr ""
 
 #. translators: 1: Retraceur version, 2: URL to About screen.
-#: wp-admin/update-core.php:699
+#: wp-admin/update-core.php:675
 #, php-format
 msgid "Welcome to Retraceur %1$s. You will be redirected to the About Retraceur screen. If not, click <a href=\"%2$s\">here</a>."
 msgstr ""
 
 #. translators: 1: Retraceur version, 2: URL to About screen.
-#: wp-admin/update-core.php:707
+#: wp-admin/update-core.php:683
 #, php-format
 msgid "Welcome to Retraceur %1$s. <a href=\"%2$s\">Learn more</a>."
 msgstr ""
 
-#: wp-admin/update-core.php:783
-#: wp-admin/update-core.php:831
+#: wp-admin/update-core.php:759
+#: wp-admin/update-core.php:807
 msgid "Retraceur Updates"
 msgstr ""
 
-#: wp-admin/update-core.php:788
+#: wp-admin/update-core.php:764
 msgid "If an update is available, you&#8127;ll see a notification appear in the Toolbar and navigation menu."
 msgstr ""
 
-#: wp-admin/update-core.php:788
+#: wp-admin/update-core.php:764
 msgid "Keeping your site updated is important for security. It also makes the internet a safer place for you and your readers."
 msgstr ""
 
-#: wp-admin/update-core.php:798
+#: wp-admin/update-core.php:774
 msgid "<strong>Retraceur</strong> &mdash; Updating your Retraceur installation is a simple one-click procedure: just <strong>click on the &#8220;Update to version X.Y.Z&#8221; button</strong> when you are notified that a new version is available."
 msgstr ""
 
-#: wp-admin/update-core.php:798
+#: wp-admin/update-core.php:774
 msgid "Alternatively, you can perform a manual upgrade using the &#8220;Download & upgrade to version X.Y.Z&#8221; button."
 msgstr ""
 
-#: wp-admin/update-core.php:799
+#: wp-admin/update-core.php:775
 msgid "<strong>Plugins & Blocks</strong> &mdash; To update individual Plugins or Blocks from this screen, use the checkboxes to make your selection, then <strong>click on the &#8220;Update Plugins/Blocks&#8221; button</strong>. To update all of your Plugins or Blocks at once, you can check the box at the top of the section to select all before clicking the update button."
 msgstr ""
 
-#: wp-admin/update-core.php:800
+#: wp-admin/update-core.php:776
 msgid "<strong>Themes</strong> &mdash; To update individual Themes from this screen, use the checkboxes to make your selection, then <strong>click on the &#8220;Update Themes&#8221; button</strong>. To update all of your Themes at once, you can check the box at the top of the section to select all before clicking the update button."
 msgstr ""
 
-#: wp-admin/update-core.php:809
+#: wp-admin/update-core.php:785
 msgid "How to Update"
 msgstr ""
 
-#: wp-admin/update-core.php:815
+#: wp-admin/update-core.php:791
 msgctxt "Documentation about Updates management"
 msgid "https://retraceur.github.io/administration/manage-updates/"
 msgstr ""
 
-#: wp-admin/update-core.php:816
+#: wp-admin/update-core.php:792
 msgid "Documentation on Updates management"
 msgstr ""
 
-#: wp-admin/update-core.php:832
+#: wp-admin/update-core.php:808
 msgid "Updates may take several minutes to complete. If there is no feedback after 5 minutes, or if there are errors please refer to the Help section above."
 msgstr ""
 
-#: wp-admin/update-core.php:840
+#: wp-admin/update-core.php:816
 msgid "Please select one or more themes to update."
 msgstr ""
 
-#: wp-admin/update-core.php:851
+#: wp-admin/update-core.php:827
 msgid "Please select one or more plugins/blocks to update."
 msgstr ""
 
 #. translators: Current version of Retraceur.
-#: wp-admin/update-core.php:869
+#: wp-admin/update-core.php:845
 #, php-format
 msgid "Current version: %s"
 msgstr ""
 
 #. translators: 1: Date, 2: Time.
-#: wp-admin/update-core.php:876
+#: wp-admin/update-core.php:852
 #, php-format
 msgid "Last checked on %1$s at %2$s."
 msgstr ""
 
 #. translators: Last update time format, see https://www.php.net/manual/datetime.format.php
-#: wp-admin/update-core.php:880
+#: wp-admin/update-core.php:856
 msgid "g:i a T"
 msgstr ""
 
-#: wp-admin/update-core.php:882
+#: wp-admin/update-core.php:858
 msgid "Check again."
 msgstr ""
 
-#: wp-admin/update-core.php:980
+#: wp-admin/update-core.php:956
 msgid "Update Plugins"
 msgstr ""
 
-#: wp-admin/update-core.php:1041
+#: wp-admin/update-core.php:1017
 msgid "Retraceur does not provide an API to update languages yet."
 msgstr ""
 

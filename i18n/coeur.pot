@@ -1,15 +1,15 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Retraceur <retraceur@proton.me>\n"
+"Last-Translator: imath <contact@imathi.eu>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-21T07:13:54+00:00\n"
 "Project-Id-Version: Retraceur 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/retraceur/coeur/issues\n"
-"Last-Translator: imath <contact@imathi.eu>\n"
-"Language-Team: Retraceur <retraceur@proton.me>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T01:33:47+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #: wp-activate.php:26
 #: wp-includes/deprecated.php:15854
@@ -1995,13 +1995,11 @@ msgstr ""
 msgid "Footnotes"
 msgstr ""
 
-#. translators: %1$s: current image index, %2$s: total number of images
 #: wp-includes/blocks/gallery.php:550
 #, php-format
 msgid "Enlarged image %1$s of %2$s"
 msgstr ""
 
-#. translators: %1$s: current image index, %2$s: total number of images, %3$s: Image alt text
 #: wp-includes/blocks/gallery.php:552
 #, php-format
 msgid "Enlarged image %1$s of %2$s: %3$s"
@@ -3645,7 +3643,6 @@ msgstr ""
 msgid "Cache key must not be an empty string."
 msgstr ""
 
-#. translators: %s: The type of the given cache key.
 #: wp-includes/class-wp-object-cache.php:160
 #, php-format
 msgid "Cache key must be an integer or a non-empty string, %s given."
@@ -4787,7 +4784,6 @@ msgctxt "tags"
 msgid "Most Used"
 msgstr ""
 
-#. translators: Tab heading when selecting from the most used terms.
 #: wp-includes/class-wp-taxonomy.php:640
 msgctxt "categories"
 msgid "Most Used"
@@ -4857,13 +4853,11 @@ msgstr ""
 msgid "Small"
 msgstr ""
 
-#. translators: %s: Digit to indicate multiple of sizing, eg. 2X-Small.
 #: wp-includes/class-wp-theme-json.php:5503
 #, php-format
 msgid "%sX-Small"
 msgstr ""
 
-#. translators: %s: Digit to indicate multiple of sizing, eg. 2X-Large.
 #: wp-includes/class-wp-theme-json.php:5540
 #, php-format
 msgid "%sX-Large"
@@ -14087,25 +14081,25 @@ msgid "This function should not be called before the theme directory is register
 msgstr ""
 
 #. translators: 1: Plugin file. 2: The update_plugins_{hostname} filter name.
-#: wp-includes/update.php:490
+#: wp-includes/update.php:529
 #, php-format
 msgid "%1$s defines the `Update URI` plugin header but does not filter `%2$s`. To use the Retraceur built-in updater, please use the `GitHub Plugin URI` header tag instead."
 msgstr ""
 
 #. translators: 1: Theme stylesheet. 2: The update_themes_{hostname} filter name.
-#: wp-includes/update.php:755
+#: wp-includes/update.php:794
 #, php-format
 msgid "%1$s defines the `Update URI` theme header but does not filter `%2$s`. To use the Retraceur built-in updater, please use the `GitHub Theme URI` header tag instead."
 msgstr ""
 
 #. translators: %d: Number of available Retraceur updates.
-#: wp-includes/update.php:943
+#: wp-includes/update.php:982
 #, php-format
 msgid "%d Retraceur Update"
 msgstr ""
 
 #. translators: %d: Number of available plugin updates.
-#: wp-includes/update.php:948
+#: wp-includes/update.php:987
 #, php-format
 msgid "%d Plugin Update"
 msgid_plural "%d Plugin Updates"
@@ -14113,23 +14107,23 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: Number of available theme updates.
-#: wp-includes/update.php:953
+#: wp-includes/update.php:992
 #, php-format
 msgid "%d Theme Update"
 msgid_plural "%d Theme Updates"
 msgstr[0] ""
 msgstr[1] ""
 
-#: wp-includes/update.php:957
+#: wp-includes/update.php:996
 msgid "Translation Updates"
 msgstr ""
 
-#: wp-includes/update.php:1119
+#: wp-includes/update.php:1158
 msgid "Could not access filesystem."
 msgstr ""
 
 #. translators: %s: Directory name.
-#: wp-includes/update.php:1127
+#: wp-includes/update.php:1166
 #, php-format
 msgid "Unable to locate Retraceur content directory (%s)."
 msgstr ""
