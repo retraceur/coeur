@@ -1,6 +1,6 @@
 {
 	"name": "retraceur",
-	"version": "5.0.0-beta1",
+	"version": "5.0.0-beta2",
 	"description": "Personal Online Publication Hub",
 	"scripts": {
 		"postinstall": "node bin/setup-phpcs.mjs && node bin/phpunit.mjs setup",

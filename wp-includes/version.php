@@ -27,7 +27,7 @@ $wp_version = '7.1.5';
  *
  * @global string $retraceur_version
  */
-$retraceur_version = '5.0.0-beta1';
+$retraceur_version = '5.0.0-beta2';
 
 /**
  * Holds the WP DB revision, increments when changes are made to the WP DB schema.
