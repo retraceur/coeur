@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## [5.0.0-beta2] - 2026-12-21
+
+### Added
+
+- Update API: expose the Retraceur version tested by a release’s author. See [#231](https://github.com/retraceur/coeur/issues/231).
+
+### Changed
+
+- Make the Discovery UI installed badge stand out more. See [#338](https://github.com/retraceur/coeur/issues/338).
+
+
 ## [5.0.0-beta1] - 2026-12-15
 
 ### Added
