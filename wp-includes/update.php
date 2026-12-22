@@ -113,13 +113,14 @@ function retraceur_get_requirement( $html, $type = 'PHP' ) {
 /**
  * Looks for a header (eg: `Tested up to Retraceur`) in the content of a release note.
  *
- * Release notes are provided as HTML by the `releases.atom` feed of GitHub. The header must be
- * on its own line, followed by a version number, eg: `Tested up to Retraceur: 5.0.0`. The first
- * occurrence wins. Anything that is not a version number is ignored.
+ * Release notes are provided as HTML by the `releases.atom` feed of GitHub, and as Markdown by its
+ * REST API. The header must be on its own line, followed by a version number, eg: `Tested up to Retraceur: 5.0.0`.
+ * A list item, a quote, bold or italic text and inline code are supported. The first occurrence wins.
+ * Anything that is not a version number is ignored.
  *
  * @since 5.0.0 Retraceur fork.
  *
- * @param string|null $html   HTML content of the release note.
+ * @param string|null $html   HTML or Markdown content of the release note.
  * @param string      $header The name of the header to look for (case insensitive).
  * @return string The version number, or an empty string when it was not found.
  */
@@ -135,7 +136,10 @@ function retraceur_get_release_header( $html, $header ) {
 	$text = str_replace( "\xC2\xA0", ' ', $text );
 	$text = str_replace( "\r", '', $text );
 
-	$pattern = '/^[ \t]*' . preg_quote( $header, '/' ) . '[ \t]*:[ \t]*(\d+(?:\.\d+){0,2}(?:-[0-9A-Za-z.]+)?)[ \t]*$/mi';
+	// Markdown emphasis and inline code.
+	$text = preg_replace( '/[*_`]+/', '', $text );
+
+	$pattern = '/^[ \t>+-]*' . preg_quote( $header, '/' ) . '[ \t]*:[ \t]*(\d+(?:\.\d+){0,2}(?:-[0-9A-Za-z.]+)?)[ \t]*$/mi';
 
 	if ( preg_match( $pattern, $text, $matches ) ) {
 		return $matches[1];

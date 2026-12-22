@@ -74,6 +74,35 @@ export const getRepositoryCompatibility = createSelector(
 );
 
 /**
+ * Returns the version of Retraceur the latest release of a repository was
+ * tested with (as declared by its author), and whether it covers the running one.
+ *
+ * It is informative only: it must not prevent a repository from being installed.
+ * A release which does not declare any version is considered as tested, as there
+ * is nothing to warn about.
+ *
+ * @param {Object} state      Global application state.
+ * @param {string} repository The repository full name.
+ *
+ * @return {{ version: string, running: string, isTested: boolean }} Tested result.
+ */
+export const getRepositoryTested = createSelector(
+	( state, repository ) => {
+		const version = state?.details?.[ repository ]?.tested_retraceur ?? '';
+		const running = state?.settings?.versions?.retraceur ?? '';
+
+		// Pre-release suffix of the running version is ignored (eg: 5.0.0-beta1).
+		const isTested = ! version || ! running || isVersionSatisfied( version, running.replace( /-.*$/, '' ) );
+
+		return { version, running, isTested };
+	},
+	( state, repository ) => [
+		state?.details?.[ repository ],
+		state?.settings?.versions,
+	]
+);
+
+/**
  * Returns whether the repositories are being requested.
  *
  * @param {Object} state Global application state.
