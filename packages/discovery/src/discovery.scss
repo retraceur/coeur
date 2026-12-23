@@ -245,11 +245,15 @@
 	}
 
 	.components-notice {
-		margin: 1em 0;
+		margin: 1em;
 	}
 }
 
 .dataviews-action-modal__install-repository {
+
+	.components-notice {
+		margin: 1em 0;
+	}
 
 	.retraceur-install-actions,
 	.retraceur-installed-actions {
