@@ -28,6 +28,34 @@ import { unlock } from '../lock-unlock';
 const { Tabs } = unlock( componentsPrivateApis );
 const EMPTY_ARRAY = [];
 
+/**
+ * Informs the Retraceur version the release was tested with is older than the running one.
+ * It does not prevent the installation.
+ *
+ * @param {Object} props        The component props.
+ * @param {Object} props.tested The result of the `getRepositoryTested` selector.
+ *
+ * @return {JSX.Element|null} The notice, if needed.
+ */
+const TestedNotice = ( { tested } ) => {
+	if ( tested.isTested ) {
+		return null;
+	}
+
+	return (
+		<Notice status="warning" isDismissible={ false }>
+			<p>
+				{ sprintf(
+					/* Translators: 1: Retraceur version the author tested the release with, 2: running Retraceur version. */
+					__( 'The author of this release has tested it up to Retraceur %1$s. You are running %2$s.' ),
+					tested.version,
+					tested.running
+				) }
+			</p>
+		</Notice>
+	);
+};
+
 const actions = [
 	{
 		id: 'install-repository',
@@ -35,11 +63,12 @@ const actions = [
 		isEligible: ( item ) => ! item.is_installed,
 		RenderModal: ( { items, closeModal } ) => {
 			const [ item ] = items;
-			const { repository, isRequesting, compatibility, discoverySettings } = useSelect( ( select ) => {
+			const { repository, isRequesting, compatibility, tested, discoverySettings } = useSelect( ( select ) => {
 				return {
 					repository: select( discoveryStore ).getRepository( item.full_name ),
 					isRequesting: select( discoveryStore ).isRequestingRepository( item.full_name ),
 					compatibility: select( discoveryStore ).getRepositoryCompatibility( item.full_name ),
+					tested: select( discoveryStore ).getRepositoryTested( item.full_name ),
 					discoverySettings: select( discoveryStore ).getSettings(),
 				};
 			}, [] );
@@ -153,6 +182,7 @@ const actions = [
 
 			return (
 				<>
+					<TestedNotice tested={ tested } />
 					<Notice status="info" isDismissible={ false }>
 						<p>
 							{ sprintf(
@@ -194,11 +224,12 @@ const actions = [
 			}, [] );
 			const [ item ] = items;
 			const { requestInstallation } = useDispatch( discoveryStore );
-			const { repository, isRequesting, compatibility } = useSelect( ( select ) => {
+			const { repository, isRequesting, compatibility, tested } = useSelect( ( select ) => {
 				return {
 					repository: select( discoveryStore ).getRepository( item.full_name ),
 					isRequesting: select( discoveryStore ).isRequestingRepository( item.full_name ),
 					compatibility: select( discoveryStore ).getRepositoryCompatibility( item.full_name ),
+					tested: select( discoveryStore ).getRepositoryTested( item.full_name ),
 				};
 			}, [] );
 
@@ -322,6 +353,7 @@ const actions = [
 									</ul>
 								</Notice>
 							) }
+							<TestedNotice tested={ tested } />
 							{ ! hasRelease && (
 								<Notice
 									status="warning"
@@ -358,6 +390,12 @@ const actions = [
 										<>
 											<dt>{ __( 'Requires PHP' ) }</dt>
 											<dd>{ repository.requires_php }</dd>
+										</>
+									) }
+									{ repository.tested_retraceur && (
+										<>
+											<dt>{ __( 'Tested up to Retraceur' ) }</dt>
+											<dd>{ repository.tested_retraceur }</dd>
 										</>
 									) }
 									{ repository.last_updated && (

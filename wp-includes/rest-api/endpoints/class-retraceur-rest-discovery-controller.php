@@ -667,6 +667,9 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 			$data['requires_php'] = sanitize_text_field( $manifest['requires']['php'] );
 		}
 
+		// The version of Retraceur a release was tested with is declared by its author in the release note.
+		$data['tested_retraceur'] = '';
+
 		$data['dependencies'] = retraceur_discovery_sanitize_dependencies( $manifest['requires']['dependencies'] ?? array(), $data['type'] );
 
 		// Enrich the response with latest release data.
@@ -674,6 +677,8 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 		$release_data = array();
 		if ( $release ) {
 			$asset = retraceur_discovery_get_release_asset( $data['full_name'], $release );
+
+			$data['tested_retraceur'] = sanitize_text_field( retraceur_get_release_header( $release['body'] ?? '', 'Tested up to Retraceur' ) );
 
 			$release_data = $this->prepare_release_for_response(
 				array(
@@ -950,6 +955,12 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 				'description' => __( 'The minimum required version of PHP.' ),
 				'type'        => 'string',
 				'context'     => array( 'view' ),
+			),
+			'tested_retraceur'   => array(
+				'description' => __( 'The version of Retraceur the latest release was tested with, as declared by its author.' ),
+				'type'        => 'string',
+				'context'     => array( 'view' ),
+				'readonly'    => true,
 			),
 			'dependencies'       => array(
 				'description' => __( 'The list of repository dependencies.' ),
