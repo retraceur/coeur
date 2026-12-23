@@ -28,6 +28,7 @@ final class WP_Theme implements ArrayAccess {
 	 * @since WP 5.4.0 Added `Requires at least` and `Requires PHP` headers.
 	 * @since WP 6.1.0 Added `Update URI` header.
 	 * @since 1.0.0 Retraceur fork added `Requires Retraceur`.
+	 * @since 5.0.0 Retraceur fork added `Tested up to Retraceur`.
 	 * @var string[]
 	 */
 	private static $file_headers = array(
@@ -44,6 +45,7 @@ final class WP_Theme implements ArrayAccess {
 		'DomainPath'     => 'Domain Path',
 		'RequiresWP'     => 'Requires at least',
 		'RequiresR'      => 'Requires Retraceur',
+		'TestedR'        => 'Tested up to Retraceur',
 		'RequiresPHP'    => 'Requires PHP',
 		'UpdateURI'      => 'Update URI',
 		'GitHubThemeURI' => 'GitHub Theme URI',
@@ -859,7 +861,7 @@ final class WP_Theme implements ArrayAccess {
 	 * @phpstan-return (
 	 *     $header is 'Tags'
 	 *         ? string[]|false
-	 *         : ( $header is 'Name'|'ThemeURI'|'Description'|'Author'|'AuthorURI'|'Version'|'Template'|'Status'|'TextDomain'|'DomainPath'|'RequiresWP'|'RequiresPHP'|'UpdateURI'
+	 *         : ( $header is 'Name'|'ThemeURI'|'Description'|'Author'|'AuthorURI'|'Version'|'Template'|'Status'|'TextDomain'|'DomainPath'|'RequiresWP'|'RequiresR'|'TestedR'|'RequiresPHP'|'UpdateURI'
 	 *             ? string|false
 	 *             : false )
 	 * )
@@ -932,10 +934,11 @@ final class WP_Theme implements ArrayAccess {
 	 * @since WP 5.4.0 Added support for `Requires at least` and `Requires PHP` headers.
 	 * @since WP 6.1.0 Added support for `Update URI` header.
 	 * @since 1.0.0 Retraceur fork replaced `Requires at least` with `Requires Retraceur`.
+	 * @since 5.0.0 Retraceur fork added support for the `Tested up to Retraceur` header.
 	 *
 	 * @param string $header Theme header. Accepts 'Name', 'Description', 'Author', 'Version',
-	 *                       'ThemeURI', 'AuthorURI', 'Status', 'Tags', 'RequiresR', 'RequiresPHP',
-	 *                       'UpdateURI'.
+	 *                       'ThemeURI', 'AuthorURI', 'Status', 'Tags', 'RequiresR', 'TestedR',
+	 *                       'RequiresPHP', 'UpdateURI'.
 	 * @param string $value  Value to sanitize.
 	 * @return string|array An array for Tags header, string otherwise.
 	 */
@@ -985,6 +988,7 @@ final class WP_Theme implements ArrayAccess {
 				break;
 			case 'Version':
 			case 'RequiresR':
+			case 'TestedR':
 			case 'RequiresPHP':
 			case 'UpdateURI':
 				$value = strip_tags( $value );

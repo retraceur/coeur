@@ -622,6 +622,7 @@ class Theme_Upgrader extends WP_Upgrader {
 				'Author'      => 'Author',
 				'Template'    => 'Template',
 				'RequiresR'   => 'Requires Retraceur',
+				'TestedR'     => 'Tested up to Retraceur',
 				'RequiresPHP' => 'Requires PHP',
 			)
 		);

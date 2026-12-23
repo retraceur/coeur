@@ -33,6 +33,7 @@
  *          across all sites in an installation. This will prevent a plugin from being
  *          activated on a single site when Multisite is enabled.
  *     Requires Retraceur: Optional. Specify the minimum required Retraceur version.
+ *     Tested up to Retraceur: Optional. Specify the highest Retraceur version the plugin was tested with.
  *     Requires PHP: Optional. Specify the minimum required PHP version.
  *     * / # Remove the space to close comment.
  *
@@ -50,6 +51,7 @@
  * @since WP 6.5.0 Added support for `Requires Plugins` header.
  * @since 1.0.0 Retraceur fork replaced `Requires at least` with `Requires Retraceur`.
  *              It also added `Plugin Type` to differentiate blocks from plugins.
+ * @since 5.0.0 Retraceur fork added support for the `Tested up to Retraceur` header.
  *
  * @param string $plugin_file Absolute path to the main plugin file.
  * @param bool   $markup      Optional. If the returned data should have HTML markup applied.
@@ -70,6 +72,7 @@
  *     @type bool   $Network         Whether the plugin can only be activated network-wide.
  *     @type string $RequiresWP      Minimum required version of WP.
  *     @type string $RequiresR       Minimum required version of Retraceur.
+ *     @type string $TestedR         Highest version of Retraceur the plugin was tested with.
  *     @type string $RequiresPHP     Minimum required version of PHP.
  *     @type string $UpdateURI       ID of the plugin for update purposes, should be a URI.
  *     @type string $RequiresPlugins Comma separated list of dot org plugin slugs.
@@ -93,6 +96,7 @@ function get_plugin_data( $plugin_file, $markup = true, $translate = true ) {
 		'Network'         => 'Network',
 		'RequiresWP'      => 'Requires at least',
 		'RequiresR'       => 'Requires Retraceur',
+		'TestedR'         => 'Tested up to Retraceur',
 		'RequiresPHP'     => 'Requires PHP',
 		'UpdateURI'       => 'Update URI',
 		'RequiresPlugins' => 'Requires Plugins',
