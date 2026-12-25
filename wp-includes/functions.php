@@ -8707,6 +8707,115 @@ function is_retraceur_version_compatible( $required ) {
 }
 
 /**
+ * Sanitizes the Retraceur version a project declares to have been tested with.
+ *
+ * @since 5.0.0 Retraceur fork.
+ * @access private
+ *
+ * @param mixed $tested The declared version.
+ * @return string The version, or an empty string if it is not a version number.
+ */
+function _retraceur_sanitize_tested_version( $tested ) {
+	if ( ! is_string( $tested ) ) {
+		return '';
+	}
+
+	$tested = trim( $tested );
+
+	if ( ! preg_match( '/^\d+(?:\.\d+){0,2}(?:-[0-9A-Za-z.]+)?$/', $tested ) ) {
+		return '';
+	}
+
+	return $tested;
+}
+
+/**
+ * Gets the gap between a Retraceur version and the one a project was tested with.
+ *
+ * The pre-release suffix of the Retraceur version is ignored (`5.0.0-beta1` is `5.0.0`),
+ * and missing segments of the tested version are read as `0` (`5` is `5.0.0`).
+ *
+ * - `none`: the tested version is the same or higher. An empty or invalid tested version is
+ *   not a gap either: there is nothing to report.
+ * - `patch`: only the patch segment is higher (eg: tested `5.0.0`, Retraceur `5.0.1`).
+ * - `minor`: the minor segment is higher (eg: tested `5.0.0`, Retraceur `5.1.0`).
+ * - `major`: the major segment is higher (eg: tested `5.0.0`, Retraceur `6.0.0`).
+ *
+ * @since 5.0.0 Retraceur fork.
+ *
+ * @global string $_retraceur_tests_version The Retraceur version string. Used only in Core tests.
+ *
+ * @param string $tested  The highest Retraceur version the project was tested with.
+ * @param string $version Optional. The Retraceur version to compare with. Defaults to the current one.
+ * @return string One of `none`, `patch`, `minor` or `major`.
+ */
+function retraceur_get_tested_gap( $tested, $version = '' ) {
+	$tested = _retraceur_sanitize_tested_version( $tested );
+
+	if ( '' === $tested ) {
+		return 'none';
+	}
+
+	if ( '' === $version ) {
+		if (
+			defined( 'WP_RUN_CORE_TESTS' )
+			&& WP_RUN_CORE_TESTS
+			&& isset( $GLOBALS['_retraceur_tests_version'] )
+		) {
+			$version = $GLOBALS['_retraceur_tests_version'];
+		} else {
+			$version = retraceur_get_version();
+		}
+	}
+
+	// Strip off any -alpha, -RC, -beta, -src suffixes.
+	list( $running ) = explode( '-', $version );
+
+	// Read the missing segments of the tested version as `0`.
+	list( $tested_numbers ) = explode( '-', $tested );
+
+	$tested_parts  = array_map( 'intval', array_pad( explode( '.', $tested_numbers ), 3, 0 ) );
+	$running_parts = array_map( 'intval', array_pad( explode( '.', $running ), 3, 0 ) );
+	$tested        = implode( '.', $tested_parts ) . substr( $tested, strlen( $tested_numbers ) );
+
+	if ( version_compare( $tested, $running, '>=' ) ) {
+		return 'none';
+	}
+
+	if ( $running_parts[0] > $tested_parts[0] ) {
+		return 'major';
+	}
+
+	if ( $running_parts[1] > $tested_parts[1] ) {
+		return 'minor';
+	}
+
+	return 'patch';
+}
+
+/**
+ * Checks if an update of a project declares a Retraceur version covering the current one.
+ *
+ * It tells whether the update fixes the situation of an installed project which was not tested
+ * with the current version of Retraceur.
+ *
+ * @since 5.0.0 Retraceur fork.
+ *
+ * @param array|object|null $update The update data of the project, as stored in the
+ *                                  `update_plugins` or `update_themes` site transients.
+ * @return bool True if the update was tested with the current version of Retraceur, false otherwise.
+ */
+function retraceur_has_tested_update( $update ) {
+	if ( ! $update ) {
+		return false;
+	}
+
+	$tested = _retraceur_sanitize_tested_version( ( (array) $update )['tested'] ?? '' );
+
+	return '' !== $tested && 'none' === retraceur_get_tested_gap( $tested );
+}
+
+/**
  * Checks compatibility with the current WP version.
  *
  * @since WP 5.2.0
