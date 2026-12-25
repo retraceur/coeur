@@ -846,8 +846,17 @@ class WP_Plugins_List_Table extends WP_List_Table {
 		$requires_wp  = $plugin_data['RequiresWP'] ?? null;
 		$requires_r   = $plugin_data['RequiresR'] ?? null;
 
+		$tested_r       = $plugin_data['TestedR'] ?? '';
+		$plugin_updates = get_site_transient( 'update_plugins' );
+
 		$compatible_php = is_php_version_compatible( $requires_php );
 		$is_compatible  = is_wp_version_compatible( $requires_wp ) && is_retraceur_version_compatible( $requires_r );
+
+		// The author tested the plugin with a former major version of Retraceur.
+		$is_untested = $is_compatible && 'major' === retraceur_get_tested_gap( $tested_r );
+
+		// An update of the plugin was tested with the running version of Retraceur.
+		$has_tested_update = $is_untested && retraceur_has_tested_update( $plugin_updates->response[ $plugin_file ] ?? null );
 
 		$has_dependents          = WP_Plugin_Dependencies::has_dependents( $plugin_file );
 		$has_active_dependents   = WP_Plugin_Dependencies::has_active_dependents( $plugin_file );
@@ -1206,7 +1215,8 @@ class WP_Plugins_List_Table extends WP_List_Table {
 		if (
 			! $compatible_php ||
 			! $is_compatible ||
-			! $requires_r
+			! $requires_r ||
+			$is_untested
 		) {
 			$class .= ' update';
 		}
@@ -1468,16 +1478,44 @@ class WP_Plugins_List_Table extends WP_List_Table {
 			echo '</td></tr>';
 		}
 
-		// It's not a plugin the author tested with Retraceur.
-		if ( ! $requires_r ) {
+		/*
+		 * It's not a plugin the author tested with Retraceur, or with the running major version of it.
+		 * The missing `Requires Retraceur` header comes first: only one warning is displayed.
+		 */
+		if ( ! $requires_r || $is_untested ) {
 			printf(
 				'<tr class="plugin-update-tr"><td colspan="%s" class="plugin-update colspanchange">',
 				esc_attr( $this->get_column_count() )
 			);
 
-			$admin_notice_message = 'block' === $plugin_type
-				? __( 'The block’s author has not declared any compatibility with Retraceur. Activating it may generate issues.' )
-				: __( 'The plugin’s author has not declared any compatibility with Retraceur. Activating it may generate issues.' );
+			if ( ! $requires_r ) {
+				$admin_notice_message = 'block' === $plugin_type
+					? __( 'The block’s author has not declared any compatibility with Retraceur. Activating it may generate issues.' )
+					: __( 'The plugin’s author has not declared any compatibility with Retraceur. Activating it may generate issues.' );
+			} else {
+				$tested_version = esc_html( _retraceur_sanitize_tested_version( $tested_r ) );
+				$updates_url    = esc_url( admin_url( 'update-core.php' ) );
+
+				if ( 'block' === $plugin_type && $has_tested_update ) {
+					/* translators: 1: Retraceur version. 2: URL of the Updates screen. */
+					$admin_notice_message = sprintf( __( 'The block’s author last tested the installed version with Retraceur %1$s, an earlier major version than the one you are running. An update tested with your version of Retraceur is available on the <a href="%2$s">Updates screen</a>.' ), $tested_version, $updates_url );
+				} elseif ( $has_tested_update ) {
+					/* translators: 1: Retraceur version. 2: URL of the Updates screen. */
+					$admin_notice_message = sprintf( __( 'The plugin’s author last tested the installed version with Retraceur %1$s, an earlier major version than the one you are running. An update tested with your version of Retraceur is available on the <a href="%2$s">Updates screen</a>.' ), $tested_version, $updates_url );
+				} elseif ( 'block' === $plugin_type && $is_active ) {
+					/* translators: %s: Retraceur version. */
+					$admin_notice_message = sprintf( __( 'The block’s author last tested it with Retraceur %s, an earlier major version than the one you are running. It may generate issues.' ), $tested_version );
+				} elseif ( 'block' === $plugin_type ) {
+					/* translators: %s: Retraceur version. */
+					$admin_notice_message = sprintf( __( 'The block’s author last tested it with Retraceur %s, an earlier major version than the one you are running. Activating it may generate issues.' ), $tested_version );
+				} elseif ( $is_active ) {
+					/* translators: %s: Retraceur version. */
+					$admin_notice_message = sprintf( __( 'The plugin’s author last tested it with Retraceur %s, an earlier major version than the one you are running. It may generate issues.' ), $tested_version );
+				} else {
+					/* translators: %s: Retraceur version. */
+					$admin_notice_message = sprintf( __( 'The plugin’s author last tested it with Retraceur %s, an earlier major version than the one you are running. Activating it may generate issues.' ), $tested_version );
+				}
+			}
 
 			wp_admin_notice(
 				$admin_notice_message,

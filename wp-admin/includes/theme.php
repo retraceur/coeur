@@ -330,7 +330,8 @@ function wp_prepare_themes_for_js( $themes = null ) {
 
 	WP_Theme::sort_by_name( $themes );
 
-	$parents = array();
+	$parents       = array();
+	$theme_updates = get_site_transient( 'update_themes' );
 
 	foreach ( $themes as $theme ) {
 		$slug         = $theme->get_stylesheet();
@@ -363,6 +364,14 @@ function wp_prepare_themes_for_js( $themes = null ) {
 			$customize_action = esc_url( $customize_action );
 		}
 
+		$compatible_r = is_wp_version_compatible( $theme->get( 'RequiresWP' ) ) && is_retraceur_version_compatible( $theme->get( 'RequiresR' ) );
+		$tested_r     = _retraceur_sanitize_tested_version( $theme->get( 'TestedR' ) );
+
+		// The author tested the theme with a former major version of Retraceur.
+		$is_untested = $compatible_r
+			&& ! empty( $theme->get( 'RequiresR' ) )
+			&& 'major' === retraceur_get_tested_gap( $tested_r );
+
 		$prepared_themes[ $slug ] = array(
 			'id'            => $slug,
 			'name'          => $theme->display( 'Name' ),
@@ -372,8 +381,11 @@ function wp_prepare_themes_for_js( $themes = null ) {
 			'authorAndUri'  => $theme->display( 'Author' ),
 			'tags'          => $theme->display( 'Tags' ),
 			'version'       => $theme->get( 'Version' ),
-			'compatibleWP'  => is_wp_version_compatible( $theme->get( 'RequiresWP' ) ) && is_retraceur_version_compatible( $theme->get( 'RequiresR' ) ),
+			'compatibleWP'  => $compatible_r,
 			'isRetraceurD'  => ! empty( $theme->get( 'RequiresR' ) ),
+			'testedR'       => $tested_r,
+			'untestedR'     => $is_untested,
+			'testedUpdateR' => $is_untested && retraceur_has_tested_update( $theme_updates->response[ $slug ] ?? null ),
 			'compatiblePHP' => is_php_version_compatible( $theme->get( 'RequiresPHP' ) ),
 			'parent'        => $parent,
 			'active'        => $slug === $current_theme,

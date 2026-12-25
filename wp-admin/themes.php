@@ -415,6 +415,27 @@ foreach ( $themes as $theme ) :
 				)
 			);
 		}
+
+		if ( $theme['untestedR'] ) {
+			if ( $theme['testedUpdateR'] ) {
+				/* translators: 1: Retraceur version. 2: URL of the Updates screen. */
+				$untested_message = sprintf( __( 'The theme’s author last tested the installed version with Retraceur %1$s, an earlier major version than the one you are running. An update tested with your version of Retraceur is available on the <a href="%2$s">Updates screen</a>.' ), esc_html( $theme['testedR'] ), esc_url( admin_url( 'update-core.php' ) ) );
+			} elseif ( $theme['active'] ) {
+				/* translators: %s: Retraceur version. */
+				$untested_message = sprintf( __( 'The theme’s author last tested it with Retraceur %s, an earlier major version than the one you are running. It may generate issues.' ), esc_html( $theme['testedR'] ) );
+			} else {
+				/* translators: %s: Retraceur version. */
+				$untested_message = sprintf( __( 'The theme’s author last tested it with Retraceur %s, an earlier major version than the one you are running. Activating it may generate issues.' ), esc_html( $theme['testedR'] ) );
+			}
+
+			wp_admin_notice(
+				$untested_message,
+				array(
+					'type'               => 'warning',
+					'additional_classes' => array( 'inline', 'notice-alt' ),
+				)
+			);
+		}
 	}
 
 	/* translators: %s: Theme name. */
@@ -642,6 +663,21 @@ if ( ! is_multisite() && $broken_themes ) {
 		</div>
 	<# } #>
 
+	<# if ( data.untestedR ) { #>
+		<div class="notice notice-warning notice-alt">
+			<# if ( data.testedUpdateR ) { #>
+				<?php /* translators: 1: Retraceur version. 2: URL of the Updates screen. */ ?>
+				<p><?php echo wp_kses( sprintf( __( 'The theme’s author last tested the installed version with Retraceur %1$s, an earlier major version than the one you are running. An update tested with your version of Retraceur is available on the <a href="%2$s">Updates screen</a>.' ), '{{ data.testedR }}', esc_url( admin_url( 'update-core.php' ) ) ), array( 'a' => array( 'href' => true ) ) ); ?></p>
+			<# } else if ( data.active ) { #>
+				<?php /* translators: %s: Retraceur version. */ ?>
+				<p><?php echo esc_html( sprintf( __( 'The theme’s author last tested it with Retraceur %s, an earlier major version than the one you are running. It may generate issues.' ), '{{ data.testedR }}' ) ); ?></p>
+			<# } else { #>
+				<?php /* translators: %s: Retraceur version. */ ?>
+				<p><?php echo esc_html( sprintf( __( 'The theme’s author last tested it with Retraceur %s, an earlier major version than the one you are running. Activating it may generate issues.' ), '{{ data.testedR }}' ) ); ?></p>
+			<# } #>
+		</div>
+	<# } #>
+
 	<?php
 	/* translators: %s: Theme name. */
 	$details_aria_label = sprintf( _x( 'View Theme Details for %s', 'theme' ), '{{ data.name }}' );
@@ -791,6 +827,21 @@ if ( ! is_multisite() && $broken_themes ) {
 				<# if ( ! data.isRetraceurD ) { #>
 					<div class="notice notice-warning notice-alt notice-large">
 						<p><?php esc_html_e( 'The theme’s author has not declared compatibility with Retraceur. Activating it may generate issues.' ); ?></p>
+					</div>
+				<# } #>
+
+				<# if ( data.untestedR ) { #>
+					<div class="notice notice-warning notice-alt notice-large">
+						<# if ( data.testedUpdateR ) { #>
+							<?php /* translators: 1: Retraceur version. 2: URL of the Updates screen. */ ?>
+							<p><?php echo wp_kses( sprintf( __( 'The theme’s author last tested the installed version with Retraceur %1$s, an earlier major version than the one you are running. An update tested with your version of Retraceur is available on the <a href="%2$s">Updates screen</a>.' ), '{{ data.testedR }}', esc_url( admin_url( 'update-core.php' ) ) ), array( 'a' => array( 'href' => true ) ) ); ?></p>
+						<# } else if ( data.active ) { #>
+							<?php /* translators: %s: Retraceur version. */ ?>
+							<p><?php echo esc_html( sprintf( __( 'The theme’s author last tested it with Retraceur %s, an earlier major version than the one you are running. It may generate issues.' ), '{{ data.testedR }}' ) ); ?></p>
+						<# } else { #>
+							<?php /* translators: %s: Retraceur version. */ ?>
+							<p><?php echo esc_html( sprintf( __( 'The theme’s author last tested it with Retraceur %s, an earlier major version than the one you are running. Activating it may generate issues.' ), '{{ data.testedR }}' ) ); ?></p>
+						<# } #>
 					</div>
 				<# } #>
 
