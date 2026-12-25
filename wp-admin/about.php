@@ -55,123 +55,99 @@ require_once ABSPATH . 'wp-admin/admin-header.php';
 			</div>
 		</div>
 
-		<div class="about__section has-2-columns">
+		<div class="about__section">
 			<div class="column is-vertically-aligned-center">
-				<div class="about__image svg">
-					<img src="https://wsrv.nl/?url=https://raw.githubusercontent.com/retraceur/ressources/refs/heads/main/images/discovery-ui.svg" alt="" />
-				</div>
-			</div>
-			<div class="column is-vertically-aligned-center">
-				<h3><?php esc_html_e( 'An open crossroads for evolving your site' ); ?></h3>
+				<h3><?php esc_html_e( 'Your personal presence on the Web keeps evolving.' ); ?></h3>
 				<p>
 					<strong>
-						<?php esc_html_e( 'Retraceur was born from a simple goal: taking back control of our personal presence on the Web.' ); ?>
+						<?php esc_html_e( 'Retraceur 5.0.0 marks another milestone in building an independent and open Personal Online Publication Hub.' ); ?>
 					</strong>
-					<br /><?php esc_html_e( 'This new version takes an important step in that direction.' ); ?>
-					<br /><?php esc_html_e( 'Retraceur can now discover and update the Plugins and Blocks that enrich our sites, without creating a new dependency on a centralized platform.' ); ?>
+					<br /><?php esc_html_e( 'This release extends the discovery and update mechanisms previously introduced for Plugins and Blocks to Themes.' ); ?>
 				</p>
-				<h4><?php esc_html_e( 'Discover, choose, contribute' ); ?></h4>
-				<p>
-					<?php
-					printf(
-						/* Translators: 1: The discovery API name in bold format. 2. Link to the Blocks directory documentation page. */
-						esc_html__( 'Retraceur now provides %1$s that allows Plugins and %2$s to make themselves available to sites that want to use them.' ),
-						'<strong>' . esc_html_x( 'a discovery API', 'about 4.0 page' ) . '</strong>',
-						sprintf(
-							'<a href="%1$s" target="_blank">%2$s</a>',
-							/* translators: use the URL of the documentation for your language */
-							esc_url( __( 'https://retraceur.github.io/administration/discover-blocks/' ) ),
-							__( 'Blocks' ) . ' <span class="dashicons dashicons-external" style="text-decoration: none; vertical-align: text-bottom"></span>'
-						)
-					);
-					?>
-					<br /><?php esc_html_e( 'The goal is more ambitious than rebuilding another centralized directory: freeing developers to publish, and users to discover Plugins and Blocks.' ); ?>
-					<br />
-					<?php
-					printf(
-						/* Translators: %s: The discovery API goal in blod format. */
-						esc_html__( 'The direction is clear: progressively build a “%s” mechanism that will ultimately depend on no particular infrastructure.' ),
-						'<strong>' . esc_html_x( 'forge-agnostic', 'about 4.0 page' ) . '</strong>'
-					);
-					?>
-					<br /><?php esc_html_e( 'For this first version, Retraceur relies on GitHub, a forge widely used by open-source projects and a natural starting point for Retraceur resources.' ); ?>
-				</p>
-			</div>
-		</div>
+				<div class="about__image svg">
+					<img src="https://wsrv.nl/?url=https://raw.githubusercontent.com/retraceur/ressources/refs/heads/main/images/theme-gallery.svg" alt="" />
+				</div>
 
-		<div class="about__section has-1-column">
-			<div class="column">
-				<p class="is-subheading italic">
-					<?php esc_html_e( 'A crossroads rather than a destination.' ); ?><br />
-					<?php esc_html_e( 'Resources rather than a curated catalog.' ); ?><br />
-					<?php esc_html_e( 'A first forge, but not a forge imposed forever.' ); ?>
+				<hr class="is-invisible is-large" />
+
+				<h3><?php esc_html_e( 'Themes join the discovery process' ); ?></h3>
+				<p>
+					<strong>
+						<?php esc_html_e( 'Retraceur’s Discovery API now supports Themes.' ); ?>
+					</strong>
+					<br /><?php esc_html_e( 'Theme developers can make their creations discoverable by Retraceur sites without relying on a centralized directory.' ); ?>
+					<br /><?php esc_html_e( 'You can explore new ways to customize your site while remaining in control of the resources you choose to use.' ); ?>
+					<br />
+					<strong>
+						<?php esc_html_e( 'More freedom to create, more opportunities to discover.' ); ?>
+					</strong>
+				</p>
+				<h3><?php esc_html_e( 'Update Themes without leaving your dashboard' ); ?></h3>
+				<p>
+					<?php esc_html_e( 'The new Theme Update API completes this approach.' ); ?>
+					<br /><?php esc_html_e( 'Retraceur can now check whether newer versions of installed Themes are available and offer to update them directly from your site’s administration.' ); ?>
+					<br /><?php esc_html_e( 'Theme discovery and maintenance now follow the same independent approach already established for Plugins and Blocks.' ); ?>
+					<br />
+					<strong>
+						<?php esc_html_e( 'Your Themes evolve. Your site stays in your hands.' ); ?>
+					</strong>
 				</p>
 			</div>
 		</div>
 
 		<div class="about__section has-2-columns">
 			<div class="column is-vertically-aligned-center">
-				<h4><?php esc_html_e( 'Update without giving up independence' ); ?></h4>
-				<p>
-					<?php
-					printf(
-						/* Translators: %s: The update API name in bold format. */
-						esc_html__( 'This same approach guided the design of %s.' ),
-						'<strong>' . esc_html_x( 'the update API', 'about 4.0 page' ) . '</strong>'
-					);
-					?>
-					<br /><?php esc_html_e( 'Retraceur can now check whether new versions of installed Plugins and Blocks are available, and offer to update them directly from the site administration, currently relying on GitHub.' ); ?>
-					<br />
-					<?php
-					printf(
-						/* Translators: %s: The update API goal in blod format. */
-						esc_html__( 'Here too, the direction is the same: enable infrastructure %s so that no single one becomes essential to Retraceur\'s operation.' ),
-						'<strong>' . esc_html_x( 'to diversify', 'about 4.0 page' ) . '</strong>'
-					);
-					?>
-					<br /><?php esc_html_e( 'Version 4.0.0 lays the first foundations for a distributed system where responsibility for publishing, distributing, and updating resources progressively belongs to the people who create and use them.' ); ?>
-				</p>
+				<div class="about__image svg">
+					<img src="https://raw.githubusercontent.com/retraceur/ressources/refs/heads/main/images/celebrate.svg" alt="" />
+				</div>
 			</div>
 			<div class="column is-vertically-aligned-center">
-				<div class="about__image svg">
-					<img src="https://wsrv.nl/?url=https://raw.githubusercontent.com/retraceur/ressources/refs/heads/main/images/unified-update-management.svg" alt="" />
-				</div>
+				<h3><?php esc_html_e( 'An administration experience that keeps getting better' ); ?></h3>
+				<p><?php esc_html_e( 'This release also brings several improvements to the administration experience:' ); ?></p>
+				<ul>
+					<li><?php esc_html_e( 'Site Identity: the Identity panel is now available in the Site Editor, making it easier to manage the information that represents your online presence.' ); ?></li>
+					<li><?php esc_html_e( 'Theme installation: uploading a Theme is now available directly from its dedicated management screen.' ); ?></li>
+					<li><?php esc_html_e( 'Administration navigation: the admin bar is now available on every administration screen.' ); ?></li>
+					<li><?php esc_html_e( 'New Blocks: the Playlist and Tabs Blocks expand your options for publishing and presenting content.' ); ?></li>
+				</ul>
 			</div>
 		</div>
 
 		<hr class="is-invisible is-large" />
 
+		<div class="about__section has-1-column">
+			<div class="column">
+				<p class="is-subheading italic">
+					<?php esc_html_e( 'An open-source project also grows through' ); ?><br />
+					<?php esc_html_e( 'the people who choose to take part in it.' ); ?>
+				</p>
+			</div>
+		</div>
+
 		<div class="about__section has-2-columns">
 			<div class="column">
-				<h3><?php esc_html_e( 'A few extra treats!' ); ?></h3>
+				<h3><?php esc_html_e( 'Celebrating our first new contributor!' ); ?></h3>
 				<p>
-					<strong><?php esc_html_e( 'Three new Blocks' ); ?></strong><br />
+					<strong>
 					<?php
 					printf(
-						/* Translators: 1: first block name. 2: second block name. 3: Third block name. */
-						esc_html__( 'Designing your website and writing your content in Retraceur gets three new native Blocks: %1$s, %2$s and %3$s.' ),
-						'<strong>' . esc_html_x( 'Breadcrumbs', 'about 4.0 page' ) . '</strong>',
-						'<strong>' . esc_html_x( 'Table of Contents', 'about 4.0 page' ) . '</strong>',
-						'<strong>' . esc_html_x( 'Icons', 'about 4.0 page' ) . '</strong>'
+						/* translators: %s is the link to the Contributors page. */
+						esc_html__( 'Retraceur welcomes %s beyond its original creator!' ),
+						sprintf(
+							'<a href="%1$s#contributors">%2$s</a>',
+							esc_url( self_admin_url( 'credits.php' ) ),
+							__( 'its first contributor' )
+						)
 					);
 					?>
+					</strong>
+					<br />
 				</p>
 			</div>
 			<div class="column is-vertically-aligned-bottom">
 				<p>
-					<strong><?php esc_html_e( 'Unified update management' ); ?></strong><br />
-					<?php
-					printf(
-						/* translators: %s is the link to the Plugin & Block updates. */
-						esc_html__( '%s are now managed from the same administration screen already used for Retraceur core updates.' ),
-						sprintf(
-							'<a href="%1$s" target="_blank">%2$s</a>',
-							/* translators: use the URL of the documentation for your language */
-							esc_url( __( 'https://retraceur.github.io/administration/manage-updates/#plugin--block-updates' ) ),
-							__( 'Plugin and Block updates' ) . ' <span class="dashicons dashicons-external" style="text-decoration: none; vertical-align: text-bottom"></span>'
-						)
-					);
-					?>
+					<?php esc_html_e( 'This is a meaningful milestone for a project built from the beginning around independence and a willingness to share resources and responsibilities.' ); ?>
+					<br /><?php esc_html_e( 'Thank you for this first contribution, and welcome aboard!' ); ?>
 				</p>
 			</div>
 		</div>
