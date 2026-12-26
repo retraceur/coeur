@@ -90,7 +90,12 @@ if ( current_user_can( 'switch_themes' ) && isset( $_GET['action'] ) ) {
 		if ( $active->get( 'Template' ) === $_GET['stylesheet'] ) {
 			wp_redirect( admin_url( 'themes.php?delete-active-child=true' ) );
 		} else {
-			delete_theme( $_GET['stylesheet'] );
+			$deleted = delete_theme( $_GET['stylesheet'] );
+
+			if ( is_wp_error( $deleted ) && 'retraceur_theme_deletion_protected' === $deleted->get_error_code() ) {
+				wp_die( esc_html( $deleted->get_error_message() ), 403 );
+			}
+
 			wp_redirect( admin_url( 'themes.php?deleted=true' ) );
 		}
 		exit;
@@ -591,7 +596,9 @@ if ( ! is_multisite() && $broken_themes ) {
 				}
 			}
 
-			if ( $can_delete ) {
+			if ( $can_delete && retraceur_is_theme_deletion_protected( $broken_theme->get_stylesheet() ) ) {
+				echo '<td></td>';
+			} elseif ( $can_delete ) {
 				$stylesheet = $broken_theme->get_stylesheet();
 				$delete_url = add_query_arg(
 					array(
