@@ -125,6 +125,10 @@ class Plugin_Installer_Skin extends WP_Upgrader_Skin {
 				$plugin_type = 'block';
 			}
 
+			if ( 'upload' === $this->type && $this->result && ! is_wp_error( $this->result ) ) {
+				$this->render_compatibility_warning( $plugin_data, $plugin_type, false );
+			}
+
 			$from = isset( $_GET['from'] ) ? wp_unslash( $_GET['from'] ) : 'plugins';
 
 			if ( 'import' === $from ) {
@@ -206,6 +210,58 @@ class Plugin_Installer_Skin extends WP_Upgrader_Skin {
 	}
 
 	/**
+	 * Displays the warning about the compatibility of an uploaded plugin or block with Retraceur.
+	 *
+	 * The missing `Requires Retraceur` header comes first. Otherwise, the warning is about a project
+	 * which was last tested with an earlier major version of Retraceur (`Tested up to Retraceur`).
+	 *
+	 * @since 5.0.0 Retraceur fork.
+	 *
+	 * @param array  $plugin_data  The data of the uploaded plugin.
+	 * @param string $plugin_type  Either `regular` or `block`.
+	 * @param bool   $is_overwrite Whether the uploaded plugin is replacing an installed one.
+	 */
+	private function render_compatibility_warning( $plugin_data, $plugin_type, $is_overwrite ) {
+		$plugin_data = (array) $plugin_data;
+		$tested_r    = $plugin_data['TestedR'] ?? '';
+		$message     = '';
+
+		if ( empty( $plugin_data['RequiresR'] ) ) {
+			if ( 'block' === $plugin_type ) {
+				$message = __( 'The block’s author has not declared any compatibility with Retraceur. Activating it may generate issues.' );
+			} else {
+				$message = __( 'The plugin’s author has not declared any compatibility with Retraceur. Activating it may generate issues.' );
+			}
+		} elseif ( 'major' === retraceur_get_tested_gap( $tested_r ) ) {
+			$tested_version = esc_html( _retraceur_sanitize_tested_version( $tested_r ) );
+
+			if ( $is_overwrite && 'block' === $plugin_type ) {
+				/* translators: %s: Retraceur version. */
+				$message = sprintf( __( 'The author of the uploaded block last tested it with Retraceur %s, an earlier major version than the one you are running. It may generate issues.' ), $tested_version );
+			} elseif ( $is_overwrite ) {
+				/* translators: %s: Retraceur version. */
+				$message = sprintf( __( 'The author of the uploaded plugin last tested it with Retraceur %s, an earlier major version than the one you are running. It may generate issues.' ), $tested_version );
+			} elseif ( 'block' === $plugin_type ) {
+				/* translators: %s: Retraceur version. */
+				$message = sprintf( __( 'The block’s author last tested it with Retraceur %s, an earlier major version than the one you are running. Activating it may generate issues.' ), $tested_version );
+			} else {
+				/* translators: %s: Retraceur version. */
+				$message = sprintf( __( 'The plugin’s author last tested it with Retraceur %s, an earlier major version than the one you are running. Activating it may generate issues.' ), $tested_version );
+			}
+		}
+
+		if ( $message ) {
+			wp_admin_notice(
+				$message,
+				array(
+					'type'               => 'warning',
+					'additional_classes' => array( 'inline', 'notice-alt' ),
+				)
+			);
+		}
+	}
+
+	/**
 	 * Checks if the plugin can be overwritten and outputs the HTML for overwriting a plugin on upload.
 	 *
 	 * @since WP 5.5.0
@@ -254,6 +310,7 @@ class Plugin_Installer_Skin extends WP_Upgrader_Skin {
 			'Version'     => __( 'Version' ),
 			'Author'      => __( 'Author' ),
 			'RequiresR'   => __( 'Required Retraceur version' ),
+			'TestedR'     => __( 'Tested up to Retraceur' ),
 			'RequiresPHP' => __( 'Required PHP version' ),
 		);
 
@@ -360,6 +417,8 @@ class Plugin_Installer_Skin extends WP_Upgrader_Skin {
 		$blocked_message .= '</ul>';
 
 		if ( $can_update ) {
+			$this->render_compatibility_warning( $new_plugin_data, $plugin_type, true );
+
 			if ( $this->is_downgrading ) {
 				if ( 'block' === $plugin_type ) {
 					$warning = __( 'You are uploading an older version of a current block. You can continue to install the older version, but be sure to back up your database and files first.' );

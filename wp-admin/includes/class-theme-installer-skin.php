@@ -111,6 +111,10 @@ class Theme_Installer_Skin extends WP_Upgrader_Skin {
 		$stylesheet = $this->upgrader->result['destination_name'];
 		$template   = $theme_info->get_template();
 
+		if ( 'upload' === $this->type && $this->result && ! is_wp_error( $this->result ) ) {
+			$this->render_compatibility_warning( $theme_info->get( 'RequiresR' ), $theme_info->get( 'TestedR' ), false );
+		}
+
 		$activate_link = add_query_arg(
 			array(
 				'action'     => 'activate',
@@ -177,6 +181,46 @@ class Theme_Installer_Skin extends WP_Upgrader_Skin {
 	}
 
 	/**
+	 * Displays the warning about the compatibility of an uploaded theme with Retraceur.
+	 *
+	 * The missing `Requires Retraceur` header comes first. Otherwise, the warning is about a theme
+	 * which was last tested with an earlier major version of Retraceur (`Tested up to Retraceur`).
+	 *
+	 * @since 5.0.0 Retraceur fork.
+	 *
+	 * @param string|false $requires_r   The Retraceur version required by the uploaded theme.
+	 * @param string|false $tested_r     The Retraceur version the uploaded theme was tested with.
+	 * @param bool         $is_overwrite Whether the uploaded theme is replacing an installed one.
+	 */
+	private function render_compatibility_warning( $requires_r, $tested_r, $is_overwrite ) {
+		$message = '';
+
+		if ( empty( $requires_r ) ) {
+			$message = __( 'The theme’s author has not declared compatibility with Retraceur. Activating it may generate issues.' );
+		} elseif ( 'major' === retraceur_get_tested_gap( $tested_r ) ) {
+			$tested_version = esc_html( _retraceur_sanitize_tested_version( $tested_r ) );
+
+			if ( $is_overwrite ) {
+				/* translators: %s: Retraceur version. */
+				$message = sprintf( __( 'The author of the uploaded theme last tested it with Retraceur %s, an earlier major version than the one you are running. It may generate issues.' ), $tested_version );
+			} else {
+				/* translators: %s: Retraceur version. */
+				$message = sprintf( __( 'The theme’s author last tested it with Retraceur %s, an earlier major version than the one you are running. Activating it may generate issues.' ), $tested_version );
+			}
+		}
+
+		if ( $message ) {
+			wp_admin_notice(
+				$message,
+				array(
+					'type'               => 'warning',
+					'additional_classes' => array( 'inline', 'notice-alt' ),
+				)
+			);
+		}
+	}
+
+	/**
 	 * Checks if the theme can be overwritten and outputs the HTML for overwriting a theme on upload.
 	 *
 	 * @since WP 5.5.0
@@ -229,6 +273,7 @@ class Theme_Installer_Skin extends WP_Upgrader_Skin {
 			'Version'     => __( 'Version' ),
 			'Author'      => __( 'Author' ),
 			'RequiresR'   => __( 'Required Retraceur version' ),
+			'TestedR'     => __( 'Tested up to Retraceur' ),
 			'RequiresPHP' => __( 'Required PHP version' ),
 			'Template'    => __( 'Parent theme' ),
 		);
@@ -316,6 +361,8 @@ class Theme_Installer_Skin extends WP_Upgrader_Skin {
 		$blocked_message .= '</ul>';
 
 		if ( $can_update ) {
+			$this->render_compatibility_warning( $requires_r, $new_theme_data['TestedR'] ?? '', true );
+
 			if ( $this->is_downgrading ) {
 				$warning = __( 'You are uploading an older version of the installed theme. You can continue to install the older version, but be sure to back up your database and files first.' );
 			} else {
