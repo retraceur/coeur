@@ -113,7 +113,6 @@ if ( current_user_can( 'switch_themes' ) ) {
 	$help_overview = '<p>' . __( 'This screen is used for managing your installed themes. Aside from the default theme(s) included with your Retraceur installation, themes are designed and developed by third parties.' ) . '</p>' .
 		'<p>' . __( 'From this screen you can:' ) . '</p>' .
 		'<ul><li>' . __( 'Hover or tap to see the Activate and Customize buttons' ) . '</li>' .
-		'<li>' . __( 'Click on the theme to see the theme name, version, author, description, tags, and the Delete link' ) . '</li>' .
 		'<li>' . __( 'Click on a theme to open the Theme Details dialog and see the theme name, version, author, description, tags, and the Delete link.' ) . '</li>' .
 		'<li>' . __( 'Use the buttons at the top of the dialog, or <code>alt</code>/<code>option</code> plus the left or right arrow keys on your keyboard, to navigate between themes quickly.' ) . '</li></ul>' .
 		'</ul>' .
@@ -128,6 +127,39 @@ if ( current_user_can( 'switch_themes' ) ) {
 		)
 	);
 } // End if 'switch_themes'.
+
+if ( current_user_can( 'install_themes' ) ) {
+	$help_install = '<p>' . esc_html__( 'If you want to install a theme that you’ve downloaded elsewhere, click the "Upload Theme" button above the themes list. You will be prompted to upload the .zip package, and once uploaded, you can activate the new theme.' ) . '</p>';
+
+	get_current_screen()->add_help_tab(
+		array(
+			'id'      => 'adding-themes',
+			'title'   => esc_html__( 'Adding Themes' ),
+			'content' => $help_install,
+		)
+	);
+} // End if 'install_themes'.
+
+if ( current_user_can( 'update_themes' ) ) {
+	$help_update  = '<p>' . esc_html__( 'Retraceur regularly checks for Theme Updates to keep your Website as safe as possible. When one or more of your Themes need to be updated, the Admin Bar and the Updates Admin Menu will include a badge informing about the number of available updates.' ) . '</p>';
+	$help_update .= '<p>' . sprintf(
+		/* translators: %s is the link to the Updates Administration screen */
+		esc_html__( 'All Updates are available from %s of your Retraceur Administration.' ),
+		sprintf(
+			'<a href="%1$s">%2$s</a>',
+			esc_url( self_admin_url( 'update-core.php' ) ),
+			__( 'this central & unique screen' )
+		)
+	) . '</p>';
+
+	get_current_screen()->add_help_tab(
+		array(
+			'id'      => 'updating-themes',
+			'title'   => esc_html__( 'Theme updates' ),
+			'content' => $help_update,
+		)
+	);
+} // End if 'update_themes'.
 
 if ( current_user_can( 'switch_themes' ) ) {
 	$themes = wp_prepare_themes_for_js();
