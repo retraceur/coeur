@@ -39,11 +39,13 @@ require_once ABSPATH . 'wp-admin/admin-header.php';
 		<div class="column aligncenter">
 			<p class="is-subheading">
 				<?php
-				esc_html_e( 'Retraceur is currently maintained by a unique contributor!' );
-				echo '<br/>';
+				esc_html_e( 'Retraceur is an open source project, if you care about building an ethics-first publishing software:' );
+				?>
+				&nbsp;
+				<?php
 				printf(
 					/* Translators: %s: GH link to learn how to get involved. */
-					esc_html__( 'You’re welcome to join the party and %s.' ),
+					esc_html__( 'you’re welcome to join the party and %s.' ),
 					'<a href="contribute.php">' . esc_html__( 'contribute' ) . '</a>'
 				);
 				?>
@@ -53,8 +55,8 @@ require_once ABSPATH . 'wp-admin/admin-header.php';
 
 	<div class="about__section">
 		<div class="column">
-			<h2><?php esc_html_e( 'Contributor' ); ?></h2>
-			<p><a href="https://github.com/imath">imath</a></p>
+			<h2 id="contributors"><?php esc_html_e( 'Contributors' ); ?></h2>
+			<p><a href="https://github.com/imath">imath</a>, <a href="https://github.com/DAnn2012">DAnn2012</a>.</p>
 		</div>
 	</div>
 
