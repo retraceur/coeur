@@ -455,8 +455,11 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 			$nonce_prefix    = 'activate-plugin_';
 		}
 
+		// Do not offer to activate a theme which cannot be, e.g. when its parent theme is missing.
+		$can_be_activated = 'theme' !== $repository_type || ! $repository_file || true === retraceur_theme_can_be_activated( $theme );
+
 		$activate_url = '';
-		if ( $repository_file ) {
+		if ( $repository_file && $can_be_activated ) {
 			$activate_url = add_query_arg(
 				array(
 					'action'   => 'activate',

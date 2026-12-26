@@ -9,6 +9,20 @@
  */
 
 /**
+ * Checks whether a theme must be protected against deletion.
+ *
+ * Point is Retraceur's built-in default theme: it cannot be deleted.
+ *
+ * @since 5.0.0 Retraceur fork.
+ *
+ * @param string $stylesheet Stylesheet of the theme.
+ * @return bool True if the theme cannot be deleted. False otherwise.
+ */
+function retraceur_is_theme_deletion_protected( $stylesheet ) {
+	return 'point' === $stylesheet;
+}
+
+/**
  * Removes a theme.
  *
  * @since WP 2.8.0
@@ -25,6 +39,13 @@ function delete_theme( $stylesheet, $redirect = '' ) {
 
 	if ( empty( $stylesheet ) ) {
 		return false;
+	}
+
+	if ( retraceur_is_theme_deletion_protected( $stylesheet ) ) {
+		return new WP_Error(
+			'retraceur_theme_deletion_protected',
+			__( 'Point is the built-in default theme of Retraceur: it cannot be deleted.' )
+		);
 	}
 
 	if ( empty( $redirect ) ) {
@@ -273,6 +294,19 @@ function retraceur_theme_can_be_activated( $theme ) {
 		);
 	}
 
+	// Checked first: without its parent, a child theme would be seen as a classic theme.
+	if ( $theme->errors() && in_array( 'theme_no_parent', $theme->errors()->get_error_codes(), true ) ) {
+		return new WP_Error(
+			'retraceur_theme_no_parent',
+			sprintf(
+				/* translators: 1: Child theme name, 2: Parent theme directory name. */
+				__( '%1$s needs its parent theme, %2$s, to be installed before it can be activated.' ),
+				$theme->get( 'Name' ),
+				$theme->get_template()
+			)
+		);
+	}
+
 	if ( ! $theme->is_block_theme() ) {
 		return new WP_Error(
 			'retraceur_classic_theme',
@@ -407,6 +441,11 @@ function wp_prepare_themes_for_js( $themes = null ) {
 	// Remove 'delete' action if theme has an active child.
 	if ( ! empty( $parents ) && array_key_exists( $current_theme, $parents ) ) {
 		unset( $prepared_themes[ $parents[ $current_theme ] ]['actions']['delete'] );
+	}
+
+	// Point cannot be deleted.
+	if ( isset( $prepared_themes['point'] ) ) {
+		unset( $prepared_themes['point']['actions']['delete'] );
 	}
 
 	/**
