@@ -879,6 +879,180 @@ class WP_Site_Health {
 	}
 
 	/**
+	 * Gets a plugin, a block or a theme if it was last tested with an earlier version of Retraceur.
+	 *
+	 * @since 5.0.0 Retraceur fork
+	 *
+	 * @param string $name      The name of the project.
+	 * @param array  $headers   The headers of the project.
+	 * @param bool   $is_active Whether the project is active.
+	 * @param string $version   The Retraceur version to compare with.
+	 * @return array|null The project, or null if it was not last tested with an earlier version of Retraceur.
+	 */
+	private function get_untested_project( $name, $headers, $is_active, $version ) {
+		$requires_r = $headers['RequiresR'] ?? '';
+
+		// Projects which do not declare what they require, or which cannot work with Retraceur have their own warnings.
+		if ( empty( $requires_r ) || ! is_retraceur_version_compatible( $requires_r ) || ! is_wp_version_compatible( $headers['RequiresWP'] ?? '' ) ) {
+			return null;
+		}
+
+		$tested_r = $headers['TestedR'] ?? '';
+		$gap      = retraceur_get_tested_gap( $tested_r, $version );
+
+		if ( ! in_array( $gap, array( 'minor', 'major' ), true ) ) {
+			return null;
+		}
+
+		return array(
+			'name'   => $name,
+			'tested' => _retraceur_sanitize_tested_version( $tested_r ),
+			'gap'    => $gap,
+			'active' => $is_active,
+		);
+	}
+
+	/**
+	 * Gets the installed plugins, blocks and themes which were last tested with an earlier version of Retraceur.
+	 *
+	 * Only the projects declaring a `Tested up to Retraceur` version with a minor or a major gap are returned.
+	 *
+	 * @since 5.0.0 Retraceur fork
+	 *
+	 * @param string $version Optional. The Retraceur version to compare with. Defaults to the current one.
+	 * @return array[] {
+	 *     The projects by type. Each project has a `name`, a `tested` version, a `gap` (`minor` or `major`)
+	 *     and an `active` state.
+	 *
+	 *     @type array[] $plugin The plugins.
+	 *     @type array[] $block  The blocks.
+	 *     @type array[] $theme  The themes.
+	 * }
+	 */
+	public function populate_tested_version_data( $version = '' ) {
+		$projects = array(
+			'plugin' => array(),
+			'block'  => array(),
+			'theme'  => array(),
+		);
+
+		foreach ( get_plugins() as $plugin_path => $plugin ) {
+			$type    = 'block' === ( $plugin['Type'] ?? '' ) ? 'block' : 'plugin';
+			$project = $this->get_untested_project( $plugin['Name'], $plugin, is_plugin_active( $plugin_path ), $version );
+
+			if ( $project ) {
+				$projects[ $type ][] = $project;
+			}
+		}
+
+		$active_theme = wp_get_theme();
+
+		foreach ( wp_get_themes() as $stylesheet => $theme ) {
+			$headers = array(
+				'RequiresR'  => $theme->get( 'RequiresR' ),
+				'RequiresWP' => $theme->get( 'RequiresWP' ),
+				'TestedR'    => $theme->get( 'TestedR' ),
+			);
+			$active  = $stylesheet === $active_theme->get_stylesheet() || $stylesheet === $active_theme->get_template();
+			$project = $this->get_untested_project( $theme->get( 'Name' ), $headers, $active, $version );
+
+			if ( $project ) {
+				$projects['theme'][] = $project;
+			}
+		}
+
+		return $projects;
+	}
+
+	/**
+	 * Tests if plugins, blocks or themes were last tested with an earlier version of Retraceur.
+	 *
+	 * The test reports the installed projects whose author declared (with the `Tested up to Retraceur`
+	 * header) a version of Retraceur with a minor or a major gap with the running one, whether they are
+	 * active or not. A project which does not declare any version is not reported.
+	 *
+	 * @since 5.0.0 Retraceur fork
+	 *
+	 * @return array The test result.
+	 */
+	public function get_test_tested_version() {
+		$result = array(
+			'label'       => __( 'None of your plugins, blocks and themes was last tested with an earlier version of Retraceur' ),
+			'status'      => 'good',
+			'badge'       => array(
+				'label' => __( 'Security' ),
+				'color' => 'blue',
+			),
+			'description' => sprintf(
+				'<p>%s</p>',
+				__( 'Authors can declare the version of Retraceur their plugins, blocks and themes were last tested with. A project tested with an earlier version of Retraceur may still work, but problems are more likely.' )
+			),
+			'actions'     => '',
+			'test'        => 'tested_version',
+		);
+
+		$projects = $this->populate_tested_version_data();
+		$types    = array(
+			'plugin' => array(
+				'title'  => __( 'Plugins' ),
+				'url'    => admin_url( 'plugins.php' ),
+				'action' => __( 'Manage your plugins' ),
+			),
+			'block'  => array(
+				'title'  => __( 'Blocks' ),
+				'url'    => admin_url( 'blocks.php' ),
+				'action' => __( 'Manage your blocks' ),
+			),
+			'theme'  => array(
+				'title'  => __( 'Themes' ),
+				'url'    => admin_url( 'themes.php' ),
+				'action' => __( 'Manage your themes' ),
+			),
+		);
+
+		foreach ( $types as $type => $type_data ) {
+			if ( empty( $projects[ $type ] ) ) {
+				continue;
+			}
+
+			if ( 'good' === $result['status'] ) {
+				$result['status'] = 'recommended';
+				$result['label']  = __( 'Some of your plugins, blocks or themes were last tested with an earlier version of Retraceur' );
+
+				$result['description'] .= sprintf(
+					'<p>%s</p>',
+					__( 'The following projects declare a version of Retraceur earlier than yours.' )
+				);
+			}
+
+			$items = '';
+
+			foreach ( $projects[ $type ] as $project ) {
+				$items .= sprintf(
+					'<li>%s</li>',
+					sprintf(
+						/* translators: 1: Project name. 2: Retraceur version. 3: Either "active" or "inactive". */
+						__( '%1$s: tested up to Retraceur %2$s (%3$s)' ),
+						esc_html( $project['name'] ),
+						esc_html( $project['tested'] ),
+						$project['active'] ? __( 'active' ) : __( 'inactive' )
+					)
+				);
+			}
+
+			$result['description'] .= sprintf( '<p><strong>%1$s</strong></p><ul>%2$s</ul>', esc_html( $type_data['title'] ), $items );
+
+			$result['actions'] .= sprintf(
+				'<p><a href="%1$s">%2$s</a></p>',
+				esc_url( $type_data['url'] ),
+				esc_html( $type_data['action'] )
+			);
+		}
+
+		return $result;
+	}
+
+	/**
 	 * Tests if the supplied PHP version is supported.
 	 *
 	 * @since WP 5.2.0
@@ -2772,6 +2946,10 @@ class WP_Site_Health {
 				'theme_version'                => array(
 					'label' => __( 'Theme Versions' ),
 					'test'  => 'theme_version',
+				),
+				'tested_version'               => array(
+					'label' => __( 'Tested Versions' ),
+					'test'  => 'tested_version',
 				),
 				'php_version'                  => array(
 					'label' => __( 'PHP Version' ),
