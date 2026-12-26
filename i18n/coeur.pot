@@ -6,7 +6,7 @@ msgstr ""
 "Last-Translator: imath <contact@imathi.eu>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T07:13:54+00:00\n"
+"POT-Creation-Date: 2026-12-26T21:36:43+00:00\n"
 "Project-Id-Version: Retraceur 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/retraceur/coeur/issues\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -4864,162 +4864,162 @@ msgid "%sX-Large"
 msgstr ""
 
 #. translators: %s: Theme directory name.
-#: wp-includes/class-wp-theme.php:296
+#: wp-includes/class-wp-theme.php:298
 #, php-format
 msgid "The theme directory \"%s\" does not exist."
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:301
+#: wp-includes/class-wp-theme.php:303
 msgid "Stylesheet is missing."
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:318
+#: wp-includes/class-wp-theme.php:320
 msgid "<strong>Error:</strong> The themes directory is either empty or does not exist. Please check your installation."
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:323
+#: wp-includes/class-wp-theme.php:325
 msgid "Stylesheet is not readable."
 msgstr ""
 
 #. translators: %s: Template.
-#: wp-includes/class-wp-theme.php:358
+#: wp-includes/class-wp-theme.php:360
 #, php-format
 msgid "The theme defines itself as its parent theme. Please check the %s header."
 msgstr ""
 
 #. translators: 1: templates/index.html, 2: index.php, 3: Template, 4: style.css
-#: wp-includes/class-wp-theme.php:388
+#: wp-includes/class-wp-theme.php:390
 #, php-format
 msgid "Template is missing. Standalone themes need to have a %1$s or %2$s template file. Child themes need to have a %3$s header in the %4$s stylesheet."
 msgstr ""
 
 #. translators: %s: Theme directory name.
-#: wp-includes/class-wp-theme.php:438
+#: wp-includes/class-wp-theme.php:440
 #, php-format
 msgid "The parent theme is missing. Please install the \"%s\" parent theme."
 msgstr ""
 
 #. translators: %s: Theme directory name.
-#: wp-includes/class-wp-theme.php:467
-#: wp-includes/class-wp-theme.php:488
+#: wp-includes/class-wp-theme.php:469
+#: wp-includes/class-wp-theme.php:490
 #, php-format
 msgid "The \"%s\" theme is not a valid parent theme."
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:511
+#: wp-includes/class-wp-theme.php:513
 msgid "This theme failed to load properly and was paused within the admin backend."
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1021
+#: wp-includes/class-wp-theme.php:1025
 msgid "Anonymous"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1070
+#: wp-includes/class-wp-theme.php:1074
 msgid "Black"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1071
+#: wp-includes/class-wp-theme.php:1075
 msgid "Blue"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1072
+#: wp-includes/class-wp-theme.php:1076
 msgid "Brown"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1073
+#: wp-includes/class-wp-theme.php:1077
 msgid "Gray"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1074
+#: wp-includes/class-wp-theme.php:1078
 msgid "Green"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1075
+#: wp-includes/class-wp-theme.php:1079
 msgid "Orange"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1076
+#: wp-includes/class-wp-theme.php:1080
 msgid "Pink"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1077
+#: wp-includes/class-wp-theme.php:1081
 msgid "Purple"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1078
+#: wp-includes/class-wp-theme.php:1082
 msgid "Red"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1079
+#: wp-includes/class-wp-theme.php:1083
 msgid "Silver"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1080
+#: wp-includes/class-wp-theme.php:1084
 msgid "Tan"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1081
+#: wp-includes/class-wp-theme.php:1085
 msgid "White"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1082
+#: wp-includes/class-wp-theme.php:1086
 msgid "Yellow"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1083
+#: wp-includes/class-wp-theme.php:1087
 msgctxt "color scheme"
 msgid "Dark"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1084
+#: wp-includes/class-wp-theme.php:1088
 msgctxt "color scheme"
 msgid "Light"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1085
+#: wp-includes/class-wp-theme.php:1089
 msgid "Fixed Layout"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1086
+#: wp-includes/class-wp-theme.php:1090
 msgid "Fluid Layout"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1087
+#: wp-includes/class-wp-theme.php:1091
 msgid "Responsive Layout"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1088
+#: wp-includes/class-wp-theme.php:1092
 msgid "Blavatar"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1089
+#: wp-includes/class-wp-theme.php:1093
 msgid "Photoblogging"
 msgstr ""
 
-#: wp-includes/class-wp-theme.php:1090
+#: wp-includes/class-wp-theme.php:1094
 msgid "Seasonal"
 msgstr ""
 
 #. translators: 1: file name.
-#: wp-includes/class-wp-theme.php:1920
+#: wp-includes/class-wp-theme.php:1924
 #, php-format
 msgid "Could not register file \"%s\" as a block pattern (\"Slug\" field missing)"
 msgstr ""
 
 #. translators: 1: file name; 2: slug value found.
-#: wp-includes/class-wp-theme.php:1933
+#: wp-includes/class-wp-theme.php:1937
 #, php-format
 msgid "Could not register file \"%1$s\" as a block pattern (invalid slug \"%2$s\")"
 msgstr ""
 
 #. translators: 1: file name.
-#: wp-includes/class-wp-theme.php:1947
+#: wp-includes/class-wp-theme.php:1951
 #, php-format
 msgid "Could not register file \"%s\" as a block pattern (\"Title\" field missing)"
 msgstr ""
 
 #. translators: %1$s: The filter name.
-#: wp-includes/class-wp-theme.php:2047
+#: wp-includes/class-wp-theme.php:2051
 #, php-format
 msgid "The %1$s filter must return an integer value greater than 0."
 msgstr ""
@@ -6095,7 +6095,7 @@ msgid "%1$s only accepts a non-empty path string, received %2$s."
 msgstr ""
 
 #. translators: %s: The "type" key.
-#: wp-includes/functions.php:8812
+#: wp-includes/functions.php:8921
 #, php-format
 msgid "The %s key must be a string without spaces."
 msgstr ""
@@ -9451,7 +9451,7 @@ msgid "The handler for the route is invalid"
 msgstr ""
 
 #: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:93
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:939
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:947
 msgid "The type of Retraceur repository."
 msgstr ""
 
@@ -9472,7 +9472,7 @@ msgid "Scope under which the request is made; determines fields present in respo
 msgstr ""
 
 #: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:143
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:722
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:730
 msgid "The repository full name."
 msgstr ""
 
@@ -9485,7 +9485,7 @@ msgid "The asset download URL."
 msgstr ""
 
 #: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:210
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:916
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:924
 msgid "The SHA256 digest of the asset (sha256:abc123...)."
 msgstr ""
 
@@ -9513,151 +9513,155 @@ msgstr ""
 msgid "Installation failed."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:473
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:476
 msgid "Installation successful."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:491
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:494
 msgid "Please provide the repository fullname."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:591
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:594
 msgid "Unknown author."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:712
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:720
 msgid "The repository GitHub ID."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:717
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:725
 msgid "The repository short name."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:727
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:735
 msgid "The repository GitHub URL."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:734
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:742
 msgid "The repository description."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:739
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:747
 msgid "The repository owner."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:744
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:752
 msgid "The repository owner’s avatar."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:751
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:759
 msgid "The repository owner’s GitHub URL."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:758
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:766
 msgid "URL to the open graph image representing the repository."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:765
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:773
 msgid "The date when the repository was last updated."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:771
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:779
 msgid "The star rating of the repository."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:776
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:784
 msgid "The number of opened issues for the repository."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:781
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:789
 msgid "The default branch name."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:786
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:794
 msgid "Whether the repository is already installed."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:811
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:819
 msgid "The list of repositories."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:817
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:825
 msgid "The total number of matching repositories."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:823
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:831
 msgid "The total number of pages available."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:846
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:854
 msgid "The type of Retraceur repositories to fetch."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:853
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:861
 msgid "Sorts the results of your query by how recently the items were updated or number of stars."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:860
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:868
 msgid "Determines whether the first search result returned is the highest number of matches (desc) or lowest number of matches (asc). This parameter is ignored unless you provide sort."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:889
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:897
 msgid "The release title."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:894
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:902
 msgid "The repository release version number."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:899
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:907
 msgid "The repository release note."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:904
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:912
 msgid "The URL to the release page."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:910
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:918
 msgid "The URL to download the release zip asset."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:945
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:953
 msgid "The minimum required version of Retraceur."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:950
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:958
 msgid "The minimum required version of PHP."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:955
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:963
+msgid "The version of Retraceur the latest release was tested with, as declared by its author."
+msgstr ""
+
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:969
 msgid "The list of repository dependencies."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:961
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:975
 msgid "The type of the dependency."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:966
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:980
 msgid "The repository full name of the dependency."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:970
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:984
 msgid "The version constraint the dependency must satisfy."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:1002
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:1016
 msgid "Whether the repository was installed."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:1008
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:1022
 msgid "The result of the installation."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:1014
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:1028
 msgid "The URL to activate the installed repository. Empty when it cannot be found."
 msgstr ""
 
-#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:1037
+#: wp-includes/rest-api/endpoints/class-retraceur-rest-discovery-controller.php:1051
 msgid "The repository changelog rendered as HTML."
 msgstr ""
 
@@ -14081,25 +14085,25 @@ msgid "This function should not be called before the theme directory is register
 msgstr ""
 
 #. translators: 1: Plugin file. 2: The update_plugins_{hostname} filter name.
-#: wp-includes/update.php:529
+#: wp-includes/update.php:533
 #, php-format
 msgid "%1$s defines the `Update URI` plugin header but does not filter `%2$s`. To use the Retraceur built-in updater, please use the `GitHub Plugin URI` header tag instead."
 msgstr ""
 
 #. translators: 1: Theme stylesheet. 2: The update_themes_{hostname} filter name.
-#: wp-includes/update.php:794
+#: wp-includes/update.php:798
 #, php-format
 msgid "%1$s defines the `Update URI` theme header but does not filter `%2$s`. To use the Retraceur built-in updater, please use the `GitHub Theme URI` header tag instead."
 msgstr ""
 
 #. translators: %d: Number of available Retraceur updates.
-#: wp-includes/update.php:982
+#: wp-includes/update.php:986
 #, php-format
 msgid "%d Retraceur Update"
 msgstr ""
 
 #. translators: %d: Number of available plugin updates.
-#: wp-includes/update.php:987
+#: wp-includes/update.php:991
 #, php-format
 msgid "%d Plugin Update"
 msgid_plural "%d Plugin Updates"
@@ -14107,23 +14111,23 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: Number of available theme updates.
-#: wp-includes/update.php:992
+#: wp-includes/update.php:996
 #, php-format
 msgid "%d Theme Update"
 msgid_plural "%d Theme Updates"
 msgstr[0] ""
 msgstr[1] ""
 
-#: wp-includes/update.php:996
+#: wp-includes/update.php:1000
 msgid "Translation Updates"
 msgstr ""
 
-#: wp-includes/update.php:1158
+#: wp-includes/update.php:1162
 msgid "Could not access filesystem."
 msgstr ""
 
 #. translators: %s: Directory name.
-#: wp-includes/update.php:1166
+#: wp-includes/update.php:1170
 #, php-format
 msgid "Unable to locate Retraceur content directory (%s)."
 msgstr ""

@@ -41,7 +41,6 @@ require_once ABSPATH . 'wp-admin/admin-header.php';
 				<?php
 				esc_html_e( 'Retraceur is an open source project, if you care about building an ethics-first publishing software:' );
 				?>
-				&nbsp;
 				<?php
 				printf(
 					/* Translators: %s: GH link to learn how to get involved. */

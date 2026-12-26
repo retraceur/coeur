@@ -172,7 +172,7 @@ $appearance_capability = current_user_can( 'switch_themes' ) ? 'switch_themes' :
 
 $menu[60] = array( __( 'Appearance' ), $appearance_capability, 'themes.php', '', 'menu-top menu-icon-appearance', 'menu-appearance', 'dashicons-admin-appearance' );
 
-$submenu['themes.php'][5] = array( __( 'Themes' ), $appearance_capability, 'themes.php' );
+$submenu['themes.php'][5] = array( __( 'Installed Themes' ), $appearance_capability, 'themes.php' );
 
 if ( ! is_multisite() ) {
 	$submenu['themes.php'][6] = array( __( 'Discover Themes' ), 'install_themes', 'theme-install.php' );

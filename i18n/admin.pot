@@ -6,7 +6,7 @@ msgstr ""
 "Last-Translator: imath <contact@imathi.eu>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T07:17:21+00:00\n"
+"POT-Creation-Date: 2026-12-26T22:17:47+00:00\n"
 "Project-Id-Version: Retraceur 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/retraceur/coeur/issues\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -67,7 +67,7 @@ msgstr ""
 #: wp-admin/contribute.php:34
 #: wp-admin/credits.php:34
 #: wp-admin/freedoms.php:40
-#: wp-admin/includes/class-wp-site-health.php:2669
+#: wp-admin/includes/class-wp-site-health.php:2843
 #: wp-admin/menu.php:283
 #: wp-admin/options-privacy.php:24
 #: wp-admin/options-privacy.php:153
@@ -96,223 +96,175 @@ msgstr ""
 msgid "Thanks for making Retraceur your very own Personal Online Publication Hub."
 msgstr ""
 
+#: wp-admin/about.php:60
+msgid "Your personal presence on the Web keeps evolving."
+msgstr ""
+
+#: wp-admin/about.php:63
+msgid "Retraceur 5.0.0 marks another milestone in building an independent and open Personal Online Publication Hub."
+msgstr ""
+
 #: wp-admin/about.php:65
-msgid "An open crossroads for evolving your site"
-msgstr ""
-
-#: wp-admin/about.php:68
-msgid "Retraceur was born from a simple goal: taking back control of our personal presence on the Web."
-msgstr ""
-
-#: wp-admin/about.php:70
-msgid "This new version takes an important step in that direction."
-msgstr ""
-
-#: wp-admin/about.php:71
-msgid "Retraceur can now discover and update the Plugins and Blocks that enrich our sites, without creating a new dependency on a centralized platform."
+msgid "This release extends the discovery and update mechanisms previously introduced for Plugins and Blocks to Themes."
 msgstr ""
 
 #: wp-admin/about.php:73
-msgid "Discover, choose, contribute"
+msgid "Themes join the discovery process"
 msgstr ""
 
-#. Translators: 1: The discovery API name in bold format. 2. Link to the Blocks directory documentation page.
+#: wp-admin/about.php:76
+msgid "Retraceur’s Discovery API now supports Themes."
+msgstr ""
+
 #: wp-admin/about.php:78
-#, php-format
-msgid "Retraceur now provides %1$s that allows Plugins and %2$s to make themselves available to sites that want to use them."
+msgid "Theme developers can make their creations discoverable by Retraceur sites without relying on a centralized directory."
 msgstr ""
 
 #: wp-admin/about.php:79
-msgctxt "about 4.0 page"
-msgid "a discovery API"
+msgid "You can explore new ways to customize your site while remaining in control of the resources you choose to use."
 msgstr ""
 
-#. translators: use the URL of the documentation for your language
-#: wp-admin/about.php:83
-msgid "https://retraceur.github.io/administration/discover-blocks/"
+#: wp-admin/about.php:82
+msgid "More freedom to create, more opportunities to discover."
 msgstr ""
 
-#: wp-admin/about.php:84
-#: wp-admin/menu.php:200
-msgid "Blocks"
+#: wp-admin/about.php:85
+msgid "Update Themes without leaving your dashboard"
+msgstr ""
+
+#: wp-admin/about.php:87
+msgid "The new Theme Update API completes this approach."
 msgstr ""
 
 #: wp-admin/about.php:88
-msgid "The goal is more ambitious than rebuilding another centralized directory: freeing developers to publish, and users to discover Plugins and Blocks."
+msgid "Retraceur can now check whether newer versions of installed Themes are available and offer to update them directly from your site’s administration."
 msgstr ""
 
-#. Translators: %s: The discovery API goal in blod format.
-#: wp-admin/about.php:93
-#, php-format
-msgid "The direction is clear: progressively build a “%s” mechanism that will ultimately depend on no particular infrastructure."
+#: wp-admin/about.php:89
+msgid "Theme discovery and maintenance now follow the same independent approach already established for Plugins and Blocks."
 msgstr ""
 
-#: wp-admin/about.php:94
-msgctxt "about 4.0 page"
-msgid "forge-agnostic"
-msgstr ""
-
-#: wp-admin/about.php:97
-msgid "For this first version, Retraceur relies on GitHub, a forge widely used by open-source projects and a natural starting point for Retraceur resources."
+#: wp-admin/about.php:92
+msgid "Your Themes evolve. Your site stays in your hands."
 msgstr ""
 
 #: wp-admin/about.php:105
-msgid "A crossroads rather than a destination."
+msgid "An administration experience that keeps getting better"
 msgstr ""
 
 #: wp-admin/about.php:106
-msgid "Resources rather than a curated catalog."
+msgid "This release also brings several improvements to the administration experience:"
 msgstr ""
 
-#: wp-admin/about.php:107
-msgid "A first forge, but not a forge imposed forever."
+#: wp-admin/about.php:108
+msgid "Site Identity: the Identity panel is now available in the Site Editor, making it easier to manage the information that represents your online presence."
 msgstr ""
 
-#: wp-admin/about.php:114
-msgid "Update without giving up independence"
+#: wp-admin/about.php:109
+msgid "Theme installation: the theme upload feature has been moved to the main theme administration page."
 msgstr ""
 
-#. Translators: %s: The update API name in bold format.
-#: wp-admin/about.php:119
-#, php-format
-msgid "This same approach guided the design of %s."
+#: wp-admin/about.php:110
+msgid "Administration navigation: the admin bar is now available on every administration screen."
 msgstr ""
 
-#: wp-admin/about.php:120
-msgctxt "about 4.0 page"
-msgid "the update API"
+#: wp-admin/about.php:111
+msgid "New Blocks: the Playlist and Tabs Blocks expand your options for publishing and presenting content."
 msgstr ""
 
-#: wp-admin/about.php:123
-msgid "Retraceur can now check whether new versions of installed Plugins and Blocks are available, and offer to update them directly from the site administration, currently relying on GitHub."
+#: wp-admin/about.php:121
+msgid "An open-source project also grows through"
 msgstr ""
 
-#. Translators: %s: The update API goal in blod format.
-#: wp-admin/about.php:128
-#, php-format
-msgid "Here too, the direction is the same: enable infrastructure %s so that no single one becomes essential to Retraceur's operation."
+#: wp-admin/about.php:122
+msgid "the people who choose to take part in it."
 msgstr ""
 
 #: wp-admin/about.php:129
-msgctxt "about 4.0 page"
-msgid "to diversify"
+msgid "Celebrating our first new contributor!"
 msgstr ""
 
-#: wp-admin/about.php:132
-msgid "Version 4.0.0 lays the first foundations for a distributed system where responsibility for publishing, distributing, and updating resources progressively belongs to the people who create and use them."
-msgstr ""
-
-#: wp-admin/about.php:146
-msgid "A few extra treats!"
-msgstr ""
-
-#: wp-admin/about.php:148
-msgid "Three new Blocks"
-msgstr ""
-
-#. Translators: 1: first block name. 2: second block name. 3: Third block name.
-#: wp-admin/about.php:152
+#. translators: %s is the link to the Contributors page.
+#: wp-admin/about.php:135
 #, php-format
-msgid "Designing your website and writing your content in Retraceur gets three new native Blocks: %1$s, %2$s and %3$s."
+msgid "Retraceur welcomes %s beyond its original creator!"
 msgstr ""
 
-#: wp-admin/about.php:153
-msgctxt "about 4.0 page"
-msgid "Breadcrumbs"
+#: wp-admin/about.php:139
+msgid "its first contributor"
 msgstr ""
 
-#: wp-admin/about.php:154
-msgctxt "about 4.0 page"
-msgid "Table of Contents"
+#: wp-admin/about.php:149
+msgid "This is a meaningful milestone for a project built from the beginning around independence and a willingness to share resources and responsibilities."
 msgstr ""
 
-#: wp-admin/about.php:155
-msgctxt "about 4.0 page"
-msgid "Icons"
+#: wp-admin/about.php:150
+msgid "Thank you for this first contribution, and welcome aboard!"
 msgstr ""
 
-#: wp-admin/about.php:162
-msgid "Unified update management"
-msgstr ""
-
-#. translators: %s is the link to the Plugin & Block updates.
-#: wp-admin/about.php:166
-#, php-format
-msgid "%s are now managed from the same administration screen already used for Retraceur core updates."
-msgstr ""
-
-#. translators: use the URL of the documentation for your language
-#: wp-admin/about.php:170
-msgid "https://retraceur.github.io/administration/manage-updates/#plugin--block-updates"
-msgstr ""
-
-#: wp-admin/about.php:171
-msgid "Plugin and Block updates"
-msgstr ""
-
-#: wp-admin/about.php:187
+#: wp-admin/about.php:163
 msgid "Go to Updates"
 msgstr ""
 
-#: wp-admin/about.php:187
+#: wp-admin/about.php:163
 msgid "Go to Dashboard &rarr; Updates"
 msgstr ""
 
-#: wp-admin/about.php:194
+#: wp-admin/about.php:170
 msgid "Go to Dashboard &rarr; Home"
 msgstr ""
 
-#: wp-admin/about.php:194
+#: wp-admin/about.php:170
 msgid "Go to Dashboard"
 msgstr ""
 
-#: wp-admin/about.php:202
+#: wp-admin/about.php:178
 msgctxt "Retraceur Documentation site"
 msgid "https://retraceur.github.io/"
 msgstr ""
 
-#: wp-admin/about.php:203
+#: wp-admin/about.php:179
 msgid "Documentation"
 msgstr ""
 
-#: wp-admin/about.php:215
+#: wp-admin/about.php:191
 msgid "Maintenance Release"
 msgstr ""
 
-#: wp-admin/about.php:216
+#: wp-admin/about.php:192
 msgid "Maintenance Releases"
 msgstr ""
 
-#: wp-admin/about.php:218
+#: wp-admin/about.php:194
 msgid "Security Release"
 msgstr ""
 
-#: wp-admin/about.php:219
+#: wp-admin/about.php:195
 msgid "Security Releases"
 msgstr ""
 
-#: wp-admin/about.php:221
+#: wp-admin/about.php:197
 msgid "Maintenance and Security Release"
 msgstr ""
 
-#: wp-admin/about.php:222
+#: wp-admin/about.php:198
 msgid "Maintenance and Security Releases"
 msgstr ""
 
 #. translators: %s: Retraceur version number.
-#: wp-admin/about.php:225
+#: wp-admin/about.php:201
 #, php-format
 msgid "<strong>Version %s</strong> addressed one security issue."
 msgstr ""
 
 #. translators: %s: Retraceur version number.
-#: wp-admin/about.php:227
+#: wp-admin/about.php:203
 #, php-format
 msgid "<strong>Version %s</strong> addressed some security issues."
 msgstr ""
 
 #. translators: 1: Retraceur version number, 2: Plural number of bugs.
-#: wp-admin/about.php:230
+#: wp-admin/about.php:206
 #, php-format
 msgid "<strong>Version %1$s</strong> addressed %2$s bug."
 msgid_plural "<strong>Version %1$s</strong> addressed %2$s bugs."
@@ -320,7 +272,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: Retraceur version number, 2: Plural number of bugs. Singular security issue.
-#: wp-admin/about.php:236
+#: wp-admin/about.php:212
 #, php-format
 msgid "<strong>Version %1$s</strong> addressed a security issue and fixed %2$s bug."
 msgid_plural "<strong>Version %1$s</strong> addressed a security issue and fixed %2$s bugs."
@@ -328,7 +280,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: Retraceur version number, 2: Plural number of bugs. More than one security issue.
-#: wp-admin/about.php:242
+#: wp-admin/about.php:218
 #, php-format
 msgid "<strong>Version %1$s</strong> addressed some security issues and fixed %2$s bug."
 msgid_plural "<strong>Version %1$s</strong> addressed some security issues and fixed %2$s bugs."
@@ -336,25 +288,25 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Documentation URL.
-#: wp-admin/about.php:248
+#: wp-admin/about.php:224
 #, php-format
 msgid "For more information, see <a href=\"%s\">the release notes</a>."
 msgstr ""
 
 #. translators: 1: Retraceur version number, 2: Link to update Retraceur
-#: wp-admin/about.php:251
+#: wp-admin/about.php:227
 #, php-format
 msgid "Important! Your version of Retraceur (%1$s) is no longer supported, you will not receive any security updates for your website. To keep your site secure, please <a href=\"%2$s\">update to the latest version of Retraceur</a>."
 msgstr ""
 
 #. translators: 1: Retraceur version number, 2: Link to update Retraceur
-#: wp-admin/about.php:254
+#: wp-admin/about.php:230
 #, php-format
 msgid "Important! Your version of Retraceur (%1$s) will stop receiving security updates in the near future. To keep your site secure, please <a href=\"%2$s\">update to the latest version of Retraceur</a>."
 msgstr ""
 
 #. translators: %s: The major version of Retraceur for this branch.
-#: wp-admin/about.php:257
+#: wp-admin/about.php:233
 #, php-format
 msgid "This is the final release of Retraceur %s"
 msgstr ""
@@ -725,94 +677,94 @@ msgid "You must never report security related issues, vulnerabilities or bugs in
 msgstr ""
 
 #: wp-admin/credits.php:42
-msgid "Retraceur is currently maintained by a unique contributor!"
+msgid "Retraceur is an open source project, if you care about building an ethics-first publishing software:"
 msgstr ""
 
 #. Translators: %s: GH link to learn how to get involved.
-#: wp-admin/credits.php:46
+#: wp-admin/credits.php:48
 #, php-format
-msgid "You’re welcome to join the party and %s."
+msgid "you’re welcome to join the party and %s."
 msgstr ""
 
-#: wp-admin/credits.php:47
+#: wp-admin/credits.php:49
 msgid "contribute"
 msgstr ""
 
-#: wp-admin/credits.php:56
-msgid "Contributor"
+#: wp-admin/credits.php:58
+msgid "Contributors"
 msgstr ""
 
-#: wp-admin/credits.php:63
+#: wp-admin/credits.php:65
 msgid "Eternal thanks"
 msgstr ""
 
 #. translators: %s: GH link listing contributors
-#: wp-admin/credits.php:68
+#: wp-admin/credits.php:70
 #, php-format
 msgid "As a fork of WP, Retraceur doesn’t forget where it comes from: the passion of the %s."
 msgstr ""
 
-#: wp-admin/credits.php:69
+#: wp-admin/credits.php:71
 msgid "WP Core Contributors"
 msgstr ""
 
 #. Translators: %s is the Heart emoji.
-#: wp-admin/credits.php:81
+#: wp-admin/credits.php:83
 #, php-format
 msgid "%s GitHub"
 msgstr ""
 
 #. Translators: %s: GitHub’ about URL.
-#: wp-admin/credits.php:88
+#: wp-admin/credits.php:90
 #, php-format
 msgid "Building free and Open Source software requires time, energy and great tools such as the ones provided freely by %s."
 msgstr ""
 
 #. Translators: %s is the Handshake emoji.
-#: wp-admin/credits.php:101
+#: wp-admin/credits.php:103
 #, php-format
 msgid "The other Retraceur best Open Source friends %s"
 msgstr ""
 
-#: wp-admin/credits.php:120
+#: wp-admin/credits.php:122
 msgid "Project Leaders"
 msgstr ""
 
 #. translators: %s: The current Retraceur version number.
-#: wp-admin/credits.php:122
+#: wp-admin/credits.php:124
 #, php-format
 msgid "Core Contributors to Retraceur %s"
 msgstr ""
 
-#: wp-admin/credits.php:123
+#: wp-admin/credits.php:125
 msgid "Noteworthy Contributors"
 msgstr ""
 
-#: wp-admin/credits.php:124
+#: wp-admin/credits.php:126
 msgid "Cofounder, Project Lead"
 msgstr ""
 
-#: wp-admin/credits.php:125
+#: wp-admin/credits.php:127
 msgid "Lead Developer"
 msgstr ""
 
-#: wp-admin/credits.php:126
+#: wp-admin/credits.php:128
 msgid "Release Lead"
 msgstr ""
 
-#: wp-admin/credits.php:127
+#: wp-admin/credits.php:129
 msgid "Release Design Lead"
 msgstr ""
 
-#: wp-admin/credits.php:128
+#: wp-admin/credits.php:130
 msgid "Release Deputy"
 msgstr ""
 
-#: wp-admin/credits.php:129
+#: wp-admin/credits.php:131
 msgid "Core Developer"
 msgstr ""
 
-#: wp-admin/credits.php:130
+#: wp-admin/credits.php:132
 msgid "External Libraries"
 msgstr ""
 
@@ -898,7 +850,7 @@ msgstr ""
 #: wp-admin/plugins.php:580
 #: wp-admin/revision.php:154
 #: wp-admin/site-health.php:82
-#: wp-admin/themes.php:126
+#: wp-admin/themes.php:130
 #: wp-admin/update-core.php:769
 #: wp-admin/upload.php:181
 #: wp-admin/upload.php:365
@@ -995,7 +947,7 @@ msgstr ""
 #: wp-admin/includes/class-wp-terms-list-table.php:226
 #: wp-admin/includes/media.php:1434
 #: wp-admin/includes/media.php:3289
-#: wp-admin/themes.php:502
+#: wp-admin/themes.php:560
 msgid "Description"
 msgstr ""
 
@@ -1012,10 +964,10 @@ msgstr ""
 
 #: wp-admin/edit-tag-form.php:308
 #: wp-admin/includes/class-wp-plugins-list-table.php:693
-#: wp-admin/includes/class-wp-plugins-list-table.php:956
-#: wp-admin/includes/class-wp-plugins-list-table.php:973
-#: wp-admin/includes/class-wp-plugins-list-table.php:1062
-#: wp-admin/includes/class-wp-plugins-list-table.php:1079
+#: wp-admin/includes/class-wp-plugins-list-table.php:965
+#: wp-admin/includes/class-wp-plugins-list-table.php:982
+#: wp-admin/includes/class-wp-plugins-list-table.php:1071
+#: wp-admin/includes/class-wp-plugins-list-table.php:1088
 #: wp-admin/includes/class-wp-terms-list-table.php:176
 #: wp-admin/includes/class-wp-terms-list-table.php:539
 #: wp-admin/includes/class-wp-themes-list-table.php:229
@@ -1023,8 +975,8 @@ msgstr ""
 #: wp-admin/includes/class-wp-users-list-table.php:483
 #: wp-admin/includes/media.php:1762
 #: wp-admin/includes/template.php:449
-#: wp-admin/themes.php:552
-#: wp-admin/themes.php:860
+#: wp-admin/themes.php:612
+#: wp-admin/themes.php:950
 msgid "Delete"
 msgstr ""
 
@@ -2331,7 +2283,7 @@ msgid "Updating Theme %1$s (%2$d/%3$d)"
 msgstr ""
 
 #: wp-admin/includes/class-bulk-theme-upgrader-skin.php:80
-#: wp-admin/includes/class-theme-installer-skin.php:153
+#: wp-admin/includes/class-theme-installer-skin.php:157
 #: wp-admin/includes/class-theme-upgrader-skin.php:99
 msgid "Go to Themes page"
 msgstr ""
@@ -2435,7 +2387,7 @@ msgid "Do not forget to click on the Save Changes button when you are finished."
 msgstr ""
 
 #: wp-admin/includes/class-custom-background.php:239
-#: wp-admin/includes/theme.php:225
+#: wp-admin/includes/theme.php:246
 msgid "Custom Background"
 msgstr ""
 
@@ -2687,7 +2639,7 @@ msgid "<strong>Random:</strong> Show a different image on each page."
 msgstr ""
 
 #: wp-admin/includes/class-custom-image-header.php:507
-#: wp-admin/includes/theme.php:227
+#: wp-admin/includes/theme.php:248
 msgid "Custom Header"
 msgstr ""
 
@@ -2892,13 +2844,13 @@ msgstr ""
 
 #: wp-admin/includes/class-language-pack-upgrader.php:72
 #: wp-admin/includes/class-wp-automatic-updater.php:135
-#: wp-admin/includes/class-wp-plugins-list-table.php:1389
+#: wp-admin/includes/class-wp-plugins-list-table.php:1399
 #: wp-admin/includes/deprecated.php:4275
 #: wp-admin/includes/deprecated.php:4338
 #: wp-admin/includes/deprecated.php:4382
 #: wp-admin/includes/deprecated.php:4395
 #: wp-admin/plugins.php:540
-#: wp-admin/themes.php:99
+#: wp-admin/themes.php:104
 msgid "The WP Automatic Updates feature is not supported by the Retraceur fork."
 msgstr ""
 
@@ -2939,45 +2891,81 @@ msgstr ""
 msgid "The language pack is missing either the %1$s, %2$s, or %3$s files."
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:134
+#: wp-admin/includes/class-plugin-installer-skin.php:138
 msgid "Activate Plugin &amp; Run Importer"
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:140
+#: wp-admin/includes/class-plugin-installer-skin.php:144
 msgid "Activate Plugin &amp; Go to Press This"
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:146
+#: wp-admin/includes/class-plugin-installer-skin.php:150
 msgid "Activate Block"
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:152
+#: wp-admin/includes/class-plugin-installer-skin.php:156
 #: wp-admin/includes/class-plugin-upgrader-skin.php:98
 msgid "Activate Plugin"
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:160
+#: wp-admin/includes/class-plugin-installer-skin.php:164
 #: wp-admin/includes/class-wp-plugins-list-table.php:684
-#: wp-admin/includes/class-wp-plugins-list-table.php:926
-#: wp-admin/includes/class-wp-plugins-list-table.php:943
+#: wp-admin/includes/class-wp-plugins-list-table.php:935
+#: wp-admin/includes/class-wp-plugins-list-table.php:952
 msgctxt "plugin"
 msgid "Network Activate"
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:241
+#: wp-admin/includes/class-plugin-installer-skin.php:231
+#: wp-admin/includes/class-wp-plugins-list-table.php:1493
+msgid "The block’s author has not declared any compatibility with Retraceur. Activating it may generate issues."
+msgstr ""
+
+#: wp-admin/includes/class-plugin-installer-skin.php:233
+#: wp-admin/includes/class-wp-plugins-list-table.php:1494
+msgid "The plugin’s author has not declared any compatibility with Retraceur. Activating it may generate issues."
+msgstr ""
+
+#. translators: %s: Retraceur version.
+#: wp-admin/includes/class-plugin-installer-skin.php:240
+#, php-format
+msgid "The author of the uploaded block last tested it with Retraceur %s, an earlier major version than the one you are running. It may generate issues."
+msgstr ""
+
+#. translators: %s: Retraceur version.
+#: wp-admin/includes/class-plugin-installer-skin.php:243
+#, php-format
+msgid "The author of the uploaded plugin last tested it with Retraceur %s, an earlier major version than the one you are running. It may generate issues."
+msgstr ""
+
+#. translators: %s: Retraceur version.
+#: wp-admin/includes/class-plugin-installer-skin.php:246
+#: wp-admin/includes/class-wp-plugins-list-table.php:1510
+#, php-format
+msgid "The block’s author last tested it with Retraceur %s, an earlier major version than the one you are running. Activating it may generate issues."
+msgstr ""
+
+#. translators: %s: Retraceur version.
+#: wp-admin/includes/class-plugin-installer-skin.php:249
+#: wp-admin/includes/class-wp-plugins-list-table.php:1516
+#, php-format
+msgid "The plugin’s author last tested it with Retraceur %s, an earlier major version than the one you are running. Activating it may generate issues."
+msgstr ""
+
+#: wp-admin/includes/class-plugin-installer-skin.php:297
 msgid "This plugin is already installed."
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:245
+#: wp-admin/includes/class-plugin-installer-skin.php:301
 msgid "This block is already installed."
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:253
+#: wp-admin/includes/class-plugin-installer-skin.php:309
 msgid "Plugin name"
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:254
-#: wp-admin/includes/class-theme-installer-skin.php:229
+#: wp-admin/includes/class-plugin-installer-skin.php:310
+#: wp-admin/includes/class-theme-installer-skin.php:273
 #: wp-admin/includes/class-wp-debug-data.php:176
 #: wp-admin/includes/class-wp-debug-data.php:1119
 #: wp-admin/includes/class-wp-debug-data.php:1192
@@ -2985,8 +2973,8 @@ msgid "Version"
 msgstr ""
 
 #. translators: Hidden accessibility text.
-#: wp-admin/includes/class-plugin-installer-skin.php:255
-#: wp-admin/includes/class-theme-installer-skin.php:230
+#: wp-admin/includes/class-plugin-installer-skin.php:311
+#: wp-admin/includes/class-theme-installer-skin.php:274
 #: wp-admin/includes/class-wp-debug-data.php:1124
 #: wp-admin/includes/class-wp-debug-data.php:1197
 #: wp-admin/includes/class-wp-media-list-table.php:374
@@ -2998,117 +2986,122 @@ msgstr ""
 msgid "Author"
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:256
-#: wp-admin/includes/class-theme-installer-skin.php:231
+#: wp-admin/includes/class-plugin-installer-skin.php:312
+#: wp-admin/includes/class-theme-installer-skin.php:275
 msgid "Required Retraceur version"
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:257
-#: wp-admin/includes/class-theme-installer-skin.php:232
+#: wp-admin/includes/class-plugin-installer-skin.php:313
+#: wp-admin/includes/class-theme-installer-skin.php:276
+msgid "Tested up to Retraceur"
+msgstr ""
+
+#: wp-admin/includes/class-plugin-installer-skin.php:314
+#: wp-admin/includes/class-theme-installer-skin.php:277
 msgid "Required PHP version"
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:263
+#: wp-admin/includes/class-plugin-installer-skin.php:320
 msgid "Block name"
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:264
+#: wp-admin/includes/class-plugin-installer-skin.php:321
 msgctxt "block"
 msgid "Current"
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:265
+#: wp-admin/includes/class-plugin-installer-skin.php:322
 msgctxt "block"
 msgid "Uploaded"
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:267
+#: wp-admin/includes/class-plugin-installer-skin.php:324
 msgctxt "plugin"
 msgid "Current"
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:268
+#: wp-admin/includes/class-plugin-installer-skin.php:325
 msgctxt "plugin"
 msgid "Uploaded"
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:303
+#: wp-admin/includes/class-plugin-installer-skin.php:360
 msgid "The plugin cannot be updated due to the following:"
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:306
+#: wp-admin/includes/class-plugin-installer-skin.php:363
 msgid "The block cannot be updated due to the following:"
 msgstr ""
 
 #. translators: 1: Current PHP version, 2: Version required by the uploaded block
-#: wp-admin/includes/class-plugin-installer-skin.php:320
+#: wp-admin/includes/class-plugin-installer-skin.php:377
 #, php-format
 msgid "The PHP version on your server is %1$s, however the uploaded block requires %2$s."
 msgstr ""
 
 #. translators: 1: Current PHP version, 2: Version required by the uploaded plugin.
-#: wp-admin/includes/class-plugin-installer-skin.php:327
+#: wp-admin/includes/class-plugin-installer-skin.php:384
 #: wp-admin/includes/class-plugin-upgrader.php:479
 #, php-format
 msgid "The PHP version on your server is %1$s, however the uploaded plugin requires %2$s."
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:338
+#: wp-admin/includes/class-plugin-installer-skin.php:395
 #: wp-admin/includes/class-plugin-upgrader.php:343
 #: wp-admin/includes/class-plugin-upgrader.php:488
-#: wp-admin/includes/class-theme-installer-skin.php:304
+#: wp-admin/includes/class-theme-installer-skin.php:349
 #: wp-admin/includes/class-theme-upgrader.php:488
-#: wp-admin/includes/class-theme-upgrader.php:682
-#: wp-admin/includes/plugin.php:1187
+#: wp-admin/includes/class-theme-upgrader.php:683
+#: wp-admin/includes/plugin.php:1191
 msgid "Unknown"
 msgstr ""
 
 #. translators: 1: Current Retraceur version, 2: Version required by the uploaded block.
-#: wp-admin/includes/class-plugin-installer-skin.php:343
+#: wp-admin/includes/class-plugin-installer-skin.php:400
 #, php-format
 msgid "Your Retraceur version is %1$s, however the uploaded block requires %2$s."
 msgstr ""
 
 #. translators: 1: Current Retraceur version, 2: Version required by the uploaded plugin.
-#: wp-admin/includes/class-plugin-installer-skin.php:350
+#: wp-admin/includes/class-plugin-installer-skin.php:407
 #: wp-admin/includes/class-plugin-upgrader.php:491
 #, php-format
 msgid "Your Retraceur version is %1$s, however the uploaded plugin requires %2$s."
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:365
+#: wp-admin/includes/class-plugin-installer-skin.php:424
 msgid "You are uploading an older version of a current block. You can continue to install the older version, but be sure to back up your database and files first."
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:367
+#: wp-admin/includes/class-plugin-installer-skin.php:426
 msgid "You are uploading an older version of a current plugin. You can continue to install the older version, but be sure to back up your database and files first."
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:371
+#: wp-admin/includes/class-plugin-installer-skin.php:430
 msgid "You are updating a block. Be sure to back up your database and files first."
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:373
+#: wp-admin/includes/class-plugin-installer-skin.php:432
 msgid "You are updating a plugin. Be sure to back up your database and files first."
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:380
+#: wp-admin/includes/class-plugin-installer-skin.php:439
 msgctxt "plugin"
 msgid "Replace current with uploaded"
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:383
+#: wp-admin/includes/class-plugin-installer-skin.php:442
 msgctxt "block"
 msgid "Replace current with uploaded"
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:404
-#: wp-admin/includes/class-theme-installer-skin.php:343
+#: wp-admin/includes/class-plugin-installer-skin.php:463
+#: wp-admin/includes/class-theme-installer-skin.php:390
 msgid "Cancel and go back"
 msgstr ""
 
-#: wp-admin/includes/class-plugin-installer-skin.php:422
-#: wp-admin/includes/class-theme-installer-skin.php:361
+#: wp-admin/includes/class-plugin-installer-skin.php:481
+#: wp-admin/includes/class-theme-installer-skin.php:408
 msgid "The uploaded file has expired. Please go back and upload it again."
 msgstr ""
 
@@ -3215,7 +3208,7 @@ msgstr ""
 msgid "No valid plugins were found."
 msgstr ""
 
-#: wp-admin/includes/class-theme-installer-skin.php:130
+#: wp-admin/includes/class-theme-installer-skin.php:134
 #: wp-admin/includes/class-theme-upgrader-skin.php:85
 #: wp-admin/includes/class-wp-themes-list-table.php:220
 msgctxt "theme"
@@ -3223,7 +3216,7 @@ msgid "Activate"
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/includes/class-theme-installer-skin.php:132
+#: wp-admin/includes/class-theme-installer-skin.php:136
 #: wp-admin/includes/class-theme-upgrader-skin.php:87
 #: wp-admin/includes/class-wp-themes-list-table.php:219
 #, php-format
@@ -3231,68 +3224,90 @@ msgctxt "theme"
 msgid "Activate &#8220;%s&#8221;"
 msgstr ""
 
-#: wp-admin/includes/class-theme-installer-skin.php:139
+#: wp-admin/includes/class-theme-installer-skin.php:143
 msgid "Network Enable"
 msgstr ""
 
-#: wp-admin/includes/class-theme-installer-skin.php:147
+#: wp-admin/includes/class-theme-installer-skin.php:151
 msgid "Go to Theme Installer"
 msgstr ""
 
-#: wp-admin/includes/class-theme-installer-skin.php:213
+#: wp-admin/includes/class-theme-installer-skin.php:199
+#: wp-admin/themes.php:448
+#: wp-admin/themes.php:701
+#: wp-admin/themes.php:868
+msgid "The theme’s author has not declared compatibility with Retraceur. Activating it may generate issues."
+msgstr ""
+
+#. translators: %s: Retraceur version.
+#: wp-admin/includes/class-theme-installer-skin.php:205
+#, php-format
+msgid "The author of the uploaded theme last tested it with Retraceur %s, an earlier major version than the one you are running. It may generate issues."
+msgstr ""
+
+#. translators: %s: Retraceur version.
+#: wp-admin/includes/class-theme-installer-skin.php:208
+#: wp-admin/themes.php:465
+#: wp-admin/themes.php:715
+#: wp-admin/themes.php:882
+#, php-format
+msgid "The theme’s author last tested it with Retraceur %s, an earlier major version than the one you are running. Activating it may generate issues."
+msgstr ""
+
+#: wp-admin/includes/class-theme-installer-skin.php:257
 msgid "This theme is already installed."
 msgstr ""
 
-#: wp-admin/includes/class-theme-installer-skin.php:228
+#: wp-admin/includes/class-theme-installer-skin.php:272
 msgid "Theme name"
 msgstr ""
 
-#: wp-admin/includes/class-theme-installer-skin.php:233
+#: wp-admin/includes/class-theme-installer-skin.php:278
 #: wp-admin/includes/class-wp-debug-data.php:1133
 msgid "Parent theme"
 msgstr ""
 
-#: wp-admin/includes/class-theme-installer-skin.php:237
+#: wp-admin/includes/class-theme-installer-skin.php:282
 msgctxt "theme"
 msgid "Installed"
 msgstr ""
 
-#: wp-admin/includes/class-theme-installer-skin.php:237
+#: wp-admin/includes/class-theme-installer-skin.php:282
 msgctxt "theme"
 msgid "Uploaded"
 msgstr ""
 
-#: wp-admin/includes/class-theme-installer-skin.php:259
+#: wp-admin/includes/class-theme-installer-skin.php:304
 msgid "(not found)"
 msgstr ""
 
-#: wp-admin/includes/class-theme-installer-skin.php:283
+#: wp-admin/includes/class-theme-installer-skin.php:328
 msgid "The theme cannot be updated due to the following:"
 msgstr ""
 
 #. translators: 1: Current PHP version, 2: Version required by the uploaded theme.
-#: wp-admin/includes/class-theme-installer-skin.php:294
-#: wp-admin/includes/class-theme-upgrader.php:674
+#: wp-admin/includes/class-theme-installer-skin.php:339
+#: wp-admin/includes/class-theme-upgrader.php:675
 #, php-format
 msgid "The PHP version on your server is %1$s, however the uploaded theme requires %2$s."
 msgstr ""
 
 #. translators: 1: Current Retraceur version, 2: Version required by the uploaded theme.
-#: wp-admin/includes/class-theme-installer-skin.php:307
-#: wp-admin/includes/class-theme-upgrader.php:685
+#: wp-admin/includes/class-theme-installer-skin.php:352
+#: wp-admin/includes/class-theme-upgrader.php:686
 #, php-format
 msgid "Your Retraceur version is %1$s, however the uploaded theme requires %2$s."
 msgstr ""
 
-#: wp-admin/includes/class-theme-installer-skin.php:320
+#: wp-admin/includes/class-theme-installer-skin.php:367
 msgid "You are uploading an older version of the installed theme. You can continue to install the older version, but be sure to back up your database and files first."
 msgstr ""
 
-#: wp-admin/includes/class-theme-installer-skin.php:322
+#: wp-admin/includes/class-theme-installer-skin.php:369
 msgid "You are updating a theme. Be sure to back up your database and files first."
 msgstr ""
 
-#: wp-admin/includes/class-theme-installer-skin.php:332
+#: wp-admin/includes/class-theme-installer-skin.php:379
 msgctxt "theme"
 msgid "Replace installed with uploaded"
 msgstr ""
@@ -3433,19 +3448,19 @@ msgid "The theme is missing the %s stylesheet."
 msgstr ""
 
 #. translators: %s: style.css
-#: wp-admin/includes/class-theme-upgrader.php:635
+#: wp-admin/includes/class-theme-upgrader.php:636
 #, php-format
 msgid "The %s stylesheet does not contain a valid theme header."
 msgstr ""
 
 #. translators: 1: templates/index.html, 2: index.php, 3: Template, 4: style.css
-#: wp-admin/includes/class-theme-upgrader.php:657
+#: wp-admin/includes/class-theme-upgrader.php:658
 #, php-format
 msgid "Template is missing. Standalone themes need to have a %1$s or %2$s template file. Child themes need to have a %3$s header in the %4$s stylesheet."
 msgstr ""
 
 #. translators: 1: templates/index.html, 2: Retraceur
-#: wp-admin/includes/class-theme-upgrader.php:745
+#: wp-admin/includes/class-theme-upgrader.php:746
 #, php-format
 msgid "The theme is a classic theme. %2$s only supports block themes, which need a %1$s template file."
 msgstr ""
@@ -3701,7 +3716,7 @@ msgstr ""
 #: wp-admin/includes/class-wp-debug-data.php:444
 #: wp-admin/includes/class-wp-debug-data.php:450
 #: wp-admin/includes/class-wp-debug-data.php:509
-#: wp-admin/includes/class-wp-site-health.php:2842
+#: wp-admin/includes/class-wp-site-health.php:3020
 msgid "Opcode cache"
 msgstr ""
 
@@ -3854,7 +3869,7 @@ msgid "Imagick version"
 msgstr ""
 
 #: wp-admin/includes/class-wp-debug-data.php:651
-#: wp-admin/includes/class-wp-site-health.php:2818
+#: wp-admin/includes/class-wp-site-health.php:2996
 msgid "File uploads"
 msgstr ""
 
@@ -3931,7 +3946,7 @@ msgstr ""
 #. translators: %s: Plugin author name.
 #: wp-admin/includes/class-wp-debug-data.php:825
 #: wp-admin/includes/class-wp-debug-data.php:1026
-#: wp-admin/includes/class-wp-plugins-list-table.php:1270
+#: wp-admin/includes/class-wp-plugins-list-table.php:1280
 #, php-format
 msgctxt "plugin"
 msgid "By %s"
@@ -3941,7 +3956,7 @@ msgstr ""
 #: wp-admin/includes/class-wp-debug-data.php:831
 #: wp-admin/includes/class-wp-debug-data.php:1032
 #: wp-admin/includes/class-wp-debug-data.php:1268
-#: wp-admin/includes/class-wp-plugins-list-table.php:1259
+#: wp-admin/includes/class-wp-plugins-list-table.php:1269
 #: wp-admin/includes/update.php:296
 #: wp-admin/includes/update.php:339
 #: wp-admin/index.php:94
@@ -4064,7 +4079,7 @@ msgid "Theme directory location"
 msgstr ""
 
 #: wp-admin/includes/class-wp-debug-data.php:1148
-#: wp-admin/themes.php:738
+#: wp-admin/themes.php:813
 msgid "Active Theme"
 msgstr ""
 
@@ -4075,9 +4090,9 @@ msgstr ""
 #. translators: %s: Theme author name.
 #: wp-admin/includes/class-wp-debug-data.php:1262
 #: wp-admin/includes/class-wp-themes-list-table.php:254
-#: wp-admin/themes.php:429
-#: wp-admin/themes.php:655
-#: wp-admin/themes.php:749
+#: wp-admin/themes.php:487
+#: wp-admin/themes.php:730
+#: wp-admin/themes.php:824
 #, php-format
 msgctxt "theme"
 msgid "By %s"
@@ -4819,14 +4834,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: wp-admin/includes/class-wp-plugins-list-table.php:684
-#: wp-admin/includes/class-wp-plugins-list-table.php:1032
-#: wp-admin/includes/class-wp-plugins-list-table.php:1049
+#: wp-admin/includes/class-wp-plugins-list-table.php:1041
+#: wp-admin/includes/class-wp-plugins-list-table.php:1058
 msgctxt "plugin"
 msgid "Activate"
 msgstr ""
 
 #: wp-admin/includes/class-wp-plugins-list-table.php:688
-#: wp-admin/includes/class-wp-plugins-list-table.php:918
+#: wp-admin/includes/class-wp-plugins-list-table.php:927
 msgctxt "plugin"
 msgid "Network Deactivate"
 msgstr ""
@@ -4846,107 +4861,107 @@ msgstr ""
 msgid "Files in the %s directory are executed automatically."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:875
+#: wp-admin/includes/class-wp-plugins-list-table.php:884
 msgid "Inactive:"
 msgstr ""
 
 #. translators: 1: Drop-in constant name, 2: wp-config.php
-#: wp-admin/includes/class-wp-plugins-list-table.php:878
+#: wp-admin/includes/class-wp-plugins-list-table.php:887
 #, php-format
 msgid "Requires %1$s in %2$s file."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:900
+#: wp-admin/includes/class-wp-plugins-list-table.php:909
 msgid "Network Deactivate"
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:902
+#: wp-admin/includes/class-wp-plugins-list-table.php:911
 msgid "You cannot deactivate this plugin as other plugins require it."
 msgstr ""
 
 #. translators: %s: Plugin name.
-#: wp-admin/includes/class-wp-plugins-list-table.php:917
+#: wp-admin/includes/class-wp-plugins-list-table.php:926
 #, php-format
 msgctxt "plugin"
 msgid "Network Deactivate %s"
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:928
-#: wp-admin/includes/class-wp-plugins-list-table.php:1034
+#: wp-admin/includes/class-wp-plugins-list-table.php:937
+#: wp-admin/includes/class-wp-plugins-list-table.php:1043
 msgid "You cannot activate this plugin as it has unmet requirements."
 msgstr ""
 
 #. translators: %s: Plugin name.
-#: wp-admin/includes/class-wp-plugins-list-table.php:942
+#: wp-admin/includes/class-wp-plugins-list-table.php:951
 #, php-format
 msgctxt "plugin"
 msgid "Network Activate %s"
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:949
-#: wp-admin/includes/class-wp-plugins-list-table.php:1055
+#: wp-admin/includes/class-wp-plugins-list-table.php:958
+#: wp-admin/includes/class-wp-plugins-list-table.php:1064
 msgctxt "plugin"
 msgid "Cannot Activate"
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:958
-#: wp-admin/includes/class-wp-plugins-list-table.php:1064
+#: wp-admin/includes/class-wp-plugins-list-table.php:967
+#: wp-admin/includes/class-wp-plugins-list-table.php:1073
 msgid "You cannot delete this plugin as other plugins require it."
 msgstr ""
 
 #. translators: %s: Plugin name.
-#: wp-admin/includes/class-wp-plugins-list-table.php:972
-#: wp-admin/includes/class-wp-plugins-list-table.php:1078
+#: wp-admin/includes/class-wp-plugins-list-table.php:981
+#: wp-admin/includes/class-wp-plugins-list-table.php:1087
 #, php-format
 msgctxt "plugin"
 msgid "Delete %s"
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:981
+#: wp-admin/includes/class-wp-plugins-list-table.php:990
 msgid "Network Active"
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:985
+#: wp-admin/includes/class-wp-plugins-list-table.php:994
 msgid "Network Only"
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:990
-#: wp-admin/includes/class-wp-plugins-list-table.php:1007
+#: wp-admin/includes/class-wp-plugins-list-table.php:999
+#: wp-admin/includes/class-wp-plugins-list-table.php:1016
 msgid "Deactivate"
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:992
+#: wp-admin/includes/class-wp-plugins-list-table.php:1001
 msgid "You cannot deactivate this plugin as other plugins depend on it."
 msgstr ""
 
 #. translators: %s: Plugin name.
-#: wp-admin/includes/class-wp-plugins-list-table.php:1006
+#: wp-admin/includes/class-wp-plugins-list-table.php:1015
 #, php-format
 msgctxt "plugin"
 msgid "Deactivate %s"
 msgstr ""
 
 #. translators: %s: Plugin name.
-#: wp-admin/includes/class-wp-plugins-list-table.php:1024
+#: wp-admin/includes/class-wp-plugins-list-table.php:1033
 #, php-format
 msgctxt "plugin"
 msgid "Resume %s"
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1025
-#: wp-admin/themes.php:532
+#: wp-admin/includes/class-wp-plugins-list-table.php:1034
+#: wp-admin/themes.php:590
 msgid "Resume"
 msgstr ""
 
 #. translators: %s: Plugin name.
-#: wp-admin/includes/class-wp-plugins-list-table.php:1048
+#: wp-admin/includes/class-wp-plugins-list-table.php:1057
 #, php-format
 msgctxt "plugin"
 msgid "Activate %s"
 msgstr ""
 
 #. translators: %s: Plugin name.
-#: wp-admin/includes/class-wp-plugins-list-table.php:1196
+#: wp-admin/includes/class-wp-plugins-list-table.php:1205
 #: wp-admin/update-core.php:396
 #, php-format
 msgctxt "plugin"
@@ -4954,108 +4969,124 @@ msgid "Select %s"
 msgstr ""
 
 #. translators: %s: Plugin name.
-#: wp-admin/includes/class-wp-plugins-list-table.php:1276
+#: wp-admin/includes/class-wp-plugins-list-table.php:1286
 #, php-format
 msgid "Visit plugin site for %s"
 msgstr ""
 
 #. translators: %s: Block name.
-#: wp-admin/includes/class-wp-plugins-list-table.php:1279
+#: wp-admin/includes/class-wp-plugins-list-table.php:1289
 #, php-format
 msgid "Visit block site for %s"
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1286
+#: wp-admin/includes/class-wp-plugins-list-table.php:1296
 msgid "Visit block site"
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1286
+#: wp-admin/includes/class-wp-plugins-list-table.php:1296
 msgid "Visit plugin site"
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1351
+#: wp-admin/includes/class-wp-plugins-list-table.php:1361
 msgid "This block failed to load properly and is paused during recovery mode."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1352
+#: wp-admin/includes/class-wp-plugins-list-table.php:1362
 msgid "This plugin failed to load properly and is paused during recovery mode."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1426
+#: wp-admin/includes/class-wp-plugins-list-table.php:1436
 msgid "This block does not work with your versions of Retraceur and PHP."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1427
+#: wp-admin/includes/class-wp-plugins-list-table.php:1437
 msgid "This plugin does not work with your versions of Retraceur and PHP."
 msgstr ""
 
 #. translators: %s: URL to Retraceur Updates screen.
-#: wp-admin/includes/class-wp-plugins-list-table.php:1432
-#: wp-admin/includes/class-wp-plugins-list-table.php:1438
-#: wp-admin/includes/class-wp-plugins-list-table.php:1450
+#: wp-admin/includes/class-wp-plugins-list-table.php:1442
+#: wp-admin/includes/class-wp-plugins-list-table.php:1448
+#: wp-admin/includes/class-wp-plugins-list-table.php:1460
 #: wp-admin/includes/update.php:208
-#: wp-admin/themes.php:384
-#: wp-admin/themes.php:393
-#: wp-admin/themes.php:609
-#: wp-admin/themes.php:615
-#: wp-admin/themes.php:626
-#: wp-admin/themes.php:761
-#: wp-admin/themes.php:767
-#: wp-admin/themes.php:778
+#: wp-admin/themes.php:421
+#: wp-admin/themes.php:430
+#: wp-admin/themes.php:669
+#: wp-admin/themes.php:675
+#: wp-admin/themes.php:686
+#: wp-admin/themes.php:836
+#: wp-admin/themes.php:842
+#: wp-admin/themes.php:853
 #, php-format
 msgid "<a href=\"%s\">Please update Retraceur</a>."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1444
+#: wp-admin/includes/class-wp-plugins-list-table.php:1454
 msgid "This block does not work with your version of Retraceur."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1445
+#: wp-admin/includes/class-wp-plugins-list-table.php:1455
 msgid "This plugin does not work with your version of Retraceur."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1456
+#: wp-admin/includes/class-wp-plugins-list-table.php:1466
 msgid "This block does not work with your version of PHP."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1457
+#: wp-admin/includes/class-wp-plugins-list-table.php:1467
 msgid "This plugin does not work with your version of PHP."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1479
-msgid "The block’s author has not declared any compatibility with Retraceur. Activating it may generate issues."
+#. translators: 1: Retraceur version. 2: URL of the Updates screen.
+#: wp-admin/includes/class-wp-plugins-list-table.php:1501
+#, php-format
+msgid "The block’s author last tested the installed version with Retraceur %1$s, an earlier major version than the one you are running. An update tested with your version of Retraceur is available on the <a href=\"%2$s\">Updates screen</a>."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1480
-msgid "The plugin’s author has not declared any compatibility with Retraceur. Activating it may generate issues."
+#. translators: 1: Retraceur version. 2: URL of the Updates screen.
+#: wp-admin/includes/class-wp-plugins-list-table.php:1504
+#, php-format
+msgid "The plugin’s author last tested the installed version with Retraceur %1$s, an earlier major version than the one you are running. An update tested with your version of Retraceur is available on the <a href=\"%2$s\">Updates screen</a>."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1560
+#. translators: %s: Retraceur version.
+#: wp-admin/includes/class-wp-plugins-list-table.php:1507
+#, php-format
+msgid "The block’s author last tested it with Retraceur %s, an earlier major version than the one you are running. It may generate issues."
+msgstr ""
+
+#. translators: %s: Retraceur version.
+#: wp-admin/includes/class-wp-plugins-list-table.php:1513
+#, php-format
+msgid "The plugin’s author last tested it with Retraceur %s, an earlier major version than the one you are running. It may generate issues."
+msgstr ""
+
+#: wp-admin/includes/class-wp-plugins-list-table.php:1598
 msgid "Note: This plugin cannot be deactivated or deleted until the plugins that require it are deactivated or deleted."
 msgstr ""
 
 #. translators: %s: List of dependencies.
-#: wp-admin/includes/class-wp-plugins-list-table.php:1565
+#: wp-admin/includes/class-wp-plugins-list-table.php:1603
 #, php-format
 msgid "<strong>Required by:</strong> %s"
 msgstr ""
 
 #. translators: %s: List of dependency names.
-#: wp-admin/includes/class-wp-plugins-list-table.php:1599
+#: wp-admin/includes/class-wp-plugins-list-table.php:1637
 #, php-format
 msgid "<strong>Requires:</strong> %s"
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1607
+#: wp-admin/includes/class-wp-plugins-list-table.php:1645
 msgid "This plugin is active but may not function correctly because required plugins are missing or inactive."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1609
+#: wp-admin/includes/class-wp-plugins-list-table.php:1647
 msgid "This plugin cannot be activated because required plugins are missing or inactive."
 msgstr ""
 
 #. translators: %s: Plugin name.
-#: wp-admin/includes/class-wp-plugins-list-table.php:1676
+#: wp-admin/includes/class-wp-plugins-list-table.php:1714
 #, php-format
 msgid "More information about %s"
 msgstr ""
@@ -5405,7 +5436,7 @@ msgstr ""
 
 #. translators: Hidden accessibility text.
 #: wp-admin/includes/class-wp-privacy-policy-content.php:369
-#: wp-admin/includes/class-wp-site-health.php:2730
+#: wp-admin/includes/class-wp-site-health.php:2904
 #: wp-admin/includes/media.php:3267
 #: wp-admin/includes/meta-boxes.php:82
 msgid "(opens in a new tab)"
@@ -5855,7 +5886,7 @@ msgid "Columns"
 msgstr ""
 
 #: wp-admin/includes/class-wp-screen.php:1257
-#: wp-admin/includes/theme.php:241
+#: wp-admin/includes/theme.php:262
 #: wp-admin/index.php:63
 msgid "Layout"
 msgstr ""
@@ -5881,20 +5912,20 @@ msgid "View mode"
 msgstr ""
 
 #: wp-admin/includes/class-wp-site-health.php:271
-#: wp-admin/includes/class-wp-site-health.php:899
-#: wp-admin/includes/class-wp-site-health.php:1058
-#: wp-admin/includes/class-wp-site-health.php:1282
-#: wp-admin/includes/class-wp-site-health.php:1323
-#: wp-admin/includes/class-wp-site-health.php:1373
-#: wp-admin/includes/class-wp-site-health.php:1700
-#: wp-admin/includes/class-wp-site-health.php:2023
-#: wp-admin/includes/class-wp-site-health.php:2066
-#: wp-admin/includes/class-wp-site-health.php:2137
-#: wp-admin/includes/class-wp-site-health.php:2248
-#: wp-admin/includes/class-wp-site-health.php:2386
-#: wp-admin/includes/class-wp-site-health.php:2492
-#: wp-admin/includes/class-wp-site-health.php:2597
-#: wp-admin/includes/class-wp-site-health.php:2718
+#: wp-admin/includes/class-wp-site-health.php:1073
+#: wp-admin/includes/class-wp-site-health.php:1232
+#: wp-admin/includes/class-wp-site-health.php:1456
+#: wp-admin/includes/class-wp-site-health.php:1497
+#: wp-admin/includes/class-wp-site-health.php:1547
+#: wp-admin/includes/class-wp-site-health.php:1874
+#: wp-admin/includes/class-wp-site-health.php:2197
+#: wp-admin/includes/class-wp-site-health.php:2240
+#: wp-admin/includes/class-wp-site-health.php:2311
+#: wp-admin/includes/class-wp-site-health.php:2422
+#: wp-admin/includes/class-wp-site-health.php:2560
+#: wp-admin/includes/class-wp-site-health.php:2666
+#: wp-admin/includes/class-wp-site-health.php:2771
+#: wp-admin/includes/class-wp-site-health.php:2892
 msgid "Performance"
 msgstr ""
 
@@ -5939,15 +5970,16 @@ msgstr ""
 #: wp-admin/includes/class-wp-site-health.php:425
 #: wp-admin/includes/class-wp-site-health.php:540
 #: wp-admin/includes/class-wp-site-health.php:656
-#: wp-admin/includes/class-wp-site-health.php:1000
-#: wp-admin/includes/class-wp-site-health.php:1406
-#: wp-admin/includes/class-wp-site-health.php:1470
-#: wp-admin/includes/class-wp-site-health.php:1543
-#: wp-admin/includes/class-wp-site-health.php:1654
-#: wp-admin/includes/class-wp-site-health.php:1800
-#: wp-admin/includes/class-wp-site-health.php:1849
-#: wp-admin/includes/class-wp-site-health.php:1886
-#: wp-admin/includes/class-wp-site-health.php:2330
+#: wp-admin/includes/class-wp-site-health.php:983
+#: wp-admin/includes/class-wp-site-health.php:1174
+#: wp-admin/includes/class-wp-site-health.php:1580
+#: wp-admin/includes/class-wp-site-health.php:1644
+#: wp-admin/includes/class-wp-site-health.php:1717
+#: wp-admin/includes/class-wp-site-health.php:1828
+#: wp-admin/includes/class-wp-site-health.php:1974
+#: wp-admin/includes/class-wp-site-health.php:2023
+#: wp-admin/includes/class-wp-site-health.php:2060
+#: wp-admin/includes/class-wp-site-health.php:2504
 msgid "Security"
 msgstr ""
 
@@ -5974,6 +6006,7 @@ msgid "Blocks are pieces of content of a post, page or template of your site. Ke
 msgstr ""
 
 #: wp-admin/includes/class-wp-site-health.php:435
+#: wp-admin/includes/class-wp-site-health.php:1004
 msgid "Manage your blocks"
 msgstr ""
 
@@ -6038,6 +6071,7 @@ msgid "Plugins extend your site&#8217;s functionality with things like contact f
 msgstr ""
 
 #: wp-admin/includes/class-wp-site-health.php:550
+#: wp-admin/includes/class-wp-site-health.php:999
 msgid "Manage your plugins"
 msgstr ""
 
@@ -6102,6 +6136,7 @@ msgid "Themes add your site&#8217;s look and feel. It&#8217;s important to keep 
 msgstr ""
 
 #: wp-admin/includes/class-wp-site-health.php:666
+#: wp-admin/includes/class-wp-site-health.php:1009
 msgid "Manage your themes"
 msgstr ""
 
@@ -6188,871 +6223,925 @@ msgstr ""
 msgid "Your site does not have any default theme. Default themes are used by Retraceur automatically if anything is wrong with your chosen theme."
 msgstr ""
 
+#: wp-admin/includes/class-wp-site-health.php:980
+msgid "None of your plugins, blocks and themes was last tested with an earlier version of Retraceur"
+msgstr ""
+
+#: wp-admin/includes/class-wp-site-health.php:988
+msgid "Authors can declare the version of Retraceur their plugins, blocks and themes were last tested with. A project tested with an earlier version of Retraceur may still work, but problems are more likely."
+msgstr ""
+
+#. translators: %s: Number of available plugin updates.
+#: wp-admin/includes/class-wp-site-health.php:997
+#: wp-admin/menu.php:190
+#: wp-admin/plugins.php:21
+msgid "Plugins"
+msgstr ""
+
+#: wp-admin/includes/class-wp-site-health.php:1002
+#: wp-admin/menu.php:200
+msgid "Blocks"
+msgstr ""
+
+#: wp-admin/includes/class-wp-site-health.php:1007
+#: wp-admin/themes.php:113
+#: wp-admin/themes.php:210
+#: wp-admin/update-core.php:446
+#: wp-admin/update-core.php:465
+msgid "Themes"
+msgstr ""
+
+#: wp-admin/includes/class-wp-site-health.php:1020
+msgid "Some of your plugins, blocks or themes were last tested with an earlier version of Retraceur"
+msgstr ""
+
+#: wp-admin/includes/class-wp-site-health.php:1024
+msgid "The following projects declare a version of Retraceur earlier than yours."
+msgstr ""
+
+#. translators: 1: Project name. 2: Retraceur version. 3: Either "active" or "inactive".
+#: wp-admin/includes/class-wp-site-health.php:1035
+#, php-format
+msgid "%1$s: tested up to Retraceur %2$s (%3$s)"
+msgstr ""
+
+#: wp-admin/includes/class-wp-site-health.php:1038
+msgid "active"
+msgstr ""
+
+#: wp-admin/includes/class-wp-site-health.php:1038
+msgid "inactive"
+msgstr ""
+
 #. translators: %s: The server PHP version.
-#: wp-admin/includes/class-wp-site-health.php:894
+#: wp-admin/includes/class-wp-site-health.php:1068
 #, php-format
 msgid "Your site is running PHP %s"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:904
+#: wp-admin/includes/class-wp-site-health.php:1078
 #: wp-admin/includes/dashboard.php:941
 msgid "PHP is one of the programming languages used to build Retraceur. Newer versions of PHP receive regular security updates and may increase your site&#8217;s performance."
 msgstr ""
 
 #. translators: %s: The server PHP version.
-#: wp-admin/includes/class-wp-site-health.php:913
+#: wp-admin/includes/class-wp-site-health.php:1087
 #, php-format
 msgid "Unable to determine the status of the current PHP version (%s)"
 msgstr ""
 
 #. translators: %s: The minimum recommended PHP version.
-#: wp-admin/includes/class-wp-site-health.php:922
+#: wp-admin/includes/class-wp-site-health.php:1096
 #: wp-admin/includes/dashboard.php:946
 #, php-format
 msgid "The minimum recommended version of PHP is %s."
 msgstr ""
 
 #. translators: %s: The server PHP version.
-#: wp-admin/includes/class-wp-site-health.php:930
+#: wp-admin/includes/class-wp-site-health.php:1104
 #, php-format
 msgid "Your site is running a recommended version of PHP (%s)"
 msgstr ""
 
 #. translators: %s: The server PHP version.
-#: wp-admin/includes/class-wp-site-health.php:942
+#: wp-admin/includes/class-wp-site-health.php:1116
 #, php-format
 msgid "Your site is running on an older version of PHP (%s)"
 msgstr ""
 
 #. translators: %s: The server PHP version.
-#: wp-admin/includes/class-wp-site-health.php:959
+#: wp-admin/includes/class-wp-site-health.php:1133
 #, php-format
 msgid "Your site is running on an outdated version of PHP (%s), which soon will not be supported by Retraceur."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:964
+#: wp-admin/includes/class-wp-site-health.php:1138
 msgid "Requirements"
 msgstr ""
 
 #. translators: %s: The server PHP version.
-#: wp-admin/includes/class-wp-site-health.php:973
+#: wp-admin/includes/class-wp-site-health.php:1147
 #, php-format
 msgid "Your site is running on an older version of PHP (%s), which should be updated"
 msgstr ""
 
 #. translators: %s: The server PHP version.
-#: wp-admin/includes/class-wp-site-health.php:985
+#: wp-admin/includes/class-wp-site-health.php:1159
 #, php-format
 msgid "Your site is running on an outdated version of PHP (%s), which does not receive security updates and soon will not be supported by Retraceur."
 msgstr ""
 
 #. translators: %s: The server PHP version.
-#: wp-admin/includes/class-wp-site-health.php:992
+#: wp-admin/includes/class-wp-site-health.php:1166
 #: wp-admin/includes/dashboard.php:919
 #, php-format
 msgid "Your site is running on an outdated version of PHP (%s), which does not receive security updates. It should be updated."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1055
+#: wp-admin/includes/class-wp-site-health.php:1229
 msgid "Required and recommended modules are installed"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1061
+#: wp-admin/includes/class-wp-site-health.php:1235
 msgid "PHP modules perform most of the tasks on the server that make your site run. Any changes to these must be made by your server administrator."
 msgstr ""
 
 #. translators: Hidden accessibility text.
-#: wp-admin/includes/class-wp-site-health.php:1218
+#: wp-admin/includes/class-wp-site-health.php:1392
 msgid "Error"
 msgstr ""
 
 #. translators: %s: The module name.
-#: wp-admin/includes/class-wp-site-health.php:1221
+#: wp-admin/includes/class-wp-site-health.php:1395
 #, php-format
 msgid "The required module, %s, is not installed, or has been disabled."
 msgstr ""
 
 #. translators: Hidden accessibility text.
-#: wp-admin/includes/class-wp-site-health.php:1227
+#: wp-admin/includes/class-wp-site-health.php:1401
 msgid "Warning"
 msgstr ""
 
 #. translators: %s: The module name.
-#: wp-admin/includes/class-wp-site-health.php:1230
+#: wp-admin/includes/class-wp-site-health.php:1404
 #, php-format
 msgid "The optional module, %s, is not installed, or has been disabled."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1258
+#: wp-admin/includes/class-wp-site-health.php:1432
 msgid "One or more recommended modules are missing"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1261
+#: wp-admin/includes/class-wp-site-health.php:1435
 msgid "One or more required modules are missing"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1279
+#: wp-admin/includes/class-wp-site-health.php:1453
 msgid "PHP default timezone is valid"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1287
+#: wp-admin/includes/class-wp-site-health.php:1461
 msgid "PHP default timezone was configured by Retraceur on loading. This is necessary for correct calculations of dates and times."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1296
+#: wp-admin/includes/class-wp-site-health.php:1470
 msgid "PHP default timezone is invalid"
 msgstr ""
 
 #. translators: %s: date_default_timezone_set()
-#: wp-admin/includes/class-wp-site-health.php:1302
+#: wp-admin/includes/class-wp-site-health.php:1476
 #, php-format
 msgid "PHP default timezone was changed after Retraceur loading by a %s function call. This interferes with correct calculations of dates and times."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1320
+#: wp-admin/includes/class-wp-site-health.php:1494
 msgid "No PHP sessions detected"
 msgstr ""
 
 #. translators: 1: session_start(), 2: session_write_close()
-#: wp-admin/includes/class-wp-site-health.php:1330
+#: wp-admin/includes/class-wp-site-health.php:1504
 #, php-format
 msgid "PHP sessions created by a %1$s function call may interfere with REST API and loopback requests. An active session should be closed by %2$s before making any HTTP requests."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1341
+#: wp-admin/includes/class-wp-site-health.php:1515
 msgid "An active PHP session was detected"
 msgstr ""
 
 #. translators: 1: session_start(), 2: session_write_close()
-#: wp-admin/includes/class-wp-site-health.php:1347
+#: wp-admin/includes/class-wp-site-health.php:1521
 #, php-format
 msgid "A PHP session was created by a %1$s function call. This interferes with REST API and loopback requests. The session should be closed by %2$s before making any HTTP requests."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1370
+#: wp-admin/includes/class-wp-site-health.php:1544
 msgid "SQL server is up to date"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1378
+#: wp-admin/includes/class-wp-site-health.php:1552
 msgid "The SQL server is a required piece of software for the database Retraceur uses to store all your site&#8217;s content and settings."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1389
+#: wp-admin/includes/class-wp-site-health.php:1563
 msgid "Outdated SQL server"
 msgstr ""
 
 #. translators: 1: The database engine in use (MySQL or MariaDB). 2: Database server recommended version number.
-#: wp-admin/includes/class-wp-site-health.php:1395
+#: wp-admin/includes/class-wp-site-health.php:1569
 #, php-format
 msgid "For optimal performance and security reasons, you should consider running %1$s version %2$s or higher. Contact your web hosting company to correct this."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1405
+#: wp-admin/includes/class-wp-site-health.php:1579
 msgid "Severely outdated SQL server"
 msgstr ""
 
 #. translators: 1: The database engine in use (MySQL or MariaDB). 2: Database server minimum version number.
-#: wp-admin/includes/class-wp-site-health.php:1412
+#: wp-admin/includes/class-wp-site-health.php:1586
 #, php-format
 msgid "Retraceur requires %1$s version %2$s or higher. Contact your web hosting company to correct this."
 msgstr ""
 
 #. translators: 1: The name of the drop-in. 2: The name of the database engine.
-#: wp-admin/includes/class-wp-site-health.php:1425
+#: wp-admin/includes/class-wp-site-health.php:1599
 #, php-format
 msgid "You are using a %1$s drop-in which might mean that a %2$s database is not being used."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1467
+#: wp-admin/includes/class-wp-site-health.php:1641
 msgid "Your site is not set to output debug information"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1475
+#: wp-admin/includes/class-wp-site-health.php:1649
 msgid "Debug mode is often enabled to gather more details about an error or site failure, but may contain sensitive information which should not be available on a publicly available website."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1483
+#: wp-admin/includes/class-wp-site-health.php:1657
 msgid "Your site is set to log errors to a potentially public file"
 msgstr ""
 
 #. translators: %s: WP_DEBUG_LOG
-#: wp-admin/includes/class-wp-site-health.php:1491
+#: wp-admin/includes/class-wp-site-health.php:1665
 #, php-format
 msgid "The value, %s, has been added to this website&#8217;s configuration file. This means any errors on the site will be written to a file which is potentially available to everyone."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1498
+#: wp-admin/includes/class-wp-site-health.php:1672
 msgid "Your site is set to display errors to site visitors"
 msgstr ""
 
 #. translators: 1: WP_DEBUG_DISPLAY, 2: WP_DEBUG
-#: wp-admin/includes/class-wp-site-health.php:1511
+#: wp-admin/includes/class-wp-site-health.php:1685
 #, php-format
 msgid "The value, %1$s, has either been enabled by %2$s or added to your configuration file. This will make errors display on the front end of your site."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1540
+#: wp-admin/includes/class-wp-site-health.php:1714
 msgid "Your website is using an active HTTPS connection"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1548
+#: wp-admin/includes/class-wp-site-health.php:1722
 msgid "An HTTPS connection is a more secure way of browsing the web. Many services now have HTTPS as a requirement. HTTPS allows you to take advantage of new features that can increase site speed, improve search rankings, and gain the trust of your visitors by helping to protect their online privacy."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1560
+#: wp-admin/includes/class-wp-site-health.php:1734
 msgid "Your website does not use HTTPS"
 msgstr ""
 
 #. translators: %s: URL to Settings > General > Site Address.
-#: wp-admin/includes/class-wp-site-health.php:1568
+#: wp-admin/includes/class-wp-site-health.php:1742
 #, php-format
 msgid "You are accessing this website using HTTPS, but your <a href=\"%s\">Site Address</a> is not set up to use HTTPS by default."
 msgstr ""
 
 #. translators: %s: URL to Settings > General > Site Address.
-#: wp-admin/includes/class-wp-site-health.php:1577
+#: wp-admin/includes/class-wp-site-health.php:1751
 #, php-format
 msgid "Your <a href=\"%s\">Site Address</a> is not set up to use HTTPS."
 msgstr ""
 
 #. translators: 1: URL to Settings > General > Retraceur Address, 2: URL to Settings > General > Site Address.
-#: wp-admin/includes/class-wp-site-health.php:1588
+#: wp-admin/includes/class-wp-site-health.php:1762
 #, php-format
 msgid "You are accessing this website using HTTPS, but your <a href=\"%1$s\">Retraceur Address</a> and <a href=\"%2$s\">Site Address</a> are not set up to use HTTPS by default."
 msgstr ""
 
 #. translators: 1: URL to Settings > General > Retraceur Address, 2: URL to Settings > General > Site Address.
-#: wp-admin/includes/class-wp-site-health.php:1598
+#: wp-admin/includes/class-wp-site-health.php:1772
 #, php-format
 msgid "Your <a href=\"%1$s\">Retraceur Address</a> and <a href=\"%2$s\">Site Address</a> are not set up to use HTTPS."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1609
+#: wp-admin/includes/class-wp-site-health.php:1783
 msgid "HTTPS is already supported for your website."
 msgstr ""
 
 #. translators: 1: wp-config.php, 2: WP_HOME, 3: WP_SITEURL
-#: wp-admin/includes/class-wp-site-health.php:1617
+#: wp-admin/includes/class-wp-site-health.php:1791
 #, php-format
 msgid "However, your Retraceur Address is currently controlled by a PHP constant and therefore cannot be updated. You need to edit your %1$s and remove or update the definitions of %2$s and %3$s."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1628
+#: wp-admin/includes/class-wp-site-health.php:1802
 msgid "Update your site to use HTTPS"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1634
+#: wp-admin/includes/class-wp-site-health.php:1808
 msgid "Talk to your web host about supporting HTTPS for your website."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1659
+#: wp-admin/includes/class-wp-site-health.php:1833
 msgid "Securely communicating between servers are needed for transactions such as fetching files, conducting sales on store sites, and much more."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1670
+#: wp-admin/includes/class-wp-site-health.php:1844
 msgid "Your site can communicate securely with other services"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1674
+#: wp-admin/includes/class-wp-site-health.php:1848
 msgid "Your site is unable to communicate securely with other services"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1678
+#: wp-admin/includes/class-wp-site-health.php:1852
 msgid "Talk to your web host about OpenSSL support for PHP."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1697
+#: wp-admin/includes/class-wp-site-health.php:1871
 msgid "Scheduled events are running"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1705
+#: wp-admin/includes/class-wp-site-health.php:1879
 msgid "Scheduled events are what periodically looks for updates to plugins, themes and Retraceur itself. It is also what makes sure scheduled posts are published on time. It may also be used by various plugins to make sure that planned actions are executed."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1716
+#: wp-admin/includes/class-wp-site-health.php:1890
 msgid "It was not possible to check your scheduled events"
 msgstr ""
 
 #. translators: %s: The error message returned while from the cron scheduler.
-#: wp-admin/includes/class-wp-site-health.php:1722
+#: wp-admin/includes/class-wp-site-health.php:1896
 #, php-format
 msgid "While trying to test your site&#8217;s scheduled events, the following error was returned: %s"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1729
+#: wp-admin/includes/class-wp-site-health.php:1903
 msgid "A scheduled event has failed"
 msgstr ""
 
 #. translators: %s: The name of the failed cron event.
-#: wp-admin/includes/class-wp-site-health.php:1735
+#: wp-admin/includes/class-wp-site-health.php:1909
 #, php-format
 msgid "The scheduled event, %s, failed to run. Your site still works, but this may indicate that scheduling posts or automated updates may not work as intended."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1742
+#: wp-admin/includes/class-wp-site-health.php:1916
 msgid "A scheduled event is late"
 msgstr ""
 
 #. translators: %s: The name of the late cron event.
-#: wp-admin/includes/class-wp-site-health.php:1748
+#: wp-admin/includes/class-wp-site-health.php:1922
 #, php-format
 msgid "The scheduled event, %s, is late to run. Your site still works, but this may indicate that scheduling posts or automated updates may not work as intended."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1797
+#: wp-admin/includes/class-wp-site-health.php:1971
 msgid "Disk space available to safely perform updates"
 msgstr ""
 
 #. translators: %s: Available disk space in MB or GB.
-#: wp-admin/includes/class-wp-site-health.php:1805
+#: wp-admin/includes/class-wp-site-health.php:1979
 #, php-format
 msgid "%s available disk space was detected, update routines can be performed safely."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1813
+#: wp-admin/includes/class-wp-site-health.php:1987
 msgid "Could not determine available disk space for updates."
 msgstr ""
 
 #. translators: %s: Available disk space in MB or GB.
-#: wp-admin/includes/class-wp-site-health.php:1818
+#: wp-admin/includes/class-wp-site-health.php:1992
 #, php-format
 msgid "Available disk space is critically low, less than %s available. Proceed with caution, updates may fail."
 msgstr ""
 
 #. translators: %s: Available disk space in MB or GB.
-#: wp-admin/includes/class-wp-site-health.php:1825
+#: wp-admin/includes/class-wp-site-health.php:1999
 #, php-format
 msgid "Available disk space is low, less than %s available."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1846
-#: wp-admin/includes/class-wp-site-health.php:2834
+#: wp-admin/includes/class-wp-site-health.php:2020
+#: wp-admin/includes/class-wp-site-health.php:3012
 msgid "Open Registration with privileged default role"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1852
+#: wp-admin/includes/class-wp-site-health.php:2026
 msgid "The combination of open registration setting and the default user role may lead to security issues."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1858
+#: wp-admin/includes/class-wp-site-health.php:2032
 msgid "Registration is open to anyone, and the default role is set to a privileged role."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1863
+#: wp-admin/includes/class-wp-site-health.php:2037
 msgid "Change these settings"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1883
+#: wp-admin/includes/class-wp-site-health.php:2057
 msgid "Plugin and theme temporary backup directory is writable"
 msgstr ""
 
 #. translators: %s: wp-content/upgrade-temp-backup
-#: wp-admin/includes/class-wp-site-health.php:1891
+#: wp-admin/includes/class-wp-site-health.php:2065
 #, php-format
 msgid "The %s directory used to improve the stability of plugin and theme updates is writable."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1908
+#: wp-admin/includes/class-wp-site-health.php:2082
 msgid "Could not access filesystem"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1909
+#: wp-admin/includes/class-wp-site-health.php:2083
 msgid "Unable to connect to the filesystem. Please confirm your credentials."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1917
+#: wp-admin/includes/class-wp-site-health.php:2091
 msgid "Unable to locate Retraceur content directory"
 msgstr ""
 
 #. translators: %s: wp-content
-#: wp-admin/includes/class-wp-site-health.php:1920
+#: wp-admin/includes/class-wp-site-health.php:2094
 #, php-format
 msgid "The %s directory cannot be located."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1938
+#: wp-admin/includes/class-wp-site-health.php:2112
 msgid "Plugin and theme temporary backup directories exist but are not writable"
 msgstr ""
 
 #. translators: 1: wp-content/upgrade-temp-backup/plugins, 2: wp-content/upgrade-temp-backup/themes.
-#: wp-admin/includes/class-wp-site-health.php:1941
+#: wp-admin/includes/class-wp-site-health.php:2115
 #, php-format
 msgid "The %1$s and %2$s directories exist but are not writable. These directories are used to improve the stability of plugin updates. Please make sure the server has write permissions to these directories."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1950
+#: wp-admin/includes/class-wp-site-health.php:2124
 msgid "Plugin temporary backup directory exists but is not writable"
 msgstr ""
 
 #. translators: %s: wp-content/upgrade-temp-backup/plugins
-#: wp-admin/includes/class-wp-site-health.php:1953
+#: wp-admin/includes/class-wp-site-health.php:2127
 #, php-format
 msgid "The %s directory exists but is not writable. This directory is used to improve the stability of plugin updates. Please make sure the server has write permissions to this directory."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1961
+#: wp-admin/includes/class-wp-site-health.php:2135
 msgid "Theme temporary backup directory exists but is not writable"
 msgstr ""
 
 #. translators: %s: wp-content/upgrade-temp-backup/themes
-#: wp-admin/includes/class-wp-site-health.php:1964
+#: wp-admin/includes/class-wp-site-health.php:2138
 #, php-format
 msgid "The %s directory exists but is not writable. This directory is used to improve the stability of theme updates. Please make sure the server has write permissions to this directory."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1972
+#: wp-admin/includes/class-wp-site-health.php:2146
 msgid "The temporary backup directory exists but is not writable"
 msgstr ""
 
 #. translators: %s: wp-content/upgrade-temp-backup
-#: wp-admin/includes/class-wp-site-health.php:1975
+#: wp-admin/includes/class-wp-site-health.php:2149
 #, php-format
 msgid "The %s directory exists but is not writable. This directory is used to improve the stability of plugin and theme updates. Please make sure the server has write permissions to this directory."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1983
+#: wp-admin/includes/class-wp-site-health.php:2157
 msgid "The upgrade directory exists but is not writable"
 msgstr ""
 
 #. translators: %s: wp-content/upgrade
-#: wp-admin/includes/class-wp-site-health.php:1986
+#: wp-admin/includes/class-wp-site-health.php:2160
 #, php-format
 msgid "The %s directory exists but is not writable. This directory is used for plugin and theme updates. Please make sure the server has write permissions to this directory."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:1994
+#: wp-admin/includes/class-wp-site-health.php:2168
 msgid "The upgrade directory cannot be created"
 msgstr ""
 
 #. translators: 1: wp-content/upgrade, 2: wp-content.
-#: wp-admin/includes/class-wp-site-health.php:1997
+#: wp-admin/includes/class-wp-site-health.php:2171
 #, php-format
 msgid "The %1$s directory does not exist, and the server does not have write permissions in %2$s to create it. This directory is used for plugin and theme updates. Please make sure the server has write permissions in %2$s."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2020
+#: wp-admin/includes/class-wp-site-health.php:2194
 msgid "Your site can perform loopback requests"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2028
+#: wp-admin/includes/class-wp-site-health.php:2202
 msgid "Loopback requests are used to run scheduled events, and are also used by the built-in editors for themes and plugins to verify code stability."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2039
+#: wp-admin/includes/class-wp-site-health.php:2213
 msgid "Your site could not complete a loopback request"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2063
+#: wp-admin/includes/class-wp-site-health.php:2237
 msgid "HTTP requests seem to be working as expected"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2071
+#: wp-admin/includes/class-wp-site-health.php:2245
 msgid "It is possible for site maintainers to block all, or some, communication to other sites and services. If set up incorrectly, this may prevent plugins and themes from working as intended."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2091
+#: wp-admin/includes/class-wp-site-health.php:2265
 msgid "HTTP requests are blocked"
 msgstr ""
 
 #. translators: %s: Name of the constant used.
-#: wp-admin/includes/class-wp-site-health.php:2097
+#: wp-admin/includes/class-wp-site-health.php:2271
 #, php-format
 msgid "HTTP requests have been blocked by the %s constant, with no allowed hosts."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2106
+#: wp-admin/includes/class-wp-site-health.php:2280
 msgid "HTTP requests are partially blocked"
 msgstr ""
 
 #. translators: 1: Name of the constant used. 2: List of allowed hostnames.
-#: wp-admin/includes/class-wp-site-health.php:2112
+#: wp-admin/includes/class-wp-site-health.php:2286
 #, php-format
 msgid "HTTP requests have been blocked by the %1$s constant, with some allowed hosts: %2$s."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2134
+#: wp-admin/includes/class-wp-site-health.php:2308
 msgid "The REST API is available"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2142
+#: wp-admin/includes/class-wp-site-health.php:2316
 msgid "The REST API is one way that Retraceur and other applications communicate with the server. For example, the block editor screen relies on the REST API to display and save your posts and pages."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2177
+#: wp-admin/includes/class-wp-site-health.php:2351
 msgid "The REST API encountered an error"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2181
+#: wp-admin/includes/class-wp-site-health.php:2355
 msgid "When testing the REST API, an error was encountered:"
 msgstr ""
 
 #. translators: %s: The REST API URL.
-#: wp-admin/includes/class-wp-site-health.php:2184
-#: wp-admin/includes/class-wp-site-health.php:2204
+#: wp-admin/includes/class-wp-site-health.php:2358
+#: wp-admin/includes/class-wp-site-health.php:2378
 #, php-format
 msgid "REST API Endpoint: %s"
 msgstr ""
 
 #. translators: 1: The Retraceur error code. 2: The HTTP status code error message.
-#: wp-admin/includes/class-wp-site-health.php:2189
-#: wp-admin/includes/class-wp-site-health.php:2209
+#: wp-admin/includes/class-wp-site-health.php:2363
+#: wp-admin/includes/class-wp-site-health.php:2383
 #, php-format
 msgid "REST API Response: (%1$s) %2$s"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2197
+#: wp-admin/includes/class-wp-site-health.php:2371
 msgid "The REST API encountered an unexpected result"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2201
+#: wp-admin/includes/class-wp-site-health.php:2375
 msgid "When testing the REST API, an unexpected result was returned:"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2220
+#: wp-admin/includes/class-wp-site-health.php:2394
 msgid "The REST API did not behave correctly"
 msgstr ""
 
 #. translators: %s: The name of the query parameter being tested.
-#: wp-admin/includes/class-wp-site-health.php:2226
+#: wp-admin/includes/class-wp-site-health.php:2400
 #, php-format
 msgid "The REST API did not process the %s query parameter correctly."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2245
+#: wp-admin/includes/class-wp-site-health.php:2419
 msgid "Files can be uploaded"
 msgstr ""
 
 #. translators: 1: file_uploads, 2: php.ini
-#: wp-admin/includes/class-wp-site-health.php:2255
+#: wp-admin/includes/class-wp-site-health.php:2429
 #, php-format
 msgid "The %1$s directive in %2$s determines if uploading files is allowed on your site."
 msgstr ""
 
 #. translators: 1: file_uploads, 2: 0
-#: wp-admin/includes/class-wp-site-health.php:2270
+#: wp-admin/includes/class-wp-site-health.php:2444
 #, php-format
 msgid "%1$s is set to %2$s. You won't be able to upload files on your site."
 msgstr ""
 
 #. translators: 1: post_max_size, 2: upload_max_filesize
-#: wp-admin/includes/class-wp-site-health.php:2284
+#: wp-admin/includes/class-wp-site-health.php:2458
 #, php-format
 msgid "The \"%1$s\" value is smaller than \"%2$s\""
 msgstr ""
 
 #. translators: 1: post_max_size, 2: upload_max_filesize
-#: wp-admin/includes/class-wp-site-health.php:2295
+#: wp-admin/includes/class-wp-site-health.php:2469
 #, php-format
 msgid "The setting for %1$s is currently configured as 0, this could cause some problems when trying to upload files through plugin or theme features that rely on various upload methods. It is recommended to configure this setting to a fixed value, ideally matching the value of %2$s, as some upload methods read the value 0 as either unlimited, or disabled."
 msgstr ""
 
 #. translators: 1: post_max_size, 2: upload_max_filesize
-#: wp-admin/includes/class-wp-site-health.php:2305
+#: wp-admin/includes/class-wp-site-health.php:2479
 #, php-format
 msgid "The setting for %1$s is smaller than %2$s, this could cause some problems when trying to upload files."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2327
+#: wp-admin/includes/class-wp-site-health.php:2501
 msgid "The Authorization header is working as expected"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2335
+#: wp-admin/includes/class-wp-site-health.php:2509
 msgid "The Authorization header is used by third-party applications you have approved for this site. Without this header, those apps cannot connect to your site."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2342
+#: wp-admin/includes/class-wp-site-health.php:2516
 msgid "The authorization header is missing"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2344
+#: wp-admin/includes/class-wp-site-health.php:2518
 msgid "The authorization header is invalid"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2352
+#: wp-admin/includes/class-wp-site-health.php:2526
 msgid "If you are still seeing this warning after having tried the actions below, you may need to contact your hosting provider for further assistance."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2363
+#: wp-admin/includes/class-wp-site-health.php:2537
 msgid "Flush permalinks"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2380
+#: wp-admin/includes/class-wp-site-health.php:2554
 msgid "Page cache enhances the speed and performance of your site by saving and serving static pages instead of calling for a page every time someone visits."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2381
+#: wp-admin/includes/class-wp-site-health.php:2555
 msgid "Page cache is detected by looking for an active page cache plugin as well as making three requests to the homepage and looking for one or more of the following HTTP client caching response headers:"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2399
+#: wp-admin/includes/class-wp-site-health.php:2573
 msgid "Unable to detect the presence of page cache"
 msgstr ""
 
 #. translators: 1: Error message, 2: Error code.
-#: wp-admin/includes/class-wp-site-health.php:2403
+#: wp-admin/includes/class-wp-site-health.php:2577
 #, php-format
 msgid "Unable to detect page cache due to possible loopback request problem. Please verify that the loopback request test is passing. Error: %1$s (Code: %2$s)"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2415
+#: wp-admin/includes/class-wp-site-health.php:2589
 msgid "Page cache is not detected but the server response time is OK"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2418
+#: wp-admin/includes/class-wp-site-health.php:2592
 msgid "Page cache is detected and the server response time is good"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2422
+#: wp-admin/includes/class-wp-site-health.php:2596
 msgid "Page cache is not detected and the server response time is slow"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2424
+#: wp-admin/includes/class-wp-site-health.php:2598
 msgid "Page cache is detected but the server response time is still slow"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2431
+#: wp-admin/includes/class-wp-site-health.php:2605
 msgid "Server response time could not be determined. Verify that loopback requests are working."
 msgstr ""
 
 #. translators: 1: The response time in milliseconds, 2: The recommended threshold in milliseconds.
-#: wp-admin/includes/class-wp-site-health.php:2438
+#: wp-admin/includes/class-wp-site-health.php:2612
 #, php-format
 msgid "Median server response time was %1$s milliseconds. This is less than the recommended %2$s milliseconds threshold."
 msgstr ""
 
 #. translators: 1: The response time in milliseconds, 2: The recommended threshold in milliseconds.
-#: wp-admin/includes/class-wp-site-health.php:2445
+#: wp-admin/includes/class-wp-site-health.php:2619
 #, php-format
 msgid "Median server response time was %1$s milliseconds. It should be less than the recommended %2$s milliseconds threshold."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2452
+#: wp-admin/includes/class-wp-site-health.php:2626
 msgid "No client caching response headers were detected."
 msgstr ""
 
 #. translators: %d: Number of caching headers.
-#: wp-admin/includes/class-wp-site-health.php:2457
+#: wp-admin/includes/class-wp-site-health.php:2631
 #, php-format
 msgid "There was %d client caching response header detected:"
 msgid_plural "There were %d client caching response headers detected:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: wp-admin/includes/class-wp-site-health.php:2470
+#: wp-admin/includes/class-wp-site-health.php:2644
 msgid "A page cache plugin was detected."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2473
+#: wp-admin/includes/class-wp-site-health.php:2647
 msgid "A page cache plugin was not detected."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2495
+#: wp-admin/includes/class-wp-site-health.php:2669
 msgid "A persistent object cache is being used"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2498
+#: wp-admin/includes/class-wp-site-health.php:2672
 msgid "A persistent object cache makes your site&#8217;s database more efficient, resulting in faster load times because Retraceur can retrieve your site&#8217;s content and settings much more quickly."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2508
+#: wp-admin/includes/class-wp-site-health.php:2682
 msgid "A persistent object cache is not required"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2515
+#: wp-admin/includes/class-wp-site-health.php:2689
 msgid "Your hosting provider can tell you if a persistent object cache can be enabled on your site."
 msgstr ""
 
 #. translators: Available object caching services.
-#: wp-admin/includes/class-wp-site-health.php:2520
+#: wp-admin/includes/class-wp-site-health.php:2694
 #, php-format
 msgid "Your host appears to support the following object caching services: %s."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2541
+#: wp-admin/includes/class-wp-site-health.php:2715
 msgid "You should use a persistent object cache"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2591
+#: wp-admin/includes/class-wp-site-health.php:2765
 msgid "Autoloaded options are configuration settings for plugins and themes that are automatically loaded with every page load in Retraceur. Having too many autoloaded options can slow down your site."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2594
+#: wp-admin/includes/class-wp-site-health.php:2768
 msgid "Autoloaded options are acceptable"
 msgstr ""
 
 #. translators: 1: Number of autoloaded options, 2: Autoloaded options size.
-#: wp-admin/includes/class-wp-site-health.php:2602
+#: wp-admin/includes/class-wp-site-health.php:2776
 #, php-format
 msgid "Your site has %1$s autoloaded options (size: %2$s) in the options table, which is acceptable."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2624
+#: wp-admin/includes/class-wp-site-health.php:2798
 msgid "Autoloaded options could affect performance"
 msgstr ""
 
 #. translators: 1: Number of autoloaded options, 2: Autoloaded options size.
-#: wp-admin/includes/class-wp-site-health.php:2627
+#: wp-admin/includes/class-wp-site-health.php:2801
 #, php-format
 msgid "Your site has %1$s autoloaded options (size: %2$s) in the options table, which could cause your site to be slow. You can review the options being autoloaded in your database and remove any options that are no longer needed by your site."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2666
+#: wp-admin/includes/class-wp-site-health.php:2840
 msgid "Search engine indexing is enabled."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2674
+#: wp-admin/includes/class-wp-site-health.php:2848
 msgid "Search engines can crawl and index your site. No action needed."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2679
+#: wp-admin/includes/class-wp-site-health.php:2853
 msgid "Review your visibility settings"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2687
+#: wp-admin/includes/class-wp-site-health.php:2861
 msgid "Search engines are discouraged from indexing this site."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2691
+#: wp-admin/includes/class-wp-site-health.php:2865
 msgid "Your site is hidden from search engines. Consider enabling indexing if this is a public site."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2715
+#: wp-admin/includes/class-wp-site-health.php:2889
 msgid "Opcode cache is enabled"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2723
+#: wp-admin/includes/class-wp-site-health.php:2897
 msgid "Opcode cache improves PHP performance by storing precompiled script bytecode in memory, reducing the need for PHP to load and parse scripts on each request."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2728
+#: wp-admin/includes/class-wp-site-health.php:2902
 msgid "Learn more about OPcache."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2737
+#: wp-admin/includes/class-wp-site-health.php:2911
 msgid "Opcode cache is not enabled"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2738
+#: wp-admin/includes/class-wp-site-health.php:2912
 msgid "Enabling this cache can significantly improve the performance of your site."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2761
+#: wp-admin/includes/class-wp-site-health.php:2935
 msgid "Retraceur Version"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2765
+#: wp-admin/includes/class-wp-site-health.php:2939
 msgid "Plugin Versions"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2769
+#: wp-admin/includes/class-wp-site-health.php:2943
 msgid "Block Versions"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2773
+#: wp-admin/includes/class-wp-site-health.php:2947
 msgid "Theme Versions"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2777
+#: wp-admin/includes/class-wp-site-health.php:2951
+msgid "Tested Versions"
+msgstr ""
+
+#: wp-admin/includes/class-wp-site-health.php:2955
 msgid "PHP Version"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2781
+#: wp-admin/includes/class-wp-site-health.php:2959
 msgid "PHP Extensions"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2785
+#: wp-admin/includes/class-wp-site-health.php:2963
 msgid "PHP Default Timezone"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2789
+#: wp-admin/includes/class-wp-site-health.php:2967
 msgid "PHP Sessions"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2793
+#: wp-admin/includes/class-wp-site-health.php:2971
 msgid "Database Server version"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2797
+#: wp-admin/includes/class-wp-site-health.php:2975
 msgid "Secure communication"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2801
+#: wp-admin/includes/class-wp-site-health.php:2979
 msgid "Scheduled events"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2805
+#: wp-admin/includes/class-wp-site-health.php:2983
 msgid "HTTP Requests"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2809
+#: wp-admin/includes/class-wp-site-health.php:2987
 msgid "REST API availability"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2814
+#: wp-admin/includes/class-wp-site-health.php:2992
 msgid "Debugging enabled"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2822
+#: wp-admin/includes/class-wp-site-health.php:3000
 msgid "Plugin and theme temporary backup directory access"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2826
+#: wp-admin/includes/class-wp-site-health.php:3004
 msgid "Available disk space"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2830
+#: wp-admin/includes/class-wp-site-health.php:3008
 msgid "Autoloaded options"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2838
+#: wp-admin/includes/class-wp-site-health.php:3016
 msgid "Search Engine Visibility"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2848
+#: wp-admin/includes/class-wp-site-health.php:3026
 msgid "Loopback request"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2854
+#: wp-admin/includes/class-wp-site-health.php:3032
 msgid "HTTPS status"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2865
+#: wp-admin/includes/class-wp-site-health.php:3043
 msgid "Authorization header"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2876
+#: wp-admin/includes/class-wp-site-health.php:3054
 msgid "Page cache"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2883
+#: wp-admin/includes/class-wp-site-health.php:3061
 msgid "Persistent object cache"
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:2994
+#: wp-admin/includes/class-wp-site-health.php:3172
 msgid "No scheduled events exist on this site."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:3119
+#: wp-admin/includes/class-wp-site-health.php:3297
 msgid "The loopback request to your site failed, this means features relying on them are not currently working as expected."
 msgstr ""
 
 #. translators: 1: The Retraceur error message. 2: The Retraceur error code.
-#: wp-admin/includes/class-wp-site-health.php:3122
+#: wp-admin/includes/class-wp-site-health.php:3300
 #, php-format
 msgid "Error: %1$s (%2$s)"
 msgstr ""
 
 #. translators: %d: The HTTP response code returned.
-#: wp-admin/includes/class-wp-site-health.php:3135
+#: wp-admin/includes/class-wp-site-health.php:3313
 #, php-format
 msgid "The loopback request returned an unexpected http status code, %d, it was not possible to determine if this will prevent features from working as expected."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:3143
+#: wp-admin/includes/class-wp-site-health.php:3321
 msgid "The loopback request to your site completed successfully."
 msgstr ""
 
-#: wp-admin/includes/class-wp-site-health.php:3250
+#: wp-admin/includes/class-wp-site-health.php:3428
 msgid "A test is unavailable"
 msgstr ""
 
@@ -7167,14 +7256,14 @@ msgstr ""
 #: wp-admin/includes/class-wp-upgrader.php:188
 #: wp-admin/includes/class-wp-upgrader.php:1081
 #: wp-admin/includes/file.php:896
-#: wp-admin/includes/plugin.php:947
-#: wp-admin/includes/theme.php:64
+#: wp-admin/includes/plugin.php:951
+#: wp-admin/includes/theme.php:85
 msgid "Could not access filesystem."
 msgstr ""
 
 #: wp-admin/includes/class-wp-upgrader.php:189
-#: wp-admin/includes/plugin.php:951
-#: wp-admin/includes/theme.php:68
+#: wp-admin/includes/plugin.php:955
+#: wp-admin/includes/theme.php:89
 msgid "Filesystem error."
 msgstr ""
 
@@ -7189,12 +7278,12 @@ msgid "Unable to locate Retraceur content directory (%s)."
 msgstr ""
 
 #: wp-admin/includes/class-wp-upgrader.php:193
-#: wp-admin/includes/plugin.php:957
+#: wp-admin/includes/plugin.php:961
 msgid "Unable to locate Retraceur plugin directory."
 msgstr ""
 
 #: wp-admin/includes/class-wp-upgrader.php:194
-#: wp-admin/includes/theme.php:74
+#: wp-admin/includes/theme.php:95
 msgid "Unable to locate Retraceur theme directory."
 msgstr ""
 
@@ -9209,7 +9298,7 @@ msgstr ""
 
 #. translators: Hidden accessibility text.
 #: wp-admin/includes/meta-boxes.php:517
-#: wp-admin/includes/theme.php:234
+#: wp-admin/includes/theme.php:255
 msgid "Post Formats"
 msgstr ""
 
@@ -9335,120 +9424,120 @@ msgid "The character encoding of your site (UTF-8 is recommended)"
 msgstr ""
 
 #. translators: 1: Site Wide Only: true, 2: Network: true
-#: wp-admin/includes/plugin.php:108
+#: wp-admin/includes/plugin.php:112
 #, php-format
 msgid "The %1$s plugin header is deprecated. Use %2$s instead."
 msgstr ""
 
 #. translators: %s: Plugin author.
-#: wp-admin/includes/plugin.php:222
+#: wp-admin/includes/plugin.php:226
 #, php-format
 msgid "By %s."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:513
+#: wp-admin/includes/plugin.php:517
 msgid "Advanced caching plugin."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:514
+#: wp-admin/includes/plugin.php:518
 msgid "Custom database class."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:515
+#: wp-admin/includes/plugin.php:519
 msgid "Custom database error message."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:516
+#: wp-admin/includes/plugin.php:520
 msgid "Custom installation script."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:517
+#: wp-admin/includes/plugin.php:521
 msgid "Custom maintenance message."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:518
+#: wp-admin/includes/plugin.php:522
 msgid "External object cache."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:519
+#: wp-admin/includes/plugin.php:523
 msgid "Custom PHP error message."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:520
+#: wp-admin/includes/plugin.php:524
 msgid "Custom PHP fatal error handler."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:524
+#: wp-admin/includes/plugin.php:528
 msgid "Executed before Multisite is loaded."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:525
+#: wp-admin/includes/plugin.php:529
 msgid "Custom site deleted message."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:526
+#: wp-admin/includes/plugin.php:530
 msgid "Custom site inactive message."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:527
+#: wp-admin/includes/plugin.php:531
 msgid "Custom site suspended message."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:734
+#: wp-admin/includes/plugin.php:738
 msgid "The plugin generated unexpected output."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:885
+#: wp-admin/includes/plugin.php:889
 msgid "One of the plugins is invalid."
 msgstr ""
 
 #. translators: %s: Plugin filename.
-#: wp-admin/includes/plugin.php:1058
+#: wp-admin/includes/plugin.php:1062
 #, php-format
 msgid "Could not fully remove the plugin %s."
 msgstr ""
 
 #. translators: %s: Comma-separated list of plugin filenames.
-#: wp-admin/includes/plugin.php:1061
+#: wp-admin/includes/plugin.php:1065
 #, php-format
 msgid "Could not fully remove the plugins %s."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:1121
+#: wp-admin/includes/plugin.php:1125
 msgid "Invalid plugin path."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:1124
+#: wp-admin/includes/plugin.php:1128
 msgid "Plugin file does not exist."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:1129
+#: wp-admin/includes/plugin.php:1133
 msgid "The plugin does not have a valid header."
 msgstr ""
 
 #. translators: 1: Current Retraceur version, 2: Current PHP version, 3: Plugin name, 4: Required Retraceur version, 5: Required PHP version.
-#: wp-admin/includes/plugin.php:1167
+#: wp-admin/includes/plugin.php:1171
 #, php-format
 msgctxt "plugin"
 msgid "<strong>Error:</strong> Current versions of Retraceur (%1$s) and PHP (%2$s) do not meet minimum requirements for %3$s. The plugin requires Retraceur %4$s and PHP %5$s."
 msgstr ""
 
 #. translators: 1: Current PHP version, 2: Plugin name, 3: Required PHP version.
-#: wp-admin/includes/plugin.php:1180
+#: wp-admin/includes/plugin.php:1184
 #, php-format
 msgctxt "plugin"
 msgid "<strong>Error:</strong> Current PHP version (%1$s) does not meet minimum requirements for %2$s. The plugin requires PHP %3$s."
 msgstr ""
 
 #. translators: 1: Current Retraceur version, 2: Plugin name, 3: Required Retraceur version.
-#: wp-admin/includes/plugin.php:1193
+#: wp-admin/includes/plugin.php:1197
 #, php-format
 msgctxt "plugin"
 msgid "<strong>Error:</strong> Current Retraceur version (%1$s) does not meet minimum requirements for %2$s. The plugin requires Retraceur %3$s."
 msgstr ""
 
 #. translators: 1: Plugin name, 2: Number of plugins, 3: A comma-separated list of plugin names.
-#: wp-admin/includes/plugin.php:1222
+#: wp-admin/includes/plugin.php:1226
 #, php-format
 msgid "<strong>Error:</strong> %1$s requires %2$d plugin to be installed and activated: %3$s."
 msgid_plural "<strong>Error:</strong> %1$s requires %2$d plugins to be installed and activated: %3$s."
@@ -9456,66 +9545,66 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Link to the plugins page.
-#: wp-admin/includes/plugin.php:1236
-#: wp-admin/includes/plugin.php:1245
+#: wp-admin/includes/plugin.php:1240
+#: wp-admin/includes/plugin.php:1249
 #, php-format
 msgid "<a href=\"%s\">Manage plugins</a>."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:1240
+#: wp-admin/includes/plugin.php:1244
 msgid "Please contact your network administrator."
 msgstr ""
 
 #. translators: %s: Function name.
-#: wp-admin/includes/plugin.php:1421
-#: wp-admin/includes/plugin.php:1525
+#: wp-admin/includes/plugin.php:1425
+#: wp-admin/includes/plugin.php:1529
 #, php-format
 msgid "The seventh parameter passed to %s should be numeric representing menu position."
 msgstr ""
 
 #. translators: %s: admin_init
-#: wp-admin/includes/plugin.php:2387
+#: wp-admin/includes/plugin.php:2391
 #, php-format
 msgid "The suggested privacy policy content should be added only in wp-admin by using the %s (or later) action."
 msgstr ""
 
 #. translators: %s: admin_init
-#: wp-admin/includes/plugin.php:2398
+#: wp-admin/includes/plugin.php:2402
 #, php-format
 msgid "The suggested privacy policy content should be added by using the %s (or later) action. Please see the inline documentation."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:2507
+#: wp-admin/includes/plugin.php:2511
 msgid "Could not resume the plugin."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:2537
+#: wp-admin/includes/plugin.php:2541
 msgid "One or more plugins failed to load properly."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:2538
+#: wp-admin/includes/plugin.php:2542
 msgid "You can find more details and make changes on the Plugins screen."
 msgstr ""
 
-#: wp-admin/includes/plugin.php:2540
-#: wp-admin/includes/plugin.php:2622
+#: wp-admin/includes/plugin.php:2544
+#: wp-admin/includes/plugin.php:2626
 msgid "Go to the Plugins screen"
 msgstr ""
 
 #. translators: 1: Name of deactivated plugin, 2: Plugin version deactivated, 3: Current WP version, 4: Compatible plugin version.
-#: wp-admin/includes/plugin.php:2596
+#: wp-admin/includes/plugin.php:2600
 #, php-format
 msgid "%1$s %2$s was deactivated due to incompatibility with Retraceur %3$s, please upgrade to %1$s %4$s or later."
 msgstr ""
 
 #. translators: 1: Name of deactivated plugin, 2: Plugin version deactivated, 3: Current WP version.
-#: wp-admin/includes/plugin.php:2605
+#: wp-admin/includes/plugin.php:2609
 #, php-format
 msgid "%1$s %2$s was deactivated due to incompatibility with Retraceur %3$s."
 msgstr ""
 
 #. translators: %s: Name of deactivated plugin.
-#: wp-admin/includes/plugin.php:2617
+#: wp-admin/includes/plugin.php:2621
 #, php-format
 msgid "%s plugin deactivated during Retraceur upgrade."
 msgstr ""
@@ -10157,169 +10246,179 @@ msgstr ""
 msgid "You are currently editing the page that shows your latest posts."
 msgstr ""
 
+#: wp-admin/includes/theme.php:47
+msgid "Point is the built-in default theme of Retraceur: it cannot be deleted."
+msgstr ""
+
 #. translators: %s: Theme name.
-#: wp-admin/includes/theme.php:106
+#: wp-admin/includes/theme.php:127
 #, php-format
 msgid "Could not fully remove the theme %s."
 msgstr ""
 
-#: wp-admin/includes/theme.php:209
+#: wp-admin/includes/theme.php:230
 msgid "Subject"
 msgstr ""
 
-#: wp-admin/includes/theme.php:210
+#: wp-admin/includes/theme.php:231
 msgid "Blog"
 msgstr ""
 
-#: wp-admin/includes/theme.php:211
+#: wp-admin/includes/theme.php:232
 msgid "E-Commerce"
 msgstr ""
 
-#: wp-admin/includes/theme.php:212
+#: wp-admin/includes/theme.php:233
 msgid "Education"
 msgstr ""
 
-#: wp-admin/includes/theme.php:213
+#: wp-admin/includes/theme.php:234
 msgid "Entertainment"
 msgstr ""
 
-#: wp-admin/includes/theme.php:214
+#: wp-admin/includes/theme.php:235
 msgid "Food & Drink"
 msgstr ""
 
-#: wp-admin/includes/theme.php:215
+#: wp-admin/includes/theme.php:236
 msgid "Holiday"
 msgstr ""
 
-#: wp-admin/includes/theme.php:216
+#: wp-admin/includes/theme.php:237
 msgid "News"
 msgstr ""
 
-#: wp-admin/includes/theme.php:217
+#: wp-admin/includes/theme.php:238
 msgid "Photography"
 msgstr ""
 
-#: wp-admin/includes/theme.php:218
+#: wp-admin/includes/theme.php:239
 msgid "Portfolio"
 msgstr ""
 
-#: wp-admin/includes/theme.php:221
+#: wp-admin/includes/theme.php:242
 msgid "Features"
 msgstr ""
 
-#: wp-admin/includes/theme.php:222
+#: wp-admin/includes/theme.php:243
 msgid "Accessibility Ready"
 msgstr ""
 
-#: wp-admin/includes/theme.php:223
+#: wp-admin/includes/theme.php:244
 msgid "Block Editor Patterns"
 msgstr ""
 
-#: wp-admin/includes/theme.php:224
+#: wp-admin/includes/theme.php:245
 msgid "Block Editor Styles"
 msgstr ""
 
-#: wp-admin/includes/theme.php:226
+#: wp-admin/includes/theme.php:247
 msgid "Custom Colors"
 msgstr ""
 
-#: wp-admin/includes/theme.php:228
+#: wp-admin/includes/theme.php:249
 msgid "Custom Logo"
 msgstr ""
 
-#: wp-admin/includes/theme.php:229
+#: wp-admin/includes/theme.php:250
 msgid "Editor Style"
 msgstr ""
 
-#: wp-admin/includes/theme.php:230
+#: wp-admin/includes/theme.php:251
 msgid "Featured Image Header"
 msgstr ""
 
-#: wp-admin/includes/theme.php:231
+#: wp-admin/includes/theme.php:252
 msgid "Featured Images"
 msgstr ""
 
-#: wp-admin/includes/theme.php:232
+#: wp-admin/includes/theme.php:253
 msgid "Site Editor"
 msgstr ""
 
-#: wp-admin/includes/theme.php:233
+#: wp-admin/includes/theme.php:254
 msgid "Full Width Template"
 msgstr ""
 
-#: wp-admin/includes/theme.php:235
+#: wp-admin/includes/theme.php:256
 msgid "Sticky Post"
 msgstr ""
 
-#: wp-admin/includes/theme.php:236
+#: wp-admin/includes/theme.php:257
 msgid "Style Variations"
 msgstr ""
 
-#: wp-admin/includes/theme.php:237
+#: wp-admin/includes/theme.php:258
 msgid "Template Editing"
 msgstr ""
 
-#: wp-admin/includes/theme.php:238
+#: wp-admin/includes/theme.php:259
 msgid "Theme Options"
 msgstr ""
 
-#: wp-admin/includes/theme.php:242
+#: wp-admin/includes/theme.php:263
 msgid "Grid Layout"
 msgstr ""
 
-#: wp-admin/includes/theme.php:243
+#: wp-admin/includes/theme.php:264
 msgid "One Column"
 msgstr ""
 
-#: wp-admin/includes/theme.php:244
+#: wp-admin/includes/theme.php:265
 msgid "Two Columns"
 msgstr ""
 
-#: wp-admin/includes/theme.php:245
+#: wp-admin/includes/theme.php:266
 msgid "Three Columns"
 msgstr ""
 
-#: wp-admin/includes/theme.php:246
+#: wp-admin/includes/theme.php:267
 msgid "Four Columns"
 msgstr ""
 
-#: wp-admin/includes/theme.php:247
+#: wp-admin/includes/theme.php:268
 msgid "Left Sidebar"
 msgstr ""
 
-#: wp-admin/includes/theme.php:248
+#: wp-admin/includes/theme.php:269
 msgid "Right Sidebar"
 msgstr ""
 
-#: wp-admin/includes/theme.php:249
+#: wp-admin/includes/theme.php:270
 msgid "Wide Blocks"
 msgstr ""
 
-#: wp-admin/includes/theme.php:272
+#: wp-admin/includes/theme.php:293
 #: wp-admin/themes.php:31
 #: wp-admin/themes.php:84
 msgid "The requested theme does not exist."
 msgstr ""
 
+#. translators: 1: Child theme name, 2: Parent theme directory name.
+#: wp-admin/includes/theme.php:303
+#, php-format
+msgid "%1$s needs its parent theme, %2$s, to be installed before it can be activated."
+msgstr ""
+
 #. translators: %s: Theme name.
-#: wp-admin/includes/theme.php:281
+#: wp-admin/includes/theme.php:315
 #, php-format
 msgid "%s is a classic theme. Retraceur only supports block themes, so it cannot be activated."
 msgstr ""
 
-#: wp-admin/includes/theme.php:522
+#: wp-admin/includes/theme.php:573
 msgid "Could not resume the theme."
 msgstr ""
 
-#: wp-admin/includes/theme.php:552
+#: wp-admin/includes/theme.php:603
 msgid "One or more themes failed to load properly."
 msgstr ""
 
-#: wp-admin/includes/theme.php:553
+#: wp-admin/includes/theme.php:604
 msgid "You can find more details and make changes on the Themes screen."
 msgstr ""
 
-#: wp-admin/includes/theme.php:555
+#: wp-admin/includes/theme.php:606
 msgid "Go to the Themes screen"
 msgstr ""
 
@@ -10970,7 +11069,7 @@ msgstr ""
 #: wp-admin/link-manager.php:18
 #: wp-admin/link.php:21
 #: wp-admin/plugins.php:541
-#: wp-admin/themes.php:100
+#: wp-admin/themes.php:105
 msgid "Please use a plugin instead."
 msgstr ""
 
@@ -11159,11 +11258,7 @@ msgid "Appearance"
 msgstr ""
 
 #: wp-admin/menu.php:175
-#: wp-admin/themes.php:108
-#: wp-admin/themes.php:173
-#: wp-admin/update-core.php:446
-#: wp-admin/update-core.php:465
-msgid "Themes"
+msgid "Installed Themes"
 msgstr ""
 
 #: wp-admin/menu.php:178
@@ -11179,12 +11274,6 @@ msgstr ""
 #: wp-admin/menu.php:184
 msgctxt "patterns menu item"
 msgid "Patterns"
-msgstr ""
-
-#. translators: %s: Number of available plugin updates.
-#: wp-admin/menu.php:190
-#: wp-admin/plugins.php:21
-msgid "Plugins"
 msgstr ""
 
 #: wp-admin/menu.php:192
@@ -12662,11 +12751,13 @@ msgstr ""
 
 #. translators: %s is the link to the Updates Administration screen
 #: wp-admin/plugins.php:677
+#: wp-admin/themes.php:152
 #, php-format
 msgid "All Updates are available from %s of your Retraceur Administration."
 msgstr ""
 
 #: wp-admin/plugins.php:681
+#: wp-admin/themes.php:156
 msgid "this central & unique screen"
 msgstr ""
 
@@ -13470,280 +13561,302 @@ msgstr ""
 msgid "An error occurred while deleting the theme."
 msgstr ""
 
-#: wp-admin/themes.php:113
+#: wp-admin/themes.php:118
 msgid "This screen is used for managing your installed themes. Aside from the default theme(s) included with your Retraceur installation, themes are designed and developed by third parties."
 msgstr ""
 
-#: wp-admin/themes.php:114
+#: wp-admin/themes.php:119
 msgid "From this screen you can:"
 msgstr ""
 
-#: wp-admin/themes.php:115
+#: wp-admin/themes.php:120
 msgid "Hover or tap to see the Activate and Customize buttons"
 msgstr ""
 
-#: wp-admin/themes.php:116
-msgid "Click on the theme to see the theme name, version, author, description, tags, and the Delete link"
-msgstr ""
-
-#: wp-admin/themes.php:117
+#: wp-admin/themes.php:121
 msgid "Click on a theme to open the Theme Details dialog and see the theme name, version, author, description, tags, and the Delete link."
 msgstr ""
 
-#: wp-admin/themes.php:118
+#: wp-admin/themes.php:122
 msgid "Use the buttons at the top of the dialog, or <code>alt</code>/<code>option</code> plus the left or right arrow keys on your keyboard, to navigate between themes quickly."
 msgstr ""
 
-#: wp-admin/themes.php:120
+#: wp-admin/themes.php:124
 msgid "The active theme is displayed highlighted as the first theme."
 msgstr ""
 
-#: wp-admin/themes.php:121
+#: wp-admin/themes.php:125
 msgid "The search for installed themes will search for terms in their name, description, author, or tag."
 msgstr ""
 
-#: wp-admin/themes.php:121
+#: wp-admin/themes.php:125
 msgid "The search results will be updated as you type."
 msgstr ""
 
-#: wp-admin/themes.php:147
+#: wp-admin/themes.php:137
+msgid "If you want to install a theme that you’ve downloaded elsewhere, click the \"Upload Theme\" button above the themes list. You will be prompted to upload the .zip package, and once uploaded, you can activate the new theme."
+msgstr ""
+
+#: wp-admin/themes.php:142
+msgid "Adding Themes"
+msgstr ""
+
+#: wp-admin/themes.php:149
+msgid "Retraceur regularly checks for Theme Updates to keep your Website as safe as possible. When one or more of your Themes need to be updated, the Admin Bar and the Updates Admin Menu will include a badge informing about the number of available updates."
+msgstr ""
+
+#: wp-admin/themes.php:163
+msgid "Theme updates"
+msgstr ""
+
+#: wp-admin/themes.php:184
 msgid ""
 "Are you sure you want to delete this theme?\n"
 "\n"
 "Click 'Cancel' to go back, 'OK' to confirm the delete."
 msgstr ""
 
-#: wp-admin/themes.php:151
+#: wp-admin/themes.php:188
 msgid "Search installed themes"
 msgstr ""
 
 #. translators: %d: Number of themes.
-#: wp-admin/themes.php:153
+#: wp-admin/themes.php:190
 #, php-format
 msgid "Number of Themes found: %d"
 msgstr ""
 
-#: wp-admin/themes.php:154
-#: wp-admin/themes.php:482
+#: wp-admin/themes.php:191
+#: wp-admin/themes.php:540
 msgid "No themes found. Try a different search."
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/themes.php:156
+#: wp-admin/themes.php:193
 #, php-format
 msgid "Theme details: %s"
 msgstr ""
 
-#: wp-admin/themes.php:174
+#: wp-admin/themes.php:211
 msgid "&hellip;"
 msgstr ""
 
-#: wp-admin/themes.php:177
+#: wp-admin/themes.php:214
 #: wp-admin/update.php:319
 msgid "Upload Theme"
 msgstr ""
 
-#: wp-admin/themes.php:188
+#: wp-admin/themes.php:225
 msgid "If you have a theme in a .zip format, you may install or update it by uploading it here."
 msgstr ""
 
 #. translators: Hidden accessibility text.
-#: wp-admin/themes.php:194
+#: wp-admin/themes.php:231
 msgid "Theme zip file"
 msgstr ""
 
-#: wp-admin/themes.php:198
+#: wp-admin/themes.php:235
 msgctxt "theme"
 msgid "Install Now"
 msgstr ""
 
-#: wp-admin/themes.php:219
+#: wp-admin/themes.php:256
 msgid "The active theme is broken. Reverting to the default theme."
 msgstr ""
 
-#: wp-admin/themes.php:229
+#: wp-admin/themes.php:266
 msgid "Settings saved and theme activated."
 msgstr ""
 
-#: wp-admin/themes.php:229
-#: wp-admin/themes.php:238
+#: wp-admin/themes.php:266
+#: wp-admin/themes.php:275
 msgid "Visit site"
 msgstr ""
 
-#: wp-admin/themes.php:238
+#: wp-admin/themes.php:275
 msgid "New theme activated."
 msgstr ""
 
-#: wp-admin/themes.php:248
+#: wp-admin/themes.php:285
 msgid "Theme deleted."
 msgstr ""
 
-#: wp-admin/themes.php:257
+#: wp-admin/themes.php:294
 msgid "You cannot delete a theme while it has an active child theme."
 msgstr ""
 
-#: wp-admin/themes.php:265
+#: wp-admin/themes.php:302
 msgid "Theme resumed."
 msgstr ""
 
-#: wp-admin/themes.php:274
+#: wp-admin/themes.php:311
 msgid "Theme could not be resumed because it triggered a <strong>fatal error</strong>."
 msgstr ""
 
-#: wp-admin/themes.php:286
+#: wp-admin/themes.php:323
 #: wp-admin/users.php:338
 msgid "Error:"
 msgstr ""
 
-#: wp-admin/themes.php:374
-#: wp-admin/themes.php:605
-#: wp-admin/themes.php:757
+#: wp-admin/themes.php:411
+#: wp-admin/themes.php:665
+#: wp-admin/themes.php:832
 msgid "This theme does not work with your versions of Retraceur and PHP."
 msgstr ""
 
 #. translators: %s: URL to Retraceur Updates screen.
-#: wp-admin/themes.php:378
+#: wp-admin/themes.php:415
 #, php-format
 msgid "<a href=\"%1$s\">Please update Retraceur</a>."
 msgstr ""
 
-#: wp-admin/themes.php:389
-#: wp-admin/themes.php:622
-#: wp-admin/themes.php:774
+#: wp-admin/themes.php:426
+#: wp-admin/themes.php:682
+#: wp-admin/themes.php:849
 msgid "This theme does not work with your version of Retraceur."
 msgstr ""
 
-#: wp-admin/themes.php:398
-#: wp-admin/themes.php:633
-#: wp-admin/themes.php:785
+#: wp-admin/themes.php:435
+#: wp-admin/themes.php:693
+#: wp-admin/themes.php:860
 msgid "This theme does not work with your version of PHP."
 msgstr ""
 
-#: wp-admin/themes.php:411
-#: wp-admin/themes.php:641
-#: wp-admin/themes.php:793
-msgid "The theme’s author has not declared compatibility with Retraceur. Activating it may generate issues."
+#. translators: 1: Retraceur version. 2: URL of the Updates screen.
+#: wp-admin/themes.php:459
+#: wp-admin/themes.php:709
+#: wp-admin/themes.php:876
+#, php-format
+msgid "The theme’s author last tested the installed version with Retraceur %1$s, an earlier major version than the one you are running. An update tested with your version of Retraceur is available on the <a href=\"%2$s\">Updates screen</a>."
+msgstr ""
+
+#. translators: %s: Retraceur version.
+#: wp-admin/themes.php:462
+#: wp-admin/themes.php:712
+#: wp-admin/themes.php:879
+#, php-format
+msgid "The theme’s author last tested it with Retraceur %s, an earlier major version than the one you are running. It may generate issues."
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/themes.php:421
-#: wp-admin/themes.php:647
+#: wp-admin/themes.php:479
+#: wp-admin/themes.php:722
 #, php-format
 msgctxt "theme"
 msgid "View Theme Details for %s"
 msgstr ""
 
-#: wp-admin/themes.php:425
-#: wp-admin/themes.php:480
-#: wp-admin/themes.php:651
+#: wp-admin/themes.php:483
+#: wp-admin/themes.php:538
+#: wp-admin/themes.php:726
 msgid "Theme Details"
 msgstr ""
 
-#: wp-admin/themes.php:436
-#: wp-admin/themes.php:662
+#: wp-admin/themes.php:494
+#: wp-admin/themes.php:737
 msgctxt "theme"
 msgid "Active:"
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/themes.php:447
-#: wp-admin/themes.php:673
+#: wp-admin/themes.php:505
+#: wp-admin/themes.php:748
 #, php-format
 msgctxt "theme"
 msgid "Customize %s"
 msgstr ""
 
-#: wp-admin/themes.php:452
-#: wp-admin/themes.php:678
-#: wp-admin/themes.php:823
+#: wp-admin/themes.php:510
+#: wp-admin/themes.php:753
+#: wp-admin/themes.php:913
 msgid "Customize"
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/themes.php:457
-#: wp-admin/themes.php:684
-#: wp-admin/themes.php:832
+#: wp-admin/themes.php:515
+#: wp-admin/themes.php:759
+#: wp-admin/themes.php:922
 #, php-format
 msgctxt "theme"
 msgid "Activate %s"
 msgstr ""
 
-#: wp-admin/themes.php:462
-#: wp-admin/themes.php:689
-#: wp-admin/themes.php:837
+#: wp-admin/themes.php:520
+#: wp-admin/themes.php:764
+#: wp-admin/themes.php:927
 msgid "Activate"
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/themes.php:467
-#: wp-admin/themes.php:693
-#: wp-admin/themes.php:843
+#: wp-admin/themes.php:525
+#: wp-admin/themes.php:768
+#: wp-admin/themes.php:933
 #, php-format
 msgctxt "theme"
 msgid "Cannot Activate %s"
 msgstr ""
 
-#: wp-admin/themes.php:471
-#: wp-admin/themes.php:697
-#: wp-admin/themes.php:847
+#: wp-admin/themes.php:529
+#: wp-admin/themes.php:772
+#: wp-admin/themes.php:937
 msgctxt "theme"
 msgid "Cannot Activate"
 msgstr ""
 
-#: wp-admin/themes.php:491
+#: wp-admin/themes.php:549
 msgid "Broken Themes"
 msgstr ""
 
-#: wp-admin/themes.php:492
+#: wp-admin/themes.php:550
 msgid "The following themes are installed but incomplete."
 msgstr ""
 
-#: wp-admin/themes.php:501
+#: wp-admin/themes.php:559
 msgctxt "theme name"
 msgid "Name"
 msgstr ""
 
-#: wp-admin/themes.php:570
+#: wp-admin/themes.php:630
 msgid "Install Parent Theme"
 msgstr ""
 
 #. translators: Hidden accessibility text.
-#: wp-admin/themes.php:711
+#: wp-admin/themes.php:786
 msgid "Show previous theme"
 msgstr ""
 
 #. translators: Hidden accessibility text.
-#: wp-admin/themes.php:717
+#: wp-admin/themes.php:792
 msgid "Show next theme"
 msgstr ""
 
 #. translators: Hidden accessibility text.
-#: wp-admin/themes.php:723
+#: wp-admin/themes.php:798
 msgid "Close details dialog"
 msgstr ""
 
 #. translators: %s: Theme version.
-#: wp-admin/themes.php:743
+#: wp-admin/themes.php:818
 #, php-format
 msgid "Version: %s"
 msgstr ""
 
-#: wp-admin/themes.php:798
+#: wp-admin/themes.php:888
 msgid "Built-in default Retraceur Theme. There’s always a point to start retracing."
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/themes.php:807
+#: wp-admin/themes.php:897
 #, php-format
 msgid "This is a child theme of %s."
 msgstr ""
 
-#: wp-admin/themes.php:813
+#: wp-admin/themes.php:903
 msgid "Tags:"
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/themes.php:855
+#: wp-admin/themes.php:945
 #, php-format
 msgctxt "theme"
 msgid "Delete %s"

@@ -6,7 +6,7 @@ msgstr ""
 "Last-Translator: imath <contact@imathi.eu>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T07:18:23+00:00\n"
+"POT-Creation-Date: 2026-12-26T21:35:50+00:00\n"
 "Project-Id-Version: Retraceur 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/retraceur/coeur/issues\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -34,7 +34,7 @@ msgid "Preview image of the %s repository"
 msgstr ""
 
 #: wp-admin/js/discovery.js:4
-#: wp-admin/js/discovery.js:15
+#: wp-admin/js/discovery.js:16
 msgid "Installed"
 msgstr ""
 
@@ -119,136 +119,146 @@ msgstr ""
 msgid "https://retraceur.github.io/themes/publish/"
 msgstr ""
 
-#: wp-admin/js/discovery.js:11
+#. Translators: 1: Retraceur version the author tested the release with, 2: running Retraceur version.
+#: wp-admin/js/discovery.js:12
+#, js-format
+msgid "The author of this release has tested it up to Retraceur %1$s. You are running %2$s."
+msgstr ""
+
+#: wp-admin/js/discovery.js:12
 msgid "Install latest"
 msgstr ""
 
-#: wp-admin/js/discovery.js:11
+#: wp-admin/js/discovery.js:12
 msgid "Unknown error."
 msgstr ""
 
 #. Translators: %s is the repository name.
-#: wp-admin/js/discovery.js:12
-#: wp-admin/js/discovery.js:17
+#: wp-admin/js/discovery.js:13
+#: wp-admin/js/discovery.js:18
 #, js-format
 msgid "No releases found for %s."
 msgstr ""
 
-#: wp-admin/js/discovery.js:12
+#: wp-admin/js/discovery.js:13
 msgid "This repository is not compatible with your installation:"
 msgstr ""
 
-#: wp-admin/js/discovery.js:12
-#: wp-admin/js/discovery.js:14
+#: wp-admin/js/discovery.js:13
+#: wp-admin/js/discovery.js:15
 msgid "Cancel"
 msgstr ""
 
 #. Translators: %s is the repository name.
-#: wp-admin/js/discovery.js:13
+#: wp-admin/js/discovery.js:14
 #, js-format
 msgid "%s was successfully installed."
 msgstr ""
 
 #. Translators: %s is the repository name.
-#: wp-admin/js/discovery.js:14
+#: wp-admin/js/discovery.js:15
 #, js-format
 msgid "Are you sure you want to install %1$s %2$s?"
 msgstr ""
 
-#: wp-admin/js/discovery.js:14
+#: wp-admin/js/discovery.js:15
 msgid "Install"
 msgstr ""
 
-#: wp-admin/js/discovery.js:14
+#: wp-admin/js/discovery.js:15
 msgid "Install repository’s latest release"
 msgstr ""
 
-#: wp-admin/js/discovery.js:14
+#: wp-admin/js/discovery.js:15
 msgid "View details"
 msgstr ""
 
 #. Translators: %s is the repository name.
-#: wp-admin/js/discovery.js:15
+#: wp-admin/js/discovery.js:16
 #, js-format
 msgid "Preview image of %s"
 msgstr ""
 
 #. Translators: %s is the version number.
-#: wp-admin/js/discovery.js:16
+#: wp-admin/js/discovery.js:17
 #, js-format
 msgid "Install %s"
 msgstr ""
 
 #. Translators: %s is the version number.
-#: wp-admin/js/discovery.js:17
+#: wp-admin/js/discovery.js:18
 #, js-format
 msgid "Download %s"
 msgstr ""
 
-#: wp-admin/js/discovery.js:17
+#: wp-admin/js/discovery.js:18
 msgid "Details"
 msgstr ""
 
-#: wp-admin/js/discovery.js:17
+#: wp-admin/js/discovery.js:18
 msgid "Releases"
 msgstr ""
 
-#: wp-admin/js/discovery.js:17
+#: wp-admin/js/discovery.js:18
 msgid "Changelog"
 msgstr ""
 
-#: wp-admin/js/discovery.js:17
+#: wp-admin/js/discovery.js:18
 msgid "This repository may not be compatible with your installation:"
 msgstr ""
 
-#: wp-admin/js/discovery.js:17
+#: wp-admin/js/discovery.js:18
 msgid "No release available yet."
 msgstr ""
 
-#: wp-admin/js/discovery.js:17
+#: wp-admin/js/discovery.js:18
 msgid "No installable asset found for this release."
 msgstr ""
 
-#: wp-admin/js/discovery.js:17
+#: wp-admin/js/discovery.js:18
 msgid "Discover more"
 msgstr ""
 
-#: wp-admin/js/discovery.js:17
+#: wp-admin/js/discovery.js:18
 msgid "Requires Retraceur"
 msgstr ""
 
-#: wp-admin/js/discovery.js:17
+#: wp-admin/js/discovery.js:18
 msgid "Requires PHP"
 msgstr ""
 
-#: wp-admin/js/discovery.js:17
+#: wp-admin/js/discovery.js:18
+msgid "Tested up to Retraceur"
+msgstr ""
+
+#: wp-admin/js/discovery.js:18
 msgid "Last updated"
 msgstr ""
 
-#: wp-admin/js/discovery.js:17
+#: wp-admin/js/discovery.js:18
 msgid "Stars"
 msgstr ""
 
-#: wp-admin/js/discovery.js:17
+#: wp-admin/js/discovery.js:18
 msgid "Open issues"
 msgstr ""
 
-#: wp-admin/js/discovery.js:17
+#: wp-admin/js/discovery.js:18
 msgid "Release note"
 msgstr ""
 
-#: wp-admin/js/discovery.js:17
+#: wp-admin/js/discovery.js:18
 msgid "Download"
 msgstr ""
 
-#: wp-admin/js/discovery.js:17
+#: wp-admin/js/discovery.js:18
 msgid "No changelog available."
 msgstr ""
 
-#: wp-admin/js/discovery.js:17
+#: wp-admin/js/discovery.js:18
 msgid "Repository details"
 msgstr ""
 
-#: wp-admin/js/discovery.js:17
+#: wp-admin/js/discovery.js:18
 msgid "Read more about it"
 msgstr ""
