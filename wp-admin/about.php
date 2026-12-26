@@ -106,7 +106,7 @@ require_once ABSPATH . 'wp-admin/admin-header.php';
 				<p><?php esc_html_e( 'This release also brings several improvements to the administration experience:' ); ?></p>
 				<ul>
 					<li><?php esc_html_e( 'Site Identity: the Identity panel is now available in the Site Editor, making it easier to manage the information that represents your online presence.' ); ?></li>
-					<li><?php esc_html_e( 'Theme installation: uploading a Theme is now available directly from its dedicated management screen.' ); ?></li>
+					<li><?php esc_html_e( 'Theme installation: the theme upload feature has been moved to the main theme administration page.' ); ?></li>
 					<li><?php esc_html_e( 'Administration navigation: the admin bar is now available on every administration screen.' ); ?></li>
 					<li><?php esc_html_e( 'New Blocks: the Playlist and Tabs Blocks expand your options for publishing and presenting content.' ); ?></li>
 				</ul>
