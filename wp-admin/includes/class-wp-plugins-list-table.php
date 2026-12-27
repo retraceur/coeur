@@ -1426,7 +1426,8 @@ class WP_Plugins_List_Table extends WP_List_Table {
 
 		if ( ! $compatible_php || ! $is_compatible ) {
 			printf(
-				'<tr class="plugin-update-tr"><td colspan="%s" class="plugin-update colspanchange">',
+				'<tr class="plugin-update-tr%1$s"><td colspan="%2$s" class="plugin-update colspanchange">',
+				$is_active ? ' active' : '',
 				esc_attr( $this->get_column_count() )
 			);
 
@@ -1484,7 +1485,8 @@ class WP_Plugins_List_Table extends WP_List_Table {
 		 */
 		if ( ! $requires_r || $is_untested ) {
 			printf(
-				'<tr class="plugin-update-tr"><td colspan="%s" class="plugin-update colspanchange">',
+				'<tr class="plugin-update-tr%1$s"><td colspan="%2$s" class="plugin-update colspanchange">',
+				$is_active ? ' active' : '',
 				esc_attr( $this->get_column_count() )
 			);
 
