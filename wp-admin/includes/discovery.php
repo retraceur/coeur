@@ -222,6 +222,12 @@ function retraceur_discovery_api( $action, $args = array() ) {
 				// 2. Manifest (retraceur/manifest.json).
 				$manifest      = array();
 				$manifest_data = retraceur_discovery_request( '/repos/' . $repository . '/contents/retraceur/manifest.json' );
+
+				// Only a missing file means there is no manifest: other errors must not be cached.
+				if ( is_wp_error( $manifest_data ) && 404 !== ( $manifest_data->get_error_data()['status'] ?? 0 ) ) {
+					return $manifest_data;
+				}
+
 				if ( ! is_wp_error( $manifest_data ) && isset( $manifest_data['content'] ) ) {
 					$decoded  = base64_decode( str_replace( "\n", '', $manifest_data['content'] ) );
 					$manifest = json_decode( $decoded, true ) ?? array();
@@ -230,6 +236,12 @@ function retraceur_discovery_api( $action, $args = array() ) {
 				// 3. Latest release.
 				$release      = array();
 				$release_data = retraceur_discovery_request( '/repos/' . $repository . '/releases/latest' );
+
+				// Same for releases: only a 404 means there is none.
+				if ( is_wp_error( $release_data ) && 404 !== ( $release_data->get_error_data()['status'] ?? 0 ) ) {
+					return $release_data;
+				}
+
 				if ( ! is_wp_error( $release_data ) ) {
 					$release = $release_data;
 				}
@@ -874,14 +886,15 @@ function retraceur_discovery_version_satisfies( $version, $constraint ) {
 /**
  * Gets the parent theme dependency declared by the manifest of an installed theme.
  *
- * The manifest is read from the theme directory (`retraceur/manifest.json`), so no
- * request to the discovery provider is needed to know where the parent theme comes from.
+ * The `retraceur/` directory is not part of release packages, so the manifest is read from
+ * the repository of the theme, which is found using its headers.
  *
  * @since 5.0.0 Retraceur fork.
  *
  * @param WP_Theme $theme The installed theme (a child theme).
- * @return array|null {
- *     The parent theme dependency, or null if the theme does not declare one.
+ * @return array|WP_Error|null {
+ *     The parent theme dependency, a WP_Error object if the repository could not be requested,
+ *     or null if the theme has no repository or does not declare a parent.
  *
  *     @type string $type    The dependency type. Always 'theme'.
  *     @type string $repo    The parent theme repository full name (owner/repo).
@@ -889,15 +902,31 @@ function retraceur_discovery_version_satisfies( $version, $constraint ) {
  * }
  */
 function retraceur_discovery_get_parent_theme_dependency( $theme ) {
-	$manifest_file = $theme->get_stylesheet_directory() . '/retraceur/manifest.json';
+	$full_name = retraceur_discovery_resolve_full_name(
+		array(
+			'GitHubThemeURI' => $theme->get( 'GitHubThemeURI' ),
+			'ThemeURI'       => $theme->get( 'ThemeURI' ),
+		)
+	);
 
-	if ( ! is_readable( $manifest_file ) ) {
+	if ( ! retraceur_discovery_is_valid_full_name( $full_name ) ) {
 		return null;
 	}
 
-	$manifest = json_decode( (string) file_get_contents( $manifest_file ), true );
+	$result = retraceur_discovery_api(
+		'retraceur-repository',
+		array(
+			'repository' => $full_name,
+		)
+	);
 
-	if ( ! is_array( $manifest ) || 'theme' !== ( $manifest['type'] ?? '' ) ) {
+	if ( is_wp_error( $result ) ) {
+		return $result;
+	}
+
+	$manifest = $result['manifest'] ?? array();
+
+	if ( 'theme' !== ( $manifest['type'] ?? '' ) ) {
 		return null;
 	}
 

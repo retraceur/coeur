@@ -614,10 +614,10 @@ if ( ! is_multisite() && $broken_themes ) {
 			}
 
 			if ( $can_install && 'theme_no_parent' === $broken_theme->errors()->get_error_code() ) {
-				// The child theme declares its parent theme in its manifest: no request is needed here.
+				// The parent theme is declared by the manifest of the child theme repository (cached request).
 				$parent_dependency = retraceur_discovery_get_parent_theme_dependency( $broken_theme );
 
-				if ( $parent_dependency ) {
+				if ( is_array( $parent_dependency ) ) {
 					$install_url = add_query_arg(
 						array(
 							'action'     => 'install-theme',

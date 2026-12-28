@@ -160,6 +160,11 @@ const actions = [
 								) }
 							</p>
 						</Notice>
+						{ installResult?.warning && (
+							<Notice status="warning" isDismissible={ false }>
+								<p>{ installResult.warning }</p>
+							</Notice>
+						) }
 						<div className="retraceur-installed-actions">
 							{ installResult?.activate_url && (
 								<Button

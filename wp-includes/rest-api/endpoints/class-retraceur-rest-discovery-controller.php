@@ -470,11 +470,18 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 			);
 		}
 
+		// The child theme is installed, but its parent theme may not be.
+		$warning = '';
+		if ( 'theme' === $repository_type && $upgrader->parent_theme_error ) {
+			$warning = wp_strip_all_tags( $upgrader->parent_theme_error->get_error_message() );
+		}
+
 		return rest_ensure_response(
 			array(
 				'success'      => true,
 				'message'      => __( 'Installation successful.' ),
 				'activate_url' => $activate_url,
+				'warning'      => $warning,
 			)
 		);
 	}
@@ -1026,6 +1033,12 @@ class Retraceur_REST_Discovery_Controller extends WP_REST_Controller {
 				),
 				'activate_url' => array(
 					'description' => __( 'The URL to activate the installed repository. Empty when it cannot be found.' ),
+					'type'        => 'string',
+					'context'     => array( 'view' ),
+					'readonly'    => true,
+				),
+				'warning'      => array(
+					'description' => __( 'Why the parent theme could not be installed. Empty when there is no issue.' ),
 					'type'        => 'string',
 					'context'     => array( 'view' ),
 					'readonly'    => true,
