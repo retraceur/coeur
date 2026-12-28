@@ -6,7 +6,7 @@ msgstr ""
 "Last-Translator: imath <contact@imathi.eu>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T22:17:47+00:00\n"
+"POT-Creation-Date: 2026-12-28T15:19:52+00:00\n"
 "Project-Id-Version: Retraceur 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/retraceur/coeur/issues\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -681,90 +681,90 @@ msgid "Retraceur is an open source project, if you care about building an ethics
 msgstr ""
 
 #. Translators: %s: GH link to learn how to get involved.
-#: wp-admin/credits.php:48
+#: wp-admin/credits.php:47
 #, php-format
 msgid "you’re welcome to join the party and %s."
 msgstr ""
 
-#: wp-admin/credits.php:49
+#: wp-admin/credits.php:48
 msgid "contribute"
 msgstr ""
 
-#: wp-admin/credits.php:58
+#: wp-admin/credits.php:57
 msgid "Contributors"
 msgstr ""
 
-#: wp-admin/credits.php:65
+#: wp-admin/credits.php:64
 msgid "Eternal thanks"
 msgstr ""
 
 #. translators: %s: GH link listing contributors
-#: wp-admin/credits.php:70
+#: wp-admin/credits.php:69
 #, php-format
 msgid "As a fork of WP, Retraceur doesn’t forget where it comes from: the passion of the %s."
 msgstr ""
 
-#: wp-admin/credits.php:71
+#: wp-admin/credits.php:70
 msgid "WP Core Contributors"
 msgstr ""
 
 #. Translators: %s is the Heart emoji.
-#: wp-admin/credits.php:83
+#: wp-admin/credits.php:82
 #, php-format
 msgid "%s GitHub"
 msgstr ""
 
 #. Translators: %s: GitHub’ about URL.
-#: wp-admin/credits.php:90
+#: wp-admin/credits.php:89
 #, php-format
 msgid "Building free and Open Source software requires time, energy and great tools such as the ones provided freely by %s."
 msgstr ""
 
 #. Translators: %s is the Handshake emoji.
-#: wp-admin/credits.php:103
+#: wp-admin/credits.php:102
 #, php-format
 msgid "The other Retraceur best Open Source friends %s"
 msgstr ""
 
-#: wp-admin/credits.php:122
+#: wp-admin/credits.php:121
 msgid "Project Leaders"
 msgstr ""
 
 #. translators: %s: The current Retraceur version number.
-#: wp-admin/credits.php:124
+#: wp-admin/credits.php:123
 #, php-format
 msgid "Core Contributors to Retraceur %s"
 msgstr ""
 
-#: wp-admin/credits.php:125
+#: wp-admin/credits.php:124
 msgid "Noteworthy Contributors"
 msgstr ""
 
-#: wp-admin/credits.php:126
+#: wp-admin/credits.php:125
 msgid "Cofounder, Project Lead"
 msgstr ""
 
-#: wp-admin/credits.php:127
+#: wp-admin/credits.php:126
 msgid "Lead Developer"
 msgstr ""
 
-#: wp-admin/credits.php:128
+#: wp-admin/credits.php:127
 msgid "Release Lead"
 msgstr ""
 
-#: wp-admin/credits.php:129
+#: wp-admin/credits.php:128
 msgid "Release Design Lead"
 msgstr ""
 
-#: wp-admin/credits.php:130
+#: wp-admin/credits.php:129
 msgid "Release Deputy"
 msgstr ""
 
-#: wp-admin/credits.php:131
+#: wp-admin/credits.php:130
 msgid "Core Developer"
 msgstr ""
 
-#: wp-admin/credits.php:132
+#: wp-admin/credits.php:131
 msgid "External Libraries"
 msgstr ""
 
@@ -2146,7 +2146,7 @@ msgstr ""
 #: wp-admin/includes/class-core-upgrader.php:38
 #: wp-admin/includes/class-language-pack-upgrader.php:84
 #: wp-admin/includes/class-plugin-upgrader.php:60
-#: wp-admin/includes/class-theme-upgrader.php:59
+#: wp-admin/includes/class-theme-upgrader.php:68
 msgid "Update package not available."
 msgstr ""
 
@@ -2154,7 +2154,7 @@ msgstr ""
 #: wp-admin/includes/class-block-upgrader.php:32
 #: wp-admin/includes/class-core-upgrader.php:40
 #: wp-admin/includes/class-plugin-upgrader.php:62
-#: wp-admin/includes/class-theme-upgrader.php:61
+#: wp-admin/includes/class-theme-upgrader.php:70
 #, php-format
 msgid "Downloading update from %s&#8230;"
 msgstr ""
@@ -2163,7 +2163,7 @@ msgstr ""
 #: wp-admin/includes/class-core-upgrader.php:41
 #: wp-admin/includes/class-language-pack-upgrader.php:87
 #: wp-admin/includes/class-plugin-upgrader.php:63
-#: wp-admin/includes/class-theme-upgrader.php:62
+#: wp-admin/includes/class-theme-upgrader.php:71
 msgid "Unpacking the update&#8230;"
 msgstr ""
 
@@ -2191,14 +2191,14 @@ msgstr ""
 
 #: wp-admin/includes/class-block-upgrader.php:47
 #: wp-admin/includes/class-plugin-upgrader.php:77
-#: wp-admin/includes/class-theme-upgrader.php:75
+#: wp-admin/includes/class-theme-upgrader.php:84
 msgid "Installation package not available."
 msgstr ""
 
 #. translators: %s: Package URL.
 #: wp-admin/includes/class-block-upgrader.php:49
 #: wp-admin/includes/class-plugin-upgrader.php:79
-#: wp-admin/includes/class-theme-upgrader.php:77
+#: wp-admin/includes/class-theme-upgrader.php:86
 #, php-format
 msgid "Downloading installation package from %s&#8230;"
 msgstr ""
@@ -2917,12 +2917,12 @@ msgid "Network Activate"
 msgstr ""
 
 #: wp-admin/includes/class-plugin-installer-skin.php:231
-#: wp-admin/includes/class-wp-plugins-list-table.php:1493
+#: wp-admin/includes/class-wp-plugins-list-table.php:1495
 msgid "The block’s author has not declared any compatibility with Retraceur. Activating it may generate issues."
 msgstr ""
 
 #: wp-admin/includes/class-plugin-installer-skin.php:233
-#: wp-admin/includes/class-wp-plugins-list-table.php:1494
+#: wp-admin/includes/class-wp-plugins-list-table.php:1496
 msgid "The plugin’s author has not declared any compatibility with Retraceur. Activating it may generate issues."
 msgstr ""
 
@@ -2940,14 +2940,14 @@ msgstr ""
 
 #. translators: %s: Retraceur version.
 #: wp-admin/includes/class-plugin-installer-skin.php:246
-#: wp-admin/includes/class-wp-plugins-list-table.php:1510
+#: wp-admin/includes/class-wp-plugins-list-table.php:1512
 #, php-format
 msgid "The block’s author last tested it with Retraceur %s, an earlier major version than the one you are running. Activating it may generate issues."
 msgstr ""
 
 #. translators: %s: Retraceur version.
 #: wp-admin/includes/class-plugin-installer-skin.php:249
-#: wp-admin/includes/class-wp-plugins-list-table.php:1516
+#: wp-admin/includes/class-wp-plugins-list-table.php:1518
 #, php-format
 msgid "The plugin’s author last tested it with Retraceur %s, an earlier major version than the one you are running. Activating it may generate issues."
 msgstr ""
@@ -3050,8 +3050,8 @@ msgstr ""
 #: wp-admin/includes/class-plugin-upgrader.php:343
 #: wp-admin/includes/class-plugin-upgrader.php:488
 #: wp-admin/includes/class-theme-installer-skin.php:349
-#: wp-admin/includes/class-theme-upgrader.php:488
-#: wp-admin/includes/class-theme-upgrader.php:683
+#: wp-admin/includes/class-theme-upgrader.php:523
+#: wp-admin/includes/class-theme-upgrader.php:718
 #: wp-admin/includes/plugin.php:1191
 msgid "Unknown"
 msgstr ""
@@ -3287,14 +3287,14 @@ msgstr ""
 
 #. translators: 1: Current PHP version, 2: Version required by the uploaded theme.
 #: wp-admin/includes/class-theme-installer-skin.php:339
-#: wp-admin/includes/class-theme-upgrader.php:675
+#: wp-admin/includes/class-theme-upgrader.php:710
 #, php-format
 msgid "The PHP version on your server is %1$s, however the uploaded theme requires %2$s."
 msgstr ""
 
 #. translators: 1: Current Retraceur version, 2: Version required by the uploaded theme.
 #: wp-admin/includes/class-theme-installer-skin.php:352
-#: wp-admin/includes/class-theme-upgrader.php:686
+#: wp-admin/includes/class-theme-upgrader.php:721
 #, php-format
 msgid "Your Retraceur version is %1$s, however the uploaded theme requires %2$s."
 msgstr ""
@@ -3317,150 +3317,166 @@ msgstr ""
 msgid "Update Theme"
 msgstr ""
 
-#: wp-admin/includes/class-theme-upgrader.php:58
+#: wp-admin/includes/class-theme-upgrader.php:67
 msgid "The theme is at the latest version."
 msgstr ""
 
-#: wp-admin/includes/class-theme-upgrader.php:63
-#: wp-admin/includes/class-theme-upgrader.php:80
+#: wp-admin/includes/class-theme-upgrader.php:72
+#: wp-admin/includes/class-theme-upgrader.php:89
 msgid "Removing the old version of the theme&#8230;"
 msgstr ""
 
-#: wp-admin/includes/class-theme-upgrader.php:64
-#: wp-admin/includes/class-theme-upgrader.php:81
+#: wp-admin/includes/class-theme-upgrader.php:73
+#: wp-admin/includes/class-theme-upgrader.php:90
 msgid "Could not remove the old theme."
 msgstr ""
 
-#: wp-admin/includes/class-theme-upgrader.php:65
-#: wp-admin/includes/class-theme-upgrader.php:104
+#: wp-admin/includes/class-theme-upgrader.php:74
+#: wp-admin/includes/class-theme-upgrader.php:113
 msgid "Theme update failed."
 msgstr ""
 
-#: wp-admin/includes/class-theme-upgrader.php:66
-#: wp-admin/includes/class-theme-upgrader.php:105
+#: wp-admin/includes/class-theme-upgrader.php:75
+#: wp-admin/includes/class-theme-upgrader.php:114
 msgid "Theme updated successfully."
 msgstr ""
 
-#: wp-admin/includes/class-theme-upgrader.php:78
+#: wp-admin/includes/class-theme-upgrader.php:87
 msgid "Unpacking the package&#8230;"
 msgstr ""
 
-#: wp-admin/includes/class-theme-upgrader.php:79
+#: wp-admin/includes/class-theme-upgrader.php:88
 msgid "Installing the theme&#8230;"
 msgstr ""
 
-#: wp-admin/includes/class-theme-upgrader.php:82
+#: wp-admin/includes/class-theme-upgrader.php:91
 msgid "The theme contains no files."
 msgstr ""
 
-#: wp-admin/includes/class-theme-upgrader.php:83
+#: wp-admin/includes/class-theme-upgrader.php:92
 msgid "Theme installation failed."
 msgstr ""
 
-#: wp-admin/includes/class-theme-upgrader.php:84
+#: wp-admin/includes/class-theme-upgrader.php:93
 msgid "Theme installed successfully."
 msgstr ""
 
 #. translators: 1: Theme name, 2: Theme version.
-#: wp-admin/includes/class-theme-upgrader.php:86
+#: wp-admin/includes/class-theme-upgrader.php:95
 #, php-format
 msgid "Successfully installed the theme <strong>%1$s %2$s</strong>."
 msgstr ""
 
-#: wp-admin/includes/class-theme-upgrader.php:87
+#: wp-admin/includes/class-theme-upgrader.php:96
 msgid "This theme requires a parent theme. Checking if it is installed&#8230;"
 msgstr ""
 
 #. translators: 1: Theme name, 2: Theme version.
-#: wp-admin/includes/class-theme-upgrader.php:89
+#: wp-admin/includes/class-theme-upgrader.php:98
 #, php-format
 msgid "Preparing to install <strong>%1$s %2$s</strong>&#8230;"
 msgstr ""
 
 #. translators: 1: Theme name, 2: Theme version.
-#: wp-admin/includes/class-theme-upgrader.php:91
+#: wp-admin/includes/class-theme-upgrader.php:100
 #, php-format
 msgid "The parent theme, <strong>%1$s %2$s</strong>, is currently installed."
 msgstr ""
 
 #. translators: 1: Theme name, 2: Theme version.
-#: wp-admin/includes/class-theme-upgrader.php:93
+#: wp-admin/includes/class-theme-upgrader.php:102
 #, php-format
 msgid "Successfully installed the parent theme, <strong>%1$s %2$s</strong>."
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/includes/class-theme-upgrader.php:95
+#: wp-admin/includes/class-theme-upgrader.php:104
 #, php-format
 msgid "<strong>The parent theme could not be found.</strong> You will need to install the parent theme, %s, before you can use this child theme."
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/includes/class-theme-upgrader.php:97
+#: wp-admin/includes/class-theme-upgrader.php:106
 #, php-format
 msgid "<strong>The installed package does not provide the parent theme %s.</strong> You will need to install the right parent theme before you can use this child theme."
 msgstr ""
 
 #. translators: %s: Theme error.
-#: wp-admin/includes/class-theme-upgrader.php:99
+#: wp-admin/includes/class-theme-upgrader.php:108
 #, php-format
 msgid "The active theme has the following error: \"%s\"."
 msgstr ""
 
-#: wp-admin/includes/class-theme-upgrader.php:103
+#: wp-admin/includes/class-theme-upgrader.php:112
 msgid "Updating the theme&#8230;"
 msgstr ""
 
-#: wp-admin/includes/class-theme-upgrader.php:109
+#: wp-admin/includes/class-theme-upgrader.php:118
 msgid "Downgrading the theme&#8230;"
 msgstr ""
 
-#: wp-admin/includes/class-theme-upgrader.php:110
+#: wp-admin/includes/class-theme-upgrader.php:119
 msgid "Theme downgrade failed."
 msgstr ""
 
-#: wp-admin/includes/class-theme-upgrader.php:111
+#: wp-admin/includes/class-theme-upgrader.php:120
 msgid "Theme downgraded successfully."
 msgstr ""
 
 #. translators: 1: Repository full name, 2: Latest release version, 3: Required version constraint.
-#: wp-admin/includes/class-theme-upgrader.php:162
+#: wp-admin/includes/class-theme-upgrader.php:173
 #, php-format
 msgid "The latest release of %1$s is %2$s, which does not satisfy the version %3$s required by the child theme."
 msgstr ""
 
+#. translators: %s: Parent theme directory name.
+#: wp-admin/includes/class-theme-upgrader.php:193
+#, php-format
+msgid "The parent theme \"%s\" is missing and the child theme does not declare where to find it."
+msgstr ""
+
+#: wp-admin/includes/class-theme-upgrader.php:244
+msgid "The parent theme could not be installed."
+msgstr ""
+
+#. translators: %s: Parent theme directory name.
+#: wp-admin/includes/class-theme-upgrader.php:255
+#, php-format
+msgid "The installed package does not provide the parent theme \"%s\"."
+msgstr ""
+
 #. translators: 1: Current Retraceur version, 2: Retraceur version required by the new theme version.
-#: wp-admin/includes/class-theme-upgrader.php:493
+#: wp-admin/includes/class-theme-upgrader.php:528
 #, php-format
 msgid "Your Retraceur version is %1$s, however the new theme version requires %2$s."
 msgstr ""
 
 #. translators: 1: Current PHP version, 2: PHP version required by the new theme version.
-#: wp-admin/includes/class-theme-upgrader.php:507
+#: wp-admin/includes/class-theme-upgrader.php:542
 #, php-format
 msgid "The PHP version on your server is %1$s, however the new theme version requires %2$s."
 msgstr ""
 
 #. translators: %s: style.css
-#: wp-admin/includes/class-theme-upgrader.php:610
+#: wp-admin/includes/class-theme-upgrader.php:645
 #, php-format
 msgid "The theme is missing the %s stylesheet."
 msgstr ""
 
 #. translators: %s: style.css
-#: wp-admin/includes/class-theme-upgrader.php:636
+#: wp-admin/includes/class-theme-upgrader.php:671
 #, php-format
 msgid "The %s stylesheet does not contain a valid theme header."
 msgstr ""
 
 #. translators: 1: templates/index.html, 2: index.php, 3: Template, 4: style.css
-#: wp-admin/includes/class-theme-upgrader.php:658
+#: wp-admin/includes/class-theme-upgrader.php:693
 #, php-format
 msgid "Template is missing. Standalone themes need to have a %1$s or %2$s template file. Child themes need to have a %3$s header in the %4$s stylesheet."
 msgstr ""
 
 #. translators: 1: templates/index.html, 2: Retraceur
-#: wp-admin/includes/class-theme-upgrader.php:746
+#: wp-admin/includes/class-theme-upgrader.php:781
 #, php-format
 msgid "The theme is a classic theme. %2$s only supports block themes, which need a %1$s template file."
 msgstr ""
@@ -4996,18 +5012,18 @@ msgstr ""
 msgid "This plugin failed to load properly and is paused during recovery mode."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1436
+#: wp-admin/includes/class-wp-plugins-list-table.php:1437
 msgid "This block does not work with your versions of Retraceur and PHP."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1437
+#: wp-admin/includes/class-wp-plugins-list-table.php:1438
 msgid "This plugin does not work with your versions of Retraceur and PHP."
 msgstr ""
 
 #. translators: %s: URL to Retraceur Updates screen.
-#: wp-admin/includes/class-wp-plugins-list-table.php:1442
-#: wp-admin/includes/class-wp-plugins-list-table.php:1448
-#: wp-admin/includes/class-wp-plugins-list-table.php:1460
+#: wp-admin/includes/class-wp-plugins-list-table.php:1443
+#: wp-admin/includes/class-wp-plugins-list-table.php:1449
+#: wp-admin/includes/class-wp-plugins-list-table.php:1461
 #: wp-admin/includes/update.php:208
 #: wp-admin/themes.php:421
 #: wp-admin/themes.php:430
@@ -5021,72 +5037,72 @@ msgstr ""
 msgid "<a href=\"%s\">Please update Retraceur</a>."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1454
+#: wp-admin/includes/class-wp-plugins-list-table.php:1455
 msgid "This block does not work with your version of Retraceur."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1455
+#: wp-admin/includes/class-wp-plugins-list-table.php:1456
 msgid "This plugin does not work with your version of Retraceur."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1466
+#: wp-admin/includes/class-wp-plugins-list-table.php:1467
 msgid "This block does not work with your version of PHP."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1467
+#: wp-admin/includes/class-wp-plugins-list-table.php:1468
 msgid "This plugin does not work with your version of PHP."
 msgstr ""
 
 #. translators: 1: Retraceur version. 2: URL of the Updates screen.
-#: wp-admin/includes/class-wp-plugins-list-table.php:1501
+#: wp-admin/includes/class-wp-plugins-list-table.php:1503
 #, php-format
 msgid "The block’s author last tested the installed version with Retraceur %1$s, an earlier major version than the one you are running. An update tested with your version of Retraceur is available on the <a href=\"%2$s\">Updates screen</a>."
 msgstr ""
 
 #. translators: 1: Retraceur version. 2: URL of the Updates screen.
-#: wp-admin/includes/class-wp-plugins-list-table.php:1504
+#: wp-admin/includes/class-wp-plugins-list-table.php:1506
 #, php-format
 msgid "The plugin’s author last tested the installed version with Retraceur %1$s, an earlier major version than the one you are running. An update tested with your version of Retraceur is available on the <a href=\"%2$s\">Updates screen</a>."
 msgstr ""
 
 #. translators: %s: Retraceur version.
-#: wp-admin/includes/class-wp-plugins-list-table.php:1507
+#: wp-admin/includes/class-wp-plugins-list-table.php:1509
 #, php-format
 msgid "The block’s author last tested it with Retraceur %s, an earlier major version than the one you are running. It may generate issues."
 msgstr ""
 
 #. translators: %s: Retraceur version.
-#: wp-admin/includes/class-wp-plugins-list-table.php:1513
+#: wp-admin/includes/class-wp-plugins-list-table.php:1515
 #, php-format
 msgid "The plugin’s author last tested it with Retraceur %s, an earlier major version than the one you are running. It may generate issues."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1598
+#: wp-admin/includes/class-wp-plugins-list-table.php:1600
 msgid "Note: This plugin cannot be deactivated or deleted until the plugins that require it are deactivated or deleted."
 msgstr ""
 
 #. translators: %s: List of dependencies.
-#: wp-admin/includes/class-wp-plugins-list-table.php:1603
+#: wp-admin/includes/class-wp-plugins-list-table.php:1605
 #, php-format
 msgid "<strong>Required by:</strong> %s"
 msgstr ""
 
 #. translators: %s: List of dependency names.
-#: wp-admin/includes/class-wp-plugins-list-table.php:1637
+#: wp-admin/includes/class-wp-plugins-list-table.php:1639
 #, php-format
 msgid "<strong>Requires:</strong> %s"
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1645
+#: wp-admin/includes/class-wp-plugins-list-table.php:1647
 msgid "This plugin is active but may not function correctly because required plugins are missing or inactive."
 msgstr ""
 
-#: wp-admin/includes/class-wp-plugins-list-table.php:1647
+#: wp-admin/includes/class-wp-plugins-list-table.php:1649
 msgid "This plugin cannot be activated because required plugins are missing or inactive."
 msgstr ""
 
 #. translators: %s: Plugin name.
-#: wp-admin/includes/class-wp-plugins-list-table.php:1714
+#: wp-admin/includes/class-wp-plugins-list-table.php:1716
 #, php-format
 msgid "More information about %s"
 msgstr ""
@@ -7923,41 +7939,41 @@ msgid "An error occurred. Please try again later."
 msgstr ""
 
 #: wp-admin/includes/discovery.php:207
-#: wp-admin/includes/discovery.php:251
+#: wp-admin/includes/discovery.php:263
 msgid "Please provide the repository full name."
 msgstr ""
 
-#: wp-admin/includes/discovery.php:276
+#: wp-admin/includes/discovery.php:288
 msgid "The repository changelog is not available or empty."
 msgstr ""
 
-#: wp-admin/includes/discovery.php:675
+#: wp-admin/includes/discovery.php:687
 msgid "Please provide the repository’s asset digest."
 msgstr ""
 
-#: wp-admin/includes/discovery.php:684
+#: wp-admin/includes/discovery.php:696
 msgid "Invalid digest format. Expected sha256:..."
 msgstr ""
 
-#: wp-admin/includes/discovery.php:707
+#: wp-admin/includes/discovery.php:719
 msgid "The downloaded file digest does not match. Installation aborted."
 msgstr ""
 
-#: wp-admin/includes/discovery.php:743
+#: wp-admin/includes/discovery.php:755
 msgid "Invalid repository name. Expected format: owner/repo."
 msgstr ""
 
 #. translators: 1: Repository full name, 2: Expected repository type.
-#: wp-admin/includes/discovery.php:765
+#: wp-admin/includes/discovery.php:777
 #, php-format
 msgid "The repository %1$s is not a Retraceur %2$s."
 msgstr ""
 
-#: wp-admin/includes/discovery.php:777
+#: wp-admin/includes/discovery.php:789
 msgid "The repository has no release."
 msgstr ""
 
-#: wp-admin/includes/discovery.php:787
+#: wp-admin/includes/discovery.php:799
 msgid "The latest release does not provide a package that can be installed."
 msgstr ""
 
