@@ -1096,6 +1096,11 @@ ul.cat-checklist input[name="post_category[]"]:indeterminate::before {
 	margin: 0.5em 0;
 }
 
+.plugins .plugin-update-tr .notice,
+.blocks .plugin-update-tr .notice {
+	border-right-color: transparent;
+}
+
 .plugins .plugin-description a,
 .plugins .plugin-update a,
 .updates-table .plugin-title a {
