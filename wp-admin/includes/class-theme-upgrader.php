@@ -23,6 +23,15 @@
 class Theme_Upgrader extends WP_Upgrader {
 
 	/**
+	 * The reason why the parent theme of the installed child theme could not be installed.
+	 *
+	 * @since 5.0.0 Retraceur fork.
+	 *
+	 * @var WP_Error|null
+	 */
+	public $parent_theme_error = null;
+
+	/**
 	 * Result of the theme upgrade offer.
 	 *
 	 * @since WP 2.8.0
@@ -151,7 +160,9 @@ class Theme_Upgrader extends WP_Upgrader {
 		$dependency = retraceur_discovery_get_parent_theme_dependency( $theme_info );
 		$api        = null;
 
-		if ( $dependency ) {
+		if ( is_wp_error( $dependency ) ) {
+			$api = $dependency;
+		} elseif ( $dependency ) {
 			$api = retraceur_discovery_resolve_package( $dependency['repo'], 'theme' );
 
 			if ( ! is_wp_error( $api ) && ! retraceur_discovery_version_satisfies( $api->version, $dependency['version'] ) ) {
@@ -174,6 +185,15 @@ class Theme_Upgrader extends WP_Upgrader {
 			if ( is_wp_error( $api ) ) {
 				$this->skin->feedback( $api->get_error_message() );
 			}
+
+			$this->parent_theme_error = is_wp_error( $api ) ? $api : new WP_Error(
+				'retraceur_parent_theme_undeclared',
+				sprintf(
+					/* translators: %s: Parent theme directory name. */
+					__( 'The parent theme "%s" is missing and the child theme does not declare where to find it.' ),
+					$template
+				)
+			);
 
 			// Don't show activate or preview actions after installation.
 			add_filter( 'install_theme_complete_actions', array( $this, 'hide_activate_preview_actions' ) );
@@ -219,10 +239,23 @@ class Theme_Upgrader extends WP_Upgrader {
 		}
 
 		if ( ! $parent_result || is_wp_error( $parent_result ) ) {
+			$this->parent_theme_error = is_wp_error( $parent_result ) ? $parent_result : new WP_Error(
+				'retraceur_parent_theme_install_failed',
+				__( 'The parent theme could not be installed.' )
+			);
+
 			add_filter( 'install_theme_complete_actions', array( $this, 'hide_activate_preview_actions' ) );
 		} elseif ( ! is_dir( get_theme_root( $template ) . '/' . $template ) ) {
 			// The installed package does not provide the theme referenced by the `Template` header.
 			$this->skin->feedback( 'parent_theme_mismatch', $template );
+			$this->parent_theme_error = new WP_Error(
+				'retraceur_parent_theme_mismatch',
+				sprintf(
+					/* translators: %s: Parent theme directory name. */
+					__( 'The installed package does not provide the parent theme "%s".' ),
+					$template
+				)
+			);
 			add_filter( 'install_theme_complete_actions', array( $this, 'hide_activate_preview_actions' ) );
 		}
 
@@ -282,6 +315,8 @@ class Theme_Upgrader extends WP_Upgrader {
 
 		$this->init();
 		$this->install_strings();
+
+		$this->parent_theme_error = null;
 
 		add_filter( 'upgrader_source_selection', array( $this, 'check_package' ) );
 		add_filter( 'upgrader_source_selection', array( $this, 'check_block_theme' ) );
