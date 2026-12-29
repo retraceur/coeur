@@ -128,17 +128,17 @@ class Theme_Installer_Skin extends WP_Upgrader_Skin {
 		$install_actions = array();
 
 		$install_actions['activate'] = sprintf(
-			'<a href="%s" class="activatelink">' .
+			'<a href="%s" class="button button-primary activatelink">' .
 			'<span aria-hidden="true">%s</span><span class="screen-reader-text">%s</span></a>',
 			esc_url( $activate_link ),
-			_x( 'Activate', 'theme' ),
+			_x( 'Activate Theme', 'theme' ),
 			/* translators: %s: Theme name. */
 			sprintf( _x( 'Activate &#8220;%s&#8221;', 'theme' ), $name )
 		);
 
 		if ( is_network_admin() && current_user_can( 'manage_network_themes' ) ) {
 			$install_actions['network_enable'] = sprintf(
-				'<a href="%s" target="_parent">%s</a>',
+				'<a class="button button-primary" href="%s" target="_parent">%s</a>',
 				esc_url( wp_nonce_url( 'themes.php?action=enable&amp;theme=' . urlencode( $stylesheet ), 'enable-theme_' . $stylesheet ) ),
 				__( 'Network Enable' )
 			);
@@ -176,7 +176,7 @@ class Theme_Installer_Skin extends WP_Upgrader_Skin {
 		 */
 		$install_actions = apply_filters( 'install_theme_complete_actions', $install_actions, $this->api, $stylesheet, $theme_info );
 		if ( ! empty( $install_actions ) ) {
-			$this->feedback( implode( ' | ', (array) $install_actions ) );
+			$this->feedback( implode( ' ', (array) $install_actions ) );
 		}
 	}
 
