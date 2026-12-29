@@ -29,7 +29,7 @@ const repositoryTypes = {
 		emptyHeading: __( 'No available Themes yet' ),
 		emptyDescription: __( 'Get started by building & publishing a Theme.' ),
 		/* translators: use the documentation URL of your language. */
-		docsUrl: __( 'https://retraceur.github.io/themes/publish/' ),
+		docsUrl: __( 'https://retraceur.github.io/theme/publish/' ),
 	},
 };
 
