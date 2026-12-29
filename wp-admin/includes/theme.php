@@ -106,6 +106,14 @@ function delete_theme( $stylesheet, $redirect = '' ) {
 
 	$theme = wp_get_theme( $stylesheet );
 
+	// Make sure the discovery functions are available.
+	if ( ! function_exists( 'retraceur_discovery_resolve_full_name' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/discovery.php';
+	}
+
+	// The theme full name needs to be set before theme deletion.
+	$full_name = retraceur_discovery_resolve_full_name( $theme->get_data() );
+
 	$themes_dir = trailingslashit( $themes_dir );
 	$theme_dir  = trailingslashit( $themes_dir . $stylesheet );
 	$deleted    = $wp_filesystem->delete( $theme_dir, true );
@@ -156,6 +164,12 @@ function delete_theme( $stylesheet, $redirect = '' ) {
 
 	// Force refresh of theme update information.
 	delete_site_transient( 'update_themes' );
+
+	// Remove Discovery API transients for the theme.
+	retraceur_discovery_clean_cache( $full_name );
+
+	// Flush Discovery API installed map.
+	retraceur_discovery_flush_installed_map();
 
 	return true;
 }
