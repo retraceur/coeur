@@ -11,5 +11,5 @@
 		'wp-i18n',
 		'wp-private-apis'
 	),
-	'version' => '77da90aa47489750a8d5'
+	'version' => 'f876b7a1390da6f10b4e'
 );
