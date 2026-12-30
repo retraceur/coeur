@@ -629,11 +629,17 @@ if ( current_user_can( 'install_plugins' ) ) {
 				'external' => true,
 			),
 		);
-
-		get_current_screen()->set_help_sidebar( $help_sidebar );
-		unset( $help_sidebar );
+	} else {
+		$help_sidebar = array(
+			_x( 'https://retraceur.github.io/administration/manage-plugins/', 'Plugin installation docs link' ) => array(
+				'text'     => __( 'Documentation on Plugin management' ),
+				'external' => true,
+			),
+		);
 	}
 
+	get_current_screen()->set_help_sidebar( $help_sidebar );
+	unset( $help_sidebar );
 	unset( $tab_title );
 
 	/*
