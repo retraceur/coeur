@@ -131,6 +131,15 @@ if ( current_user_can( 'switch_themes' ) ) {
 			'content' => $help_overview,
 		)
 	);
+
+	get_current_screen()->set_help_sidebar(
+		array(
+			_x( 'https://retraceur.github.io/administration/manage-themes/', 'Theme installation docs link' ) => array(
+				'text'     => __( 'Documentation on Theme management' ),
+				'external' => true,
+			),
+		)
+	);
 } // End if 'switch_themes'.
 
 if ( current_user_can( 'install_themes' ) ) {
