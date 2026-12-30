@@ -93,6 +93,14 @@ get_current_screen()->add_help_tab(
 		'content' => $help_overview,
 	)
 );
+get_current_screen()->set_help_sidebar(
+	array(
+		_x( 'https://retraceur.github.io/administration/discover-themes/', 'Themes discovery docs link' ) => array(
+			'text'     => __( 'Documentation on Theme discovery' ),
+			'external' => true,
+		),
+	)
+);
 
 require_once ABSPATH . 'wp-admin/admin-header.php';
 
