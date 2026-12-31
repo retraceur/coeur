@@ -9,50 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
-## [5.0.0-RC1] - 2026-12-28
-
-### Added
-
-- Support the `Tested up to Retraceur` header (`TestedR` key) for installed plugins, blocks and themes, including uploaded theme packages. See [#347](https://github.com/retraceur/coeur/issues/347).
-  - Add `retraceur_get_tested_gap()` and `retraceur_has_tested_update()` to compare the tested version with the running one. See [#350](https://github.com/retraceur/coeur/issues/350).
-- Warn about installed plugins, blocks and themes which were last tested with an earlier major version of Retraceur, in the Plugins, Blocks and Themes screens. The warning mentions when a tested update is available. See [#351](https://github.com/retraceur/coeur/issues/351).
-- Display the same warning when uploading a plugin, a block or a theme, and add the `Tested up to Retraceur` row to the table comparing the installed and the uploaded versions. See [#354](https://github.com/retraceur/coeur/issues/354).
-- Add a `tested_version` Site Health test listing the projects which were last tested with an earlier minor or major version of Retraceur. See [#346](https://github.com/retraceur/coeur/issues/346) and [#358](https://github.com/retraceur/coeur/issues/358).
-  - Add `WP_Site_Health::populate_tested_version_data()`.
-- Discovery API: show the Retraceur version tested by the latest release. See [#341](https://github.com/retraceur/coeur/issues/341).
-  - Add the `tested_retraceur` property to the single repository REST response and the `getRepositoryTested()` selector to the Discovery store.
-  - Display a warning in the installation modal and the details tab when this version is lower than the running one.
-- Add `retraceur_is_theme_deletion_protected()`.
-- Themes screen: add the "Adding Themes" and "Theme updates" help tabs. See [#360](https://github.com/retraceur/coeur/issues/360).
-
-### Changed
-
-- Point, the built-in default theme, can no longer be deleted.
-- Use the `Tested up to Retraceur` header instead of `Up to Retraceur` in Point's theme. See [#349](https://github.com/retraceur/coeur/issues/349).
-- `retraceur_get_release_header()` now supports the Markdown release notes of the GitHub REST API, as well as the HTML ones of the `releases.atom` feed. See [#341](https://github.com/retraceur/coeur/issues/341).
-- Update the Admin about page for 5.0.0. Props @DAnn2012. See [#344](https://github.com/retraceur/coeur/issues/344).
-- Use "Installed Themes" in the Admin menu, as for plugins and blocks.
-- Update the `.pot` files, adjust some translatable strings and fix some translators warnings.
-- Bug fixes
-  * Themes: a child theme whose parent theme is missing can no longer be activated, and an explicit error message is displayed.
-  * Themes: use the `retraceur/manifest.json` file provided by the remote GitHub repository to resolve the parent theme. There was no guarantee this manifest was available from the downloaded package. See [#365](https://github.com/retraceur/coeur/pull/365)
-  * Discovery REST API: do not return an activation URL for a theme which cannot be activated.
-  * Themes screen: remove a duplicated item from the help overview. See [#360](https://github.com/retraceur/coeur/issues/360).
-  * Plugins: improve the way compatibility notices are displayed into the Plugins or Blocks list. See [#364](https://github.com/retraceur/coeur/pull/364)
-
-
-## [5.0.0-beta2] - 2026-12-21
-
-### Added
-
-- Update API: expose the Retraceur version tested by a release’s author. See [#231](https://github.com/retraceur/coeur/issues/231).
-
-### Changed
-
-- Make the Discovery UI installed badge stand out more. See [#338](https://github.com/retraceur/coeur/issues/338).
-
-
-## [5.0.0-beta1] - 2026-12-15
+## [5.0.0] - 2026-12-31
 
 ### Added
 
@@ -72,6 +29,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add `bin/phpunit.mjs` and the `phpunit`, `phpunit:install-db`, `phpunit:update` and `phpunit:pin` npm scripts to run the unit tests of [retraceur/phpunit-testcases](https://github.com/retraceur/phpunit-testcases) without Composer. The PHPUnit phar is downloaded into `/.phpunit` and checked against a pinned SHA-256 digest. PHPUnit 12 requires PHP 8.3 or later.
 - Cherry pick 344 commits from the WP 7.1-branch, see [#252](https://github.com/retraceur/coeur/issues/252). Retraceur code is now synchronized with WP 7.1.5.
 - Update the "Éditeur" (Gutenberg fork) JavaScript packages and styles according to the `wp/7.1` branch, and cherry pick 17 WP 7.1 commits to refresh the server side code of `wp-includes/blocks`. See [#252](https://github.com/retraceur/coeur/issues/252) and [#276](https://github.com/retraceur/coeur/issues/276).
+- Support the `Tested up to Retraceur` header (`TestedR` key) for installed plugins, blocks and themes, including uploaded theme packages. See [#347](https://github.com/retraceur/coeur/issues/347).
+  - Add `retraceur_get_tested_gap()` and `retraceur_has_tested_update()` to compare the tested version with the running one. See [#350](https://github.com/retraceur/coeur/issues/350).
+- Warn about installed plugins, blocks and themes which were last tested with an earlier major version of Retraceur, in the Plugins, Blocks and Themes screens. The warning mentions when a tested update is available. See [#351](https://github.com/retraceur/coeur/issues/351).
+- Display the same warning when uploading a plugin, a block or a theme, and add the `Tested up to Retraceur` row to the table comparing the installed and the uploaded versions. See [#354](https://github.com/retraceur/coeur/issues/354).
+- Add a `tested_version` Site Health test listing the projects which were last tested with an earlier minor or major version of Retraceur. See [#346](https://github.com/retraceur/coeur/issues/346) and [#358](https://github.com/retraceur/coeur/issues/358).
+  - Add `WP_Site_Health::populate_tested_version_data()`.
+- Discovery API: show the Retraceur version tested by the latest release. See [#341](https://github.com/retraceur/coeur/issues/341).
+  - Add the `tested_retraceur` property to the single repository REST response and the `getRepositoryTested()` selector to the Discovery store.
+  - Display a warning in the installation modal and the details tab when this version is lower than the running one.
+- Add `retraceur_is_theme_deletion_protected()`.
+- Themes screen: add the "Adding Themes" and "Theme updates" help tabs. See [#360](https://github.com/retraceur/coeur/issues/360).
+- Update API: expose the Retraceur version tested by a release’s author. See [#231](https://github.com/retraceur/coeur/issues/231).
+- Add documentation links for Plugins/Themes help tabs.
 
 ### Changed
 
@@ -132,6 +102,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   * Fix `installImporterError()` using `console.log()` instead of `console.warn()`.
 - Fix the PHPCS errors and warnings of the `wp-admin` and `wp-includes` files. See [#294](https://github.com/retraceur/coeur/issues/294) and [#299](https://github.com/retraceur/coeur/issues/299).
 - Rebuild the `core-data` and `edit-site` JavaScript packages to include the Open Graph image setting.
+- Point, the built-in default theme, can no longer be deleted.
+- Use the `Tested up to Retraceur` header instead of `Up to Retraceur` in Point's theme. See [#349](https://github.com/retraceur/coeur/issues/349).
+- `retraceur_get_release_header()` now supports the Markdown release notes of the GitHub REST API, as well as the HTML ones of the `releases.atom` feed. See [#341](https://github.com/retraceur/coeur/issues/341).
+- Update the Admin about page for 5.0.0. Props @DAnn2012. See [#344](https://github.com/retraceur/coeur/issues/344).
+- Use "Installed Themes" in the Admin menu, as for plugins and blocks.
+- Update the `.pot` files, adjust some translatable strings and fix some translators warnings.
+- Bug fixes
+  * Themes: a child theme whose parent theme is missing can no longer be activated, and an explicit error message is displayed.
+  * Themes: use the `retraceur/manifest.json` file provided by the remote GitHub repository to resolve the parent theme. There was no guarantee this manifest was available from the downloaded package. See [#365](https://github.com/retraceur/coeur/pull/365)
+  * Discovery REST API: do not return an activation URL for a theme which cannot be activated.
+  * Themes screen: remove a duplicated item from the help overview. See [#360](https://github.com/retraceur/coeur/issues/360).
+  * Plugins: improve the way compatibility notices are displayed into the Plugins or Blocks list. See [#364](https://github.com/retraceur/coeur/pull/364)
+- Make the Discovery UI installed badge stand out more. See [#338](https://github.com/retraceur/coeur/issues/338).
 
 ### Deprecated
 
@@ -174,11 +157,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Get rid of the remaining WP trademark occurrences, including inline comments, thanks to the Retraceur PHPCS specific rules. See [#291](https://github.com/retraceur/coeur/issues/291).
 
 
-## [4.8.0] - TBD
+## [5.0.0-RC1] - 2026-12-28
 
-### Changed
 
-- Add missing schema for the Discovery Install REST API route. See [#322](https://github.com/retraceur/coeur/pull/322).
+## [5.0.0-beta2] - 2026-12-21
+
+
+## [5.0.0-beta1] - 2026-12-15
 
 
 ## [4.7.0] - 2026-11-18
