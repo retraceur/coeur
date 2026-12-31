@@ -593,6 +593,7 @@
 	 * Sends an Ajax request to the server to check a plugin's dependencies.
 	 *
 	 * @since WP 6.5.0
+	 * @deprecated 5.0.0 Retraceur fork.
 	 *
 	 * @param {Object}                          args         Arguments.
 	 * @param {string}                          args.slug    Plugin identifier.
@@ -602,21 +603,14 @@
 	 *                     decorated with an abort() method.
 	 */
 	wp.updates.checkPluginDependencies = function( args ) {
-		args = _.extend( {
-			success: wp.updates.checkPluginDependenciesSuccess,
-			error: wp.updates.checkPluginDependenciesError
-		}, args );
-
-		wp.a11y.speak( __( 'Checking plugin dependencies... please wait.' ) );
-		$document.trigger( 'wp-checking-plugin-dependencies', args );
-
-		return wp.updates.ajax( 'check_plugin_dependencies', args );
+		return wp.updates._deprecated( 'Checking Plugin dependancies via Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
 	 * Updates the UI appropriately after a successful plugin dependencies check.
 	 *
 	 * @since WP 6.5.0
+	 * @deprecated 5.0.0 Retraceur fork.
 	 *
 	 * @param {Object} response             Response from the server.
 	 * @param {string} response.slug        Slug of the checked plugin.
@@ -625,53 +619,14 @@
 	 * @param {string} response.activateUrl URL to activate the just checked plugin.
 	 */
 	wp.updates.checkPluginDependenciesSuccess = function( response ) {
-		var $message = $( '.plugin-card-' + response.slug + ', #plugin-information-footer' ).find( '.install-now' ),
-			buttonText, ariaLabel;
-
-		// Transform the 'Install' button into an 'Activate' button.
-		$message
-			.removeClass( 'install-now installed button-disabled updated-message' )
-			.addClass( 'activate-now button-primary' )
-			.attr( 'href', response.activateUrl );
-
-		wp.a11y.speak( __( 'Plugin dependencies check completed successfully.' ) );
-		$document.trigger( 'wp-check-plugin-dependencies-success', response );
-
-		buttonText = _x( 'Activate', 'plugin' );
-		ariaLabel  = sprintf(
-			/* translators: %s: Plugin name. */
-			_x( 'Activate %s', 'plugin' ),
-			response.pluginName
-		);
-
-		$message
-			.attr( 'aria-label', ariaLabel )
-			.attr( 'data-name', response.pluginName )
-			.attr( 'data-slug', response.slug )
-			.attr( 'data-plugin', response.plugin )
-			.text( buttonText );
-
-		if ( 'plugin-information-footer' === $message.parent().attr( 'id' ) ) {
-			wp.updates.setCardButtonStatus(
-				{
-					status: 'dependencies-check-success',
-					slug: response.slug,
-					removeClasses: 'install-now installed button-disabled updated-message',
-					addClasses: 'activate-now button-primary',
-					text: buttonText,
-					ariaLabel: ariaLabel,
-					pluginName: response.pluginName,
-					plugin: response.plugin,
-					href: response.activateUrl
-				}
-			);
-		}
+		console.warn( 'Checking Plugin dependancies via Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
 	 * Updates the UI appropriately after a failed plugin dependencies check.
 	 *
 	 * @since WP 6.5.0
+	 * @deprecated 5.0.0 Retraceur fork.
 	 *
 	 * @param {Object}  response              Response from the server.
 	 * @param {string}  response.slug         Slug of the plugin to be checked.
@@ -680,47 +635,7 @@
 	 * @param {string}  response.errorMessage The error that occurred.
 	 */
 	wp.updates.checkPluginDependenciesError = function( response ) {
-		var $message = $( '.plugin-card-' + response.slug + ', #plugin-information-footer' ).find( '.install-now' ),
-			buttonText = _x( 'Activate', 'plugin' ),
-			ariaLabel = sprintf(
-				/* translators: 1: Plugin name, 2. The reason the plugin cannot be activated. */
-				_x( 'Cannot activate %1$s. %2$s', 'plugin' ),
-				response.pluginName,
-				response.errorMessage
-			),
-			errorMessage;
-
-		if ( ! wp.updates.isValidResponse( response, 'check-dependencies' ) ) {
-			return;
-		}
-
-		errorMessage = sprintf(
-			/* translators: %s: Error string for a failed activation. */
-			__( 'Activation failed: %s' ),
-			response.errorMessage
-		);
-
-		wp.a11y.speak( errorMessage, 'assertive' );
-		$document.trigger( 'wp-check-plugin-dependencies-error', response );
-
-		$message
-			.removeClass( 'install-now installed updated-message' )
-			.addClass( 'activate-now button-primary' )
-			.attr( 'aria-label', ariaLabel )
-			.text( buttonText );
-
-		if ( 'plugin-information-footer' === $message.parent().attr('id' ) ) {
-			wp.updates.setCardButtonStatus(
-				{
-					status: 'dependencies-check-failed',
-					slug: response.slug,
-					removeClasses: 'install-now installed updated-message',
-					addClasses: 'activate-now button-primary',
-					text: buttonText,
-					ariaLabel: ariaLabel
-				}
-			);
-		}
+		console.warn( 'Checking Plugin dependancies via Ajax is deprecated since Retraceur 5.0.0.' );
 	};
 
 	/**
