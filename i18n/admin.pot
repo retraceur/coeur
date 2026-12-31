@@ -6,7 +6,7 @@ msgstr ""
 "Last-Translator: imath <contact@imathi.eu>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-28T15:19:52+00:00\n"
+"POT-Creation-Date: 2026-12-31T00:37:57+00:00\n"
 "Project-Id-Version: Retraceur 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/retraceur/coeur/issues\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -947,7 +947,7 @@ msgstr ""
 #: wp-admin/includes/class-wp-terms-list-table.php:226
 #: wp-admin/includes/media.php:1434
 #: wp-admin/includes/media.php:3289
-#: wp-admin/themes.php:560
+#: wp-admin/themes.php:569
 msgid "Description"
 msgstr ""
 
@@ -975,8 +975,8 @@ msgstr ""
 #: wp-admin/includes/class-wp-users-list-table.php:483
 #: wp-admin/includes/media.php:1762
 #: wp-admin/includes/template.php:449
-#: wp-admin/themes.php:612
-#: wp-admin/themes.php:950
+#: wp-admin/themes.php:621
+#: wp-admin/themes.php:959
 msgid "Delete"
 msgstr ""
 
@@ -1137,7 +1137,7 @@ msgstr ""
 #. translators: %s: Search query.
 #: wp-admin/edit-tags.php:385
 #: wp-admin/edit.php:409
-#: wp-admin/plugins.php:964
+#: wp-admin/plugins.php:970
 #: wp-admin/upload.php:421
 #: wp-admin/users.php:855
 #, php-format
@@ -2387,7 +2387,7 @@ msgid "Do not forget to click on the Save Changes button when you are finished."
 msgstr ""
 
 #: wp-admin/includes/class-custom-background.php:239
-#: wp-admin/includes/theme.php:246
+#: wp-admin/includes/theme.php:260
 msgid "Custom Background"
 msgstr ""
 
@@ -2639,7 +2639,7 @@ msgid "<strong>Random:</strong> Show a different image on each page."
 msgstr ""
 
 #: wp-admin/includes/class-custom-image-header.php:507
-#: wp-admin/includes/theme.php:248
+#: wp-admin/includes/theme.php:262
 msgid "Custom Header"
 msgstr ""
 
@@ -3209,10 +3209,8 @@ msgid "No valid plugins were found."
 msgstr ""
 
 #: wp-admin/includes/class-theme-installer-skin.php:134
-#: wp-admin/includes/class-theme-upgrader-skin.php:85
-#: wp-admin/includes/class-wp-themes-list-table.php:220
 msgctxt "theme"
-msgid "Activate"
+msgid "Activate Theme"
 msgstr ""
 
 #. translators: %s: Theme name.
@@ -3233,9 +3231,9 @@ msgid "Go to Theme Installer"
 msgstr ""
 
 #: wp-admin/includes/class-theme-installer-skin.php:199
-#: wp-admin/themes.php:448
-#: wp-admin/themes.php:701
-#: wp-admin/themes.php:868
+#: wp-admin/themes.php:457
+#: wp-admin/themes.php:710
+#: wp-admin/themes.php:877
 msgid "The theme’s author has not declared compatibility with Retraceur. Activating it may generate issues."
 msgstr ""
 
@@ -3247,9 +3245,9 @@ msgstr ""
 
 #. translators: %s: Retraceur version.
 #: wp-admin/includes/class-theme-installer-skin.php:208
-#: wp-admin/themes.php:465
-#: wp-admin/themes.php:715
-#: wp-admin/themes.php:882
+#: wp-admin/themes.php:474
+#: wp-admin/themes.php:724
+#: wp-admin/themes.php:891
 #, php-format
 msgid "The theme’s author last tested it with Retraceur %s, an earlier major version than the one you are running. Activating it may generate issues."
 msgstr ""
@@ -3315,6 +3313,12 @@ msgstr ""
 #: wp-admin/includes/class-theme-upgrader-skin.php:46
 #: wp-admin/update.php:221
 msgid "Update Theme"
+msgstr ""
+
+#: wp-admin/includes/class-theme-upgrader-skin.php:85
+#: wp-admin/includes/class-wp-themes-list-table.php:220
+msgctxt "theme"
+msgid "Activate"
 msgstr ""
 
 #: wp-admin/includes/class-theme-upgrader.php:67
@@ -4095,7 +4099,7 @@ msgid "Theme directory location"
 msgstr ""
 
 #: wp-admin/includes/class-wp-debug-data.php:1148
-#: wp-admin/themes.php:813
+#: wp-admin/themes.php:822
 msgid "Active Theme"
 msgstr ""
 
@@ -4106,9 +4110,9 @@ msgstr ""
 #. translators: %s: Theme author name.
 #: wp-admin/includes/class-wp-debug-data.php:1262
 #: wp-admin/includes/class-wp-themes-list-table.php:254
-#: wp-admin/themes.php:487
-#: wp-admin/themes.php:730
-#: wp-admin/themes.php:824
+#: wp-admin/themes.php:496
+#: wp-admin/themes.php:739
+#: wp-admin/themes.php:833
 #, php-format
 msgctxt "theme"
 msgid "By %s"
@@ -4965,7 +4969,7 @@ msgid "Resume %s"
 msgstr ""
 
 #: wp-admin/includes/class-wp-plugins-list-table.php:1034
-#: wp-admin/themes.php:590
+#: wp-admin/themes.php:599
 msgid "Resume"
 msgstr ""
 
@@ -5025,14 +5029,14 @@ msgstr ""
 #: wp-admin/includes/class-wp-plugins-list-table.php:1449
 #: wp-admin/includes/class-wp-plugins-list-table.php:1461
 #: wp-admin/includes/update.php:208
-#: wp-admin/themes.php:421
 #: wp-admin/themes.php:430
-#: wp-admin/themes.php:669
-#: wp-admin/themes.php:675
-#: wp-admin/themes.php:686
-#: wp-admin/themes.php:836
-#: wp-admin/themes.php:842
-#: wp-admin/themes.php:853
+#: wp-admin/themes.php:439
+#: wp-admin/themes.php:678
+#: wp-admin/themes.php:684
+#: wp-admin/themes.php:695
+#: wp-admin/themes.php:845
+#: wp-admin/themes.php:851
+#: wp-admin/themes.php:862
 #, php-format
 msgid "<a href=\"%s\">Please update Retraceur</a>."
 msgstr ""
@@ -5902,7 +5906,7 @@ msgid "Columns"
 msgstr ""
 
 #: wp-admin/includes/class-wp-screen.php:1257
-#: wp-admin/includes/theme.php:262
+#: wp-admin/includes/theme.php:276
 #: wp-admin/index.php:63
 msgid "Layout"
 msgstr ""
@@ -6261,7 +6265,7 @@ msgstr ""
 
 #: wp-admin/includes/class-wp-site-health.php:1007
 #: wp-admin/themes.php:113
-#: wp-admin/themes.php:210
+#: wp-admin/themes.php:219
 #: wp-admin/update-core.php:446
 #: wp-admin/update-core.php:465
 msgid "Themes"
@@ -9314,7 +9318,7 @@ msgstr ""
 
 #. translators: Hidden accessibility text.
 #: wp-admin/includes/meta-boxes.php:517
-#: wp-admin/includes/theme.php:255
+#: wp-admin/includes/theme.php:269
 msgid "Post Formats"
 msgstr ""
 
@@ -10267,174 +10271,174 @@ msgid "Point is the built-in default theme of Retraceur: it cannot be deleted."
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/includes/theme.php:127
+#: wp-admin/includes/theme.php:135
 #, php-format
 msgid "Could not fully remove the theme %s."
 msgstr ""
 
-#: wp-admin/includes/theme.php:230
+#: wp-admin/includes/theme.php:244
 msgid "Subject"
 msgstr ""
 
-#: wp-admin/includes/theme.php:231
+#: wp-admin/includes/theme.php:245
 msgid "Blog"
 msgstr ""
 
-#: wp-admin/includes/theme.php:232
+#: wp-admin/includes/theme.php:246
 msgid "E-Commerce"
 msgstr ""
 
-#: wp-admin/includes/theme.php:233
+#: wp-admin/includes/theme.php:247
 msgid "Education"
 msgstr ""
 
-#: wp-admin/includes/theme.php:234
+#: wp-admin/includes/theme.php:248
 msgid "Entertainment"
 msgstr ""
 
-#: wp-admin/includes/theme.php:235
+#: wp-admin/includes/theme.php:249
 msgid "Food & Drink"
 msgstr ""
 
-#: wp-admin/includes/theme.php:236
+#: wp-admin/includes/theme.php:250
 msgid "Holiday"
 msgstr ""
 
-#: wp-admin/includes/theme.php:237
+#: wp-admin/includes/theme.php:251
 msgid "News"
 msgstr ""
 
-#: wp-admin/includes/theme.php:238
+#: wp-admin/includes/theme.php:252
 msgid "Photography"
 msgstr ""
 
-#: wp-admin/includes/theme.php:239
+#: wp-admin/includes/theme.php:253
 msgid "Portfolio"
 msgstr ""
 
-#: wp-admin/includes/theme.php:242
+#: wp-admin/includes/theme.php:256
 msgid "Features"
 msgstr ""
 
-#: wp-admin/includes/theme.php:243
+#: wp-admin/includes/theme.php:257
 msgid "Accessibility Ready"
 msgstr ""
 
-#: wp-admin/includes/theme.php:244
+#: wp-admin/includes/theme.php:258
 msgid "Block Editor Patterns"
 msgstr ""
 
-#: wp-admin/includes/theme.php:245
+#: wp-admin/includes/theme.php:259
 msgid "Block Editor Styles"
 msgstr ""
 
-#: wp-admin/includes/theme.php:247
+#: wp-admin/includes/theme.php:261
 msgid "Custom Colors"
 msgstr ""
 
-#: wp-admin/includes/theme.php:249
+#: wp-admin/includes/theme.php:263
 msgid "Custom Logo"
 msgstr ""
 
-#: wp-admin/includes/theme.php:250
+#: wp-admin/includes/theme.php:264
 msgid "Editor Style"
 msgstr ""
 
-#: wp-admin/includes/theme.php:251
+#: wp-admin/includes/theme.php:265
 msgid "Featured Image Header"
 msgstr ""
 
-#: wp-admin/includes/theme.php:252
+#: wp-admin/includes/theme.php:266
 msgid "Featured Images"
 msgstr ""
 
-#: wp-admin/includes/theme.php:253
+#: wp-admin/includes/theme.php:267
 msgid "Site Editor"
 msgstr ""
 
-#: wp-admin/includes/theme.php:254
+#: wp-admin/includes/theme.php:268
 msgid "Full Width Template"
 msgstr ""
 
-#: wp-admin/includes/theme.php:256
+#: wp-admin/includes/theme.php:270
 msgid "Sticky Post"
 msgstr ""
 
-#: wp-admin/includes/theme.php:257
+#: wp-admin/includes/theme.php:271
 msgid "Style Variations"
 msgstr ""
 
-#: wp-admin/includes/theme.php:258
+#: wp-admin/includes/theme.php:272
 msgid "Template Editing"
 msgstr ""
 
-#: wp-admin/includes/theme.php:259
+#: wp-admin/includes/theme.php:273
 msgid "Theme Options"
 msgstr ""
 
-#: wp-admin/includes/theme.php:263
+#: wp-admin/includes/theme.php:277
 msgid "Grid Layout"
 msgstr ""
 
-#: wp-admin/includes/theme.php:264
+#: wp-admin/includes/theme.php:278
 msgid "One Column"
 msgstr ""
 
-#: wp-admin/includes/theme.php:265
+#: wp-admin/includes/theme.php:279
 msgid "Two Columns"
 msgstr ""
 
-#: wp-admin/includes/theme.php:266
+#: wp-admin/includes/theme.php:280
 msgid "Three Columns"
 msgstr ""
 
-#: wp-admin/includes/theme.php:267
+#: wp-admin/includes/theme.php:281
 msgid "Four Columns"
 msgstr ""
 
-#: wp-admin/includes/theme.php:268
+#: wp-admin/includes/theme.php:282
 msgid "Left Sidebar"
 msgstr ""
 
-#: wp-admin/includes/theme.php:269
+#: wp-admin/includes/theme.php:283
 msgid "Right Sidebar"
 msgstr ""
 
-#: wp-admin/includes/theme.php:270
+#: wp-admin/includes/theme.php:284
 msgid "Wide Blocks"
 msgstr ""
 
-#: wp-admin/includes/theme.php:293
+#: wp-admin/includes/theme.php:307
 #: wp-admin/themes.php:31
 #: wp-admin/themes.php:84
 msgid "The requested theme does not exist."
 msgstr ""
 
 #. translators: 1: Child theme name, 2: Parent theme directory name.
-#: wp-admin/includes/theme.php:303
+#: wp-admin/includes/theme.php:317
 #, php-format
 msgid "%1$s needs its parent theme, %2$s, to be installed before it can be activated."
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/includes/theme.php:315
+#: wp-admin/includes/theme.php:329
 #, php-format
 msgid "%s is a classic theme. Retraceur only supports block themes, so it cannot be activated."
 msgstr ""
 
-#: wp-admin/includes/theme.php:573
+#: wp-admin/includes/theme.php:587
 msgid "Could not resume the theme."
 msgstr ""
 
-#: wp-admin/includes/theme.php:603
+#: wp-admin/includes/theme.php:617
 msgid "One or more themes failed to load properly."
 msgstr ""
 
-#: wp-admin/includes/theme.php:604
+#: wp-admin/includes/theme.php:618
 msgid "You can find more details and make changes on the Themes screen."
 msgstr ""
 
-#: wp-admin/includes/theme.php:606
+#: wp-admin/includes/theme.php:620
 msgid "Go to the Themes screen"
 msgstr ""
 
@@ -12523,17 +12527,17 @@ msgid "Documentation on Block discovery"
 msgstr ""
 
 #: wp-admin/plugin-install.php:138
-#: wp-admin/plugins.php:698
+#: wp-admin/plugins.php:704
 msgid "Filter plugins list"
 msgstr ""
 
 #: wp-admin/plugin-install.php:139
-#: wp-admin/plugins.php:699
+#: wp-admin/plugins.php:705
 msgid "Plugins list navigation"
 msgstr ""
 
 #: wp-admin/plugin-install.php:140
-#: wp-admin/plugins.php:700
+#: wp-admin/plugins.php:706
 msgid "Plugins list"
 msgstr ""
 
@@ -12761,207 +12765,216 @@ msgstr ""
 msgid "Documentation on Block management"
 msgstr ""
 
-#: wp-admin/plugins.php:674
+#: wp-admin/plugins.php:634
+msgctxt "Plugin installation docs link"
+msgid "https://retraceur.github.io/administration/manage-plugins/"
+msgstr ""
+
+#: wp-admin/plugins.php:635
+msgid "Documentation on Plugin management"
+msgstr ""
+
+#: wp-admin/plugins.php:680
 msgid "Retraceur regularly checks for Plugin & Block Updates to keep your Website as safe as possible. When one or more of your Plugins or Blocks need to be updated, the Admin Bar and the Updates Admin Menu will include a badge informing about the number of available updates."
 msgstr ""
 
 #. translators: %s is the link to the Updates Administration screen
-#: wp-admin/plugins.php:677
-#: wp-admin/themes.php:152
+#: wp-admin/plugins.php:683
+#: wp-admin/themes.php:161
 #, php-format
 msgid "All Updates are available from %s of your Retraceur Administration."
 msgstr ""
 
-#: wp-admin/plugins.php:681
-#: wp-admin/themes.php:156
+#: wp-admin/plugins.php:687
+#: wp-admin/themes.php:165
 msgid "this central & unique screen"
 msgstr ""
 
-#: wp-admin/plugins.php:688
+#: wp-admin/plugins.php:694
 msgid "Plugin & Block updates"
 msgstr ""
 
 #. translators: 1: Plugin file, 2: Error message.
-#: wp-admin/plugins.php:712
+#: wp-admin/plugins.php:718
 #, php-format
 msgid "The block %1$s has been deactivated due to an error: %2$s"
 msgstr ""
 
 #. translators: 1: Plugin file, 2: Error message.
-#: wp-admin/plugins.php:719
+#: wp-admin/plugins.php:725
 #, php-format
 msgid "The plugin %1$s has been deactivated due to an error: %2$s"
 msgstr ""
 
-#: wp-admin/plugins.php:745
+#: wp-admin/plugins.php:751
 msgid "You cannot delete a block while it is active on the main site."
 msgstr ""
 
-#: wp-admin/plugins.php:747
+#: wp-admin/plugins.php:753
 msgid "You cannot delete a plugin while it is active on the main site."
 msgstr ""
 
 #. translators: %d: Number of characters.
-#: wp-admin/plugins.php:753
+#: wp-admin/plugins.php:759
 #, php-format
 msgid "The block generated %d character of <strong>unexpected output</strong> during activation."
 msgid_plural "The block generated %d characters of <strong>unexpected output</strong> during activation."
 msgstr[0] ""
 msgstr[1] ""
 
-#: wp-admin/plugins.php:761
-#: wp-admin/plugins.php:773
+#: wp-admin/plugins.php:767
+#: wp-admin/plugins.php:779
 msgid "If you notice &#8220;headers already sent&#8221; messages, problems with syndication feeds or other issues, try deactivating or removing this plugin."
 msgstr ""
 
 #. translators: %d: Number of characters.
-#: wp-admin/plugins.php:765
+#: wp-admin/plugins.php:771
 #, php-format
 msgid "The plugin generated %d character of <strong>unexpected output</strong> during activation."
 msgid_plural "The plugin generated %d characters of <strong>unexpected output</strong> during activation."
 msgstr[0] ""
 msgstr[1] ""
 
-#: wp-admin/plugins.php:777
+#: wp-admin/plugins.php:783
 msgid "Block could not be resumed because it triggered a <strong>fatal error</strong>."
 msgstr ""
 
-#: wp-admin/plugins.php:779
+#: wp-admin/plugins.php:785
 msgid "Plugin could not be resumed because it triggered a <strong>fatal error</strong>."
 msgstr ""
 
-#: wp-admin/plugins.php:783
+#: wp-admin/plugins.php:789
 msgid "Block could not be activated because it triggered a <strong>fatal error</strong>."
 msgstr ""
 
-#: wp-admin/plugins.php:785
+#: wp-admin/plugins.php:791
 msgid "Plugin could not be activated because it triggered a <strong>fatal error</strong>."
-msgstr ""
-
-#. translators: %s: Error message.
-#: wp-admin/plugins.php:821
-#, php-format
-msgid "Block could not be deleted due to an error: %s"
 msgstr ""
 
 #. translators: %s: Error message.
 #: wp-admin/plugins.php:827
 #, php-format
+msgid "Block could not be deleted due to an error: %s"
+msgstr ""
+
+#. translators: %s: Error message.
+#: wp-admin/plugins.php:833
+#, php-format
 msgid "Plugin could not be deleted due to an error: %s"
 msgstr ""
 
-#: wp-admin/plugins.php:843
+#: wp-admin/plugins.php:849
 msgid "The selected block has been deleted."
 msgstr ""
 
-#: wp-admin/plugins.php:845
+#: wp-admin/plugins.php:851
 msgid "The selected plugin has been deleted."
 msgstr ""
 
-#: wp-admin/plugins.php:849
+#: wp-admin/plugins.php:855
 msgid "The selected blocks has been deleted."
 msgstr ""
 
-#: wp-admin/plugins.php:851
+#: wp-admin/plugins.php:857
 msgid "The selected plugins has been deleted."
 msgstr ""
 
-#: wp-admin/plugins.php:857
+#: wp-admin/plugins.php:863
 msgid "Block activated."
 msgstr ""
 
-#: wp-admin/plugins.php:857
+#: wp-admin/plugins.php:863
 msgid "Plugin activated."
 msgstr ""
 
-#: wp-admin/plugins.php:859
+#: wp-admin/plugins.php:865
 msgid "Selected blocks activated."
 msgstr ""
 
-#: wp-admin/plugins.php:859
+#: wp-admin/plugins.php:865
 msgid "Selected plugins activated."
 msgstr ""
 
-#: wp-admin/plugins.php:861
+#: wp-admin/plugins.php:867
 msgid "Block deactivated."
 msgstr ""
 
-#: wp-admin/plugins.php:861
+#: wp-admin/plugins.php:867
 msgid "Plugin deactivated."
 msgstr ""
 
-#: wp-admin/plugins.php:863
+#: wp-admin/plugins.php:869
 msgid "Selected blocks deactivated."
 msgstr ""
 
-#: wp-admin/plugins.php:863
+#: wp-admin/plugins.php:869
 msgid "Selected plugins deactivated."
 msgstr ""
 
-#: wp-admin/plugins.php:865
+#: wp-admin/plugins.php:871
 msgid "All selected blocks are up to date."
 msgstr ""
 
-#: wp-admin/plugins.php:865
+#: wp-admin/plugins.php:871
 msgid "All selected plugins are up to date."
 msgstr ""
 
-#: wp-admin/plugins.php:867
+#: wp-admin/plugins.php:873
 msgid "Block resumed."
 msgstr ""
 
-#: wp-admin/plugins.php:867
+#: wp-admin/plugins.php:873
 msgid "Plugin resumed."
 msgstr ""
 
-#: wp-admin/plugins.php:885
+#: wp-admin/plugins.php:891
 #: wp-admin/update.php:134
 msgid "Upload Block"
 msgstr ""
 
-#: wp-admin/plugins.php:885
+#: wp-admin/plugins.php:891
 #: wp-admin/update.php:129
 msgid "Upload Plugin"
 msgstr ""
 
-#: wp-admin/plugins.php:886
+#: wp-admin/plugins.php:892
 msgid "Browse Blocks"
 msgstr ""
 
-#: wp-admin/plugins.php:886
+#: wp-admin/plugins.php:892
 msgid "Browse Plugins"
 msgstr ""
 
-#: wp-admin/plugins.php:900
+#: wp-admin/plugins.php:906
 msgid "If you have a block in a .zip format, you may install or update it by uploading it here."
 msgstr ""
 
 #. translators: Hidden accessibility text.
-#: wp-admin/plugins.php:906
+#: wp-admin/plugins.php:912
 msgid "Block zip file"
 msgstr ""
 
-#: wp-admin/plugins.php:910
-#: wp-admin/plugins.php:942
+#: wp-admin/plugins.php:916
+#: wp-admin/plugins.php:948
 #: wp-admin/press-this.php:65
 msgctxt "plugin"
 msgid "Install Now"
 msgstr ""
 
-#: wp-admin/plugins.php:932
+#: wp-admin/plugins.php:938
 msgid "If you have a plugin in a .zip format, you may install or update it by uploading it here."
 msgstr ""
 
 #. translators: Hidden accessibility text.
-#: wp-admin/plugins.php:938
+#: wp-admin/plugins.php:944
 msgid "Plugin zip file"
 msgstr ""
 
-#: wp-admin/plugins.php:993
+#: wp-admin/plugins.php:999
 msgid "Search installed blocks"
 msgstr ""
 
-#: wp-admin/plugins.php:993
+#: wp-admin/plugins.php:999
 msgid "Search installed plugins"
 msgstr ""
 
@@ -13544,21 +13557,30 @@ msgstr ""
 msgid "Block themes"
 msgstr ""
 
-#: wp-admin/theme-install.php:120
-msgid "Retraceur Discovery API is not firing the `install_themes_tabs` hook."
+#: wp-admin/theme-install.php:98
+msgctxt "Themes discovery docs link"
+msgid "https://retraceur.github.io/administration/discover-themes/"
+msgstr ""
+
+#: wp-admin/theme-install.php:99
+msgid "Documentation on Theme discovery"
 msgstr ""
 
 #: wp-admin/theme-install.php:128
+msgid "Retraceur Discovery API is not firing the `install_themes_tabs` hook."
+msgstr ""
+
+#: wp-admin/theme-install.php:136
 msgid "The Theme Installer screen requires JavaScript."
 msgstr ""
 
 #. translators: Hidden accessibility text.
-#: wp-admin/theme-install.php:138
+#: wp-admin/theme-install.php:146
 msgid "Themes list"
 msgstr ""
 
 #. translators: %s is the dynamic portion of the hook.
-#: wp-admin/theme-install.php:188
+#: wp-admin/theme-install.php:196
 #, php-format
 msgid "Retraceur Discovery API is not firing the `install_themes_%s` hook."
 msgstr ""
@@ -13610,269 +13632,278 @@ msgid "The search results will be updated as you type."
 msgstr ""
 
 #: wp-admin/themes.php:137
+msgctxt "Theme installation docs link"
+msgid "https://retraceur.github.io/administration/manage-themes/"
+msgstr ""
+
+#: wp-admin/themes.php:138
+msgid "Documentation on Theme management"
+msgstr ""
+
+#: wp-admin/themes.php:146
 msgid "If you want to install a theme that you’ve downloaded elsewhere, click the \"Upload Theme\" button above the themes list. You will be prompted to upload the .zip package, and once uploaded, you can activate the new theme."
 msgstr ""
 
-#: wp-admin/themes.php:142
+#: wp-admin/themes.php:151
 msgid "Adding Themes"
 msgstr ""
 
-#: wp-admin/themes.php:149
+#: wp-admin/themes.php:158
 msgid "Retraceur regularly checks for Theme Updates to keep your Website as safe as possible. When one or more of your Themes need to be updated, the Admin Bar and the Updates Admin Menu will include a badge informing about the number of available updates."
 msgstr ""
 
-#: wp-admin/themes.php:163
+#: wp-admin/themes.php:172
 msgid "Theme updates"
 msgstr ""
 
-#: wp-admin/themes.php:184
+#: wp-admin/themes.php:193
 msgid ""
 "Are you sure you want to delete this theme?\n"
 "\n"
 "Click 'Cancel' to go back, 'OK' to confirm the delete."
 msgstr ""
 
-#: wp-admin/themes.php:188
+#: wp-admin/themes.php:197
 msgid "Search installed themes"
 msgstr ""
 
 #. translators: %d: Number of themes.
-#: wp-admin/themes.php:190
+#: wp-admin/themes.php:199
 #, php-format
 msgid "Number of Themes found: %d"
 msgstr ""
 
-#: wp-admin/themes.php:191
-#: wp-admin/themes.php:540
+#: wp-admin/themes.php:200
+#: wp-admin/themes.php:549
 msgid "No themes found. Try a different search."
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/themes.php:193
+#: wp-admin/themes.php:202
 #, php-format
 msgid "Theme details: %s"
 msgstr ""
 
-#: wp-admin/themes.php:211
+#: wp-admin/themes.php:220
 msgid "&hellip;"
 msgstr ""
 
-#: wp-admin/themes.php:214
+#: wp-admin/themes.php:223
 #: wp-admin/update.php:319
 msgid "Upload Theme"
 msgstr ""
 
-#: wp-admin/themes.php:225
+#: wp-admin/themes.php:234
 msgid "If you have a theme in a .zip format, you may install or update it by uploading it here."
 msgstr ""
 
 #. translators: Hidden accessibility text.
-#: wp-admin/themes.php:231
+#: wp-admin/themes.php:240
 msgid "Theme zip file"
 msgstr ""
 
-#: wp-admin/themes.php:235
+#: wp-admin/themes.php:244
 msgctxt "theme"
 msgid "Install Now"
 msgstr ""
 
-#: wp-admin/themes.php:256
+#: wp-admin/themes.php:265
 msgid "The active theme is broken. Reverting to the default theme."
 msgstr ""
 
-#: wp-admin/themes.php:266
+#: wp-admin/themes.php:275
 msgid "Settings saved and theme activated."
 msgstr ""
 
-#: wp-admin/themes.php:266
 #: wp-admin/themes.php:275
+#: wp-admin/themes.php:284
 msgid "Visit site"
 msgstr ""
 
-#: wp-admin/themes.php:275
+#: wp-admin/themes.php:284
 msgid "New theme activated."
 msgstr ""
 
-#: wp-admin/themes.php:285
+#: wp-admin/themes.php:294
 msgid "Theme deleted."
 msgstr ""
 
-#: wp-admin/themes.php:294
+#: wp-admin/themes.php:303
 msgid "You cannot delete a theme while it has an active child theme."
 msgstr ""
 
-#: wp-admin/themes.php:302
+#: wp-admin/themes.php:311
 msgid "Theme resumed."
 msgstr ""
 
-#: wp-admin/themes.php:311
+#: wp-admin/themes.php:320
 msgid "Theme could not be resumed because it triggered a <strong>fatal error</strong>."
 msgstr ""
 
-#: wp-admin/themes.php:323
+#: wp-admin/themes.php:332
 #: wp-admin/users.php:338
 msgid "Error:"
 msgstr ""
 
-#: wp-admin/themes.php:411
-#: wp-admin/themes.php:665
-#: wp-admin/themes.php:832
+#: wp-admin/themes.php:420
+#: wp-admin/themes.php:674
+#: wp-admin/themes.php:841
 msgid "This theme does not work with your versions of Retraceur and PHP."
 msgstr ""
 
 #. translators: %s: URL to Retraceur Updates screen.
-#: wp-admin/themes.php:415
+#: wp-admin/themes.php:424
 #, php-format
 msgid "<a href=\"%1$s\">Please update Retraceur</a>."
 msgstr ""
 
-#: wp-admin/themes.php:426
-#: wp-admin/themes.php:682
-#: wp-admin/themes.php:849
+#: wp-admin/themes.php:435
+#: wp-admin/themes.php:691
+#: wp-admin/themes.php:858
 msgid "This theme does not work with your version of Retraceur."
 msgstr ""
 
-#: wp-admin/themes.php:435
-#: wp-admin/themes.php:693
-#: wp-admin/themes.php:860
+#: wp-admin/themes.php:444
+#: wp-admin/themes.php:702
+#: wp-admin/themes.php:869
 msgid "This theme does not work with your version of PHP."
 msgstr ""
 
 #. translators: 1: Retraceur version. 2: URL of the Updates screen.
-#: wp-admin/themes.php:459
-#: wp-admin/themes.php:709
-#: wp-admin/themes.php:876
+#: wp-admin/themes.php:468
+#: wp-admin/themes.php:718
+#: wp-admin/themes.php:885
 #, php-format
 msgid "The theme’s author last tested the installed version with Retraceur %1$s, an earlier major version than the one you are running. An update tested with your version of Retraceur is available on the <a href=\"%2$s\">Updates screen</a>."
 msgstr ""
 
 #. translators: %s: Retraceur version.
-#: wp-admin/themes.php:462
-#: wp-admin/themes.php:712
-#: wp-admin/themes.php:879
+#: wp-admin/themes.php:471
+#: wp-admin/themes.php:721
+#: wp-admin/themes.php:888
 #, php-format
 msgid "The theme’s author last tested it with Retraceur %s, an earlier major version than the one you are running. It may generate issues."
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/themes.php:479
-#: wp-admin/themes.php:722
+#: wp-admin/themes.php:488
+#: wp-admin/themes.php:731
 #, php-format
 msgctxt "theme"
 msgid "View Theme Details for %s"
 msgstr ""
 
-#: wp-admin/themes.php:483
-#: wp-admin/themes.php:538
-#: wp-admin/themes.php:726
+#: wp-admin/themes.php:492
+#: wp-admin/themes.php:547
+#: wp-admin/themes.php:735
 msgid "Theme Details"
 msgstr ""
 
-#: wp-admin/themes.php:494
-#: wp-admin/themes.php:737
+#: wp-admin/themes.php:503
+#: wp-admin/themes.php:746
 msgctxt "theme"
 msgid "Active:"
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/themes.php:505
-#: wp-admin/themes.php:748
+#: wp-admin/themes.php:514
+#: wp-admin/themes.php:757
 #, php-format
 msgctxt "theme"
 msgid "Customize %s"
 msgstr ""
 
-#: wp-admin/themes.php:510
-#: wp-admin/themes.php:753
-#: wp-admin/themes.php:913
+#: wp-admin/themes.php:519
+#: wp-admin/themes.php:762
+#: wp-admin/themes.php:922
 msgid "Customize"
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/themes.php:515
-#: wp-admin/themes.php:759
-#: wp-admin/themes.php:922
+#: wp-admin/themes.php:524
+#: wp-admin/themes.php:768
+#: wp-admin/themes.php:931
 #, php-format
 msgctxt "theme"
 msgid "Activate %s"
 msgstr ""
 
-#: wp-admin/themes.php:520
-#: wp-admin/themes.php:764
-#: wp-admin/themes.php:927
+#: wp-admin/themes.php:529
+#: wp-admin/themes.php:773
+#: wp-admin/themes.php:936
 msgid "Activate"
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/themes.php:525
-#: wp-admin/themes.php:768
-#: wp-admin/themes.php:933
+#: wp-admin/themes.php:534
+#: wp-admin/themes.php:777
+#: wp-admin/themes.php:942
 #, php-format
 msgctxt "theme"
 msgid "Cannot Activate %s"
 msgstr ""
 
-#: wp-admin/themes.php:529
-#: wp-admin/themes.php:772
-#: wp-admin/themes.php:937
+#: wp-admin/themes.php:538
+#: wp-admin/themes.php:781
+#: wp-admin/themes.php:946
 msgctxt "theme"
 msgid "Cannot Activate"
 msgstr ""
 
-#: wp-admin/themes.php:549
+#: wp-admin/themes.php:558
 msgid "Broken Themes"
 msgstr ""
 
-#: wp-admin/themes.php:550
+#: wp-admin/themes.php:559
 msgid "The following themes are installed but incomplete."
 msgstr ""
 
-#: wp-admin/themes.php:559
+#: wp-admin/themes.php:568
 msgctxt "theme name"
 msgid "Name"
 msgstr ""
 
-#: wp-admin/themes.php:630
+#: wp-admin/themes.php:639
 msgid "Install Parent Theme"
 msgstr ""
 
 #. translators: Hidden accessibility text.
-#: wp-admin/themes.php:786
+#: wp-admin/themes.php:795
 msgid "Show previous theme"
 msgstr ""
 
 #. translators: Hidden accessibility text.
-#: wp-admin/themes.php:792
+#: wp-admin/themes.php:801
 msgid "Show next theme"
 msgstr ""
 
 #. translators: Hidden accessibility text.
-#: wp-admin/themes.php:798
+#: wp-admin/themes.php:807
 msgid "Close details dialog"
 msgstr ""
 
 #. translators: %s: Theme version.
-#: wp-admin/themes.php:818
+#: wp-admin/themes.php:827
 #, php-format
 msgid "Version: %s"
 msgstr ""
 
-#: wp-admin/themes.php:888
+#: wp-admin/themes.php:897
 msgid "Built-in default Retraceur Theme. There’s always a point to start retracing."
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/themes.php:897
+#: wp-admin/themes.php:906
 #, php-format
 msgid "This is a child theme of %s."
 msgstr ""
 
-#: wp-admin/themes.php:903
+#: wp-admin/themes.php:912
 msgid "Tags:"
 msgstr ""
 
 #. translators: %s: Theme name.
-#: wp-admin/themes.php:945
+#: wp-admin/themes.php:954
 #, php-format
 msgctxt "theme"
 msgid "Delete %s"
