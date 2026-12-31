@@ -6,7 +6,7 @@ msgstr ""
 "Last-Translator: imath <contact@imathi.eu>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T21:35:50+00:00\n"
+"POT-Creation-Date: 2026-12-31T00:40:59+00:00\n"
 "Project-Id-Version: Retraceur 5.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/retraceur/coeur/issues\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -116,7 +116,7 @@ msgstr ""
 
 #. translators: use the documentation URL of your language.
 #: wp-admin/js/discovery.js:11
-msgid "https://retraceur.github.io/themes/publish/"
+msgid "https://retraceur.github.io/theme/publish/"
 msgstr ""
 
 #. Translators: 1: Retraceur version the author tested the release with, 2: running Retraceur version.
