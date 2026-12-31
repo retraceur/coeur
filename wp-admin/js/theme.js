@@ -802,7 +802,7 @@ themes.view.Themes = wp.Backbone.View.extend({
 	// Renders the overlay with the ThemeDetails view.
 	// Uses the current model data.
 	expand: function( id ) {
-		var self = this, $card, $modal;
+		var self = this;
 
 		// Set the current theme model.
 		this.model = self.collection.get( id );
@@ -820,21 +820,6 @@ themes.view.Themes = wp.Backbone.View.extend({
 		});
 
 		this.overlay.render();
-
-		if ( this.model.get( 'hasUpdate' ) ) {
-			$card  = $( '[data-slug="' + this.model.id + '"]' );
-			$modal = $( this.overlay.el );
-
-			if ( $card.find( '.updating-message' ).length ) {
-				$modal.find( '.notice-warning h3' ).remove();
-				$modal.find( '.notice-warning' )
-					.removeClass( 'notice-large' )
-					.addClass( 'updating-message' )
-					.find( 'p' ).text( wp.updates.l10n.updating );
-			} else if ( $card.find( '.notice-error' ).length ) {
-				$modal.find( '.notice-warning' ).remove();
-			}
-		}
 
 		this.$overlay.html( this.overlay.el );
 
